@@ -159,6 +159,10 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 6px 12px
 /* ---------- Barre d'enregistrement ---------- */
 .save-bar { position: sticky; bottom: var(--space-5); z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding: 10px 10px 10px var(--space-5); border-radius: var(--radius-xl); background: var(--text); color: var(--surface); box-shadow: var(--shadow-xl); animation: toast-in var(--slow) var(--ease-out); justify-self: center; width: min(100%, 620px); }
 .save-bar.hidden { display: none; }
+/* Clavier ouvert (ui/keyboard.js) : la barre s'efface pendant la saisie et revient dès que le clavier se ferme. */
+body.keyboard-open .save-bar { display: none; }
+.save-bar-short { display: none; }
+@media (max-width: 767px) { .save-bar-short { display: inline; } }
 .save-bar-text { display: inline-flex; align-items: center; gap: 10px; font-size: var(--text-sm); font-weight: 600; }
 .save-bar-text .dot { box-shadow: none; }
 .save-bar-actions { display: flex; gap: var(--space-2); margin-left: auto; }
@@ -184,8 +188,13 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 6px 12px
   .agent-feature .list-main { flex-basis: calc(100% - 52px); }
   .agent-feature .agent-feature-state { margin-left: 48px; }
   .agent-feature .btn { margin-left: auto; }
-  .save-bar { width: 100%; }
-  .save-bar-text { font-size: var(--text-xs); }
+  /* Téléphone : une seule ligne, pour masquer le moins possible de la page. */
+  .save-bar { width: 100%; flex-wrap: nowrap; gap: var(--space-2); padding: 6px 6px 6px var(--space-3); }
+  .save-bar-text { font-size: var(--text-xs); min-width: 0; }
+  .save-bar-text .save-bar-long { display: none; }
+  .save-bar-actions { flex: none; }
+  .save-bar .btn { min-height: 36px; padding-inline: 12px; }
+  .save-bar .btn .icon { display: none; }
 }
 
 /* ---------- Ajustements ---------- */
