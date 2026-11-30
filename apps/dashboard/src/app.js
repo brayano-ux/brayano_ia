@@ -23,6 +23,7 @@ import { initSettingsTabs } from "./features/settings/settings-tabs.js";
 import { checkFirstLoginPersona, initPersonaPicker } from "./features/persona/persona.js";
 import { applyPlatformAdmin, applyRole, isAgentRole, isViewForbidden, loadRole } from "./features/navigation/roles.js";
 import { initClients, loadClients } from "./features/clients/clients.js";
+import { initKeyboardAwareness } from "./ui/keyboard.js";
 import { initConfigAssistant } from "./features/config-assistant/config-assistant.js";
 import { isAuthenticated, readSession } from "./services/storage.js";
 import { isNetworkError } from "./services/api.js";
@@ -254,6 +255,7 @@ function bootstrap() {
   initBroadcasts();
   initBilling();
   initClients();
+  initKeyboardAwareness();
   initHelp();
   initTeamSettings();
   initIgnoredContacts();
