@@ -313,3 +313,27 @@ describe("application installable (tableau de bord)", () => {
     expect(worker).toContain("if (url.origin !== self.location.origin) return;");
   });
 });
+
+describe("application Android", () => {
+  const links = JSON.parse(read(".well-known/assetlinks.json")) as {
+    relation: string[];
+    target: { namespace: string; package_name: string; sha256_cert_fingerprints: string[] };
+  }[];
+  const gradle = readFileSync(path.resolve(site, "../android/app/build.gradle"), "utf8");
+  const strings = readFileSync(path.resolve(site, "../android/app/src/main/res/values/strings.xml"), "utf8");
+
+  it("le site déclare l'application Android qui l'ouvre en plein écran (assetlinks.json)", () => {
+    const applicationId = /applicationId "([^"]+)"/.exec(gradle)?.[1];
+    const link = links.find((entry) => entry.target.namespace === "android_app");
+    expect(link?.relation).toContain("delegate_permission/common.handle_all_urls");
+    expect(link?.target.package_name).toBe(applicationId);
+    expect(link?.target.sha256_cert_fingerprints.length).toBeGreaterThan(0);
+    for (const fingerprint of link?.target.sha256_cert_fingerprints ?? []) expect(fingerprint).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  });
+
+  it("l'application démarre sur le tableau de bord de ce site", () => {
+    const launchUrl = /<string name="launchUrl">([^<]+)<\/string>/.exec(strings)?.[1] ?? "";
+    expect(launchUrl.startsWith(`${ORIGIN}/app/`)).toBe(true);
+    expect(strings).toContain(`\\"site\\": \\"${ORIGIN}\\"`);
+  });
+});

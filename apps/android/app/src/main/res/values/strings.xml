@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brayano IA</string>
+    <string name="launchUrl">https://brayanoia.onrender.com/app/?source=android</string>
+    <string name="assetStatements">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://brayanoia.onrender.com\" } }]</string>
+</resources>
