@@ -275,3 +275,41 @@ describe("site public : llms.txt, le résumé destiné aux assistants IA", () =>
     for (const page of PUBLIC_PAGES) expect(links, `llms.txt : ${page} manque dans « Pages utiles »`).toContain(addressOf(page));
   });
 });
+
+describe("application installable (tableau de bord)", () => {
+  const appPage = read("app/index.html");
+  const manifest = JSON.parse(read("app/manifest.webmanifest")) as {
+    start_url: string;
+    scope: string;
+    display: string;
+    icons: { src: string; sizes: string; purpose?: string }[];
+    shortcuts?: { url: string }[];
+  };
+  const fromApp = (relative: string) => path.join(site, "app", relative);
+
+  it("déclare son manifeste et l'icône iPhone, et charge la capture précoce de l'installation", () => {
+    expect(appPage).toContain('<link rel="manifest" href="manifest.webmanifest" />');
+    const touchIcon = /<link rel="apple-touch-icon" href="([^"]+)"/.exec(appPage)?.[1] ?? "";
+    expect(existsSync(fromApp(touchIcon)), touchIcon).toBe(true);
+    expect(appPage).toContain('<script src="../src/install-early.js"></script>');
+  });
+
+  it("remplit les conditions d'installation de Chrome (plein écran, icônes 192 et 512, adresse de départ dans le périmètre)", () => {
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.start_url.startsWith(manifest.scope)).toBe(true);
+    const sizes = manifest.icons.filter((icon) => (icon.purpose ?? "any") === "any").map((icon) => icon.sizes);
+    expect(sizes).toEqual(expect.arrayContaining(["192x192", "512x512"]));
+    expect(manifest.icons.some((icon) => icon.purpose === "maskable")).toBe(true);
+    for (const icon of manifest.icons) expect(existsSync(fromApp(icon.src)), icon.src).toBe(true);
+    for (const shortcut of manifest.shortcuts ?? []) expect(shortcut.url.startsWith(`${manifest.scope}#/`), shortcut.url).toBe(true);
+  });
+
+  it("garde en cache des fichiers qui existent, et ne touche jamais aux appels vers le serveur de l'agent", () => {
+    const worker = read("app/sw.js");
+    const shell = JSON.parse(/const SHELL = (\[[^\]]+\]);/.exec(worker)?.[1] ?? "[]") as string[];
+    expect(shell.length).toBeGreaterThan(0);
+    for (const file of shell) expect(existsSync(fromApp(file)), file).toBe(true);
+    expect(worker).toContain('if (request.method !== "GET") return;');
+    expect(worker).toContain("if (url.origin !== self.location.origin) return;");
+  });
+});

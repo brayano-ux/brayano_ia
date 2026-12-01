@@ -1,0 +1,24 @@
+{
+  "id": "/app/",
+  "name": "Brayano IA",
+  "short_name": "Brayano IA",
+  "description": "Votre assistant WhatsApp : conversations, commandes, rendez-vous et réglages de l'agent.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/app/?source=app",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fa",
+  "theme_color": "#f5f7fa",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "../assets/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Conversations", "url": "/app/#/conversations", "icons": [{ "src": "../assets/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Commandes", "url": "/app/#/commandes", "icons": [{ "src": "../assets/app-icon-192.png", "sizes": "192x192" }] }
+  ]
+}

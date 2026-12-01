@@ -68,3 +68,4 @@
   .auth-card { padding: var(--space-6) var(--space-5); border-radius: var(--radius-xl); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
   .auth-brand-mobile { display: inline-flex; }
 }
+.auth-install { margin-top: var(--space-3); gap: 8px; }
