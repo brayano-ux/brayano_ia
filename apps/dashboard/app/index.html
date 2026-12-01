@@ -8,8 +8,15 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' data: blob: https: http://127.0.0.1:3000 http://localhost:3000; connect-src 'self' https://accounts.google.com/gsi/ https://www.facebook.com https://connect.facebook.net https://brayano-ia-5.onrender.com http://127.0.0.1:3000 http://localhost:3000; frame-src https://www.openstreetmap.org https://accounts.google.com/gsi/; object-src 'none'; base-uri 'none'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" href="../assets/logo-mark.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Brayano IA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="theme-color" content="#f5f7fa" />
     <script src="../src/theme-init.js"></script>
+    <script src="../src/install-early.js"></script>
     <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       /* Écran d'attente : affiché tout de suite, avant même le chargement des feuilles de style. */
