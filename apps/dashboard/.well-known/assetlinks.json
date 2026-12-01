@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brayanoia.app",
+      "sha256_cert_fingerprints": [
+        "CF:63:0D:C9:A2:C1:54:01:5C:51:82:27:69:9B:C2:42:08:F8:14:E4:8D:8C:42:56:F1:8C:B3:B3:79:A8:2C:F9"
+      ]
+    }
+  }
+]

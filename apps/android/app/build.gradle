@@ -1,0 +1,51 @@
+plugins {
+    id "com.android.application"
+}
+
+// La clé de signature n'est JAMAIS dans le dépôt : chemin et mots de passe viennent de l'environnement.
+def keystorePath = System.getenv("BRAYANO_KEYSTORE")
+
+android {
+    namespace "com.brayanoia.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.brayanoia.app"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("BRAYANO_KEYSTORE_PASSWORD")
+                keyAlias "brayano"
+                keyPassword System.getenv("BRAYANO_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : null
+        }
+    }
+
+    // L'analyse « lint » télécharge des outils supplémentaires et n'apporte rien à ce projet sans code propre.
+    lint {
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
