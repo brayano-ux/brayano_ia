@@ -1,6 +1,7 @@
 import { env } from "../config/env.js";
 import { prisma } from "../database/client.js";
 import { notifyOrganizationAdmins, notifyPlatformAdmins, buildQuotaReachedEmail, buildTrialLowCreditsEmail, buildSubscriptionExpiringEmail, buildCustomQuotaReachedEmail, buildCustomQuotaReachedPlatformEmail } from "../notifications/owner-notifications.js";
+import { notifyOrganizationPush } from "../notifications/push.service.js";
 import { PlanLimitError } from "../shared/errors.js";
 import { BILLING_PLANS, TRIAL, cheapestPlanWith, getBillingPlan, type BillingPlan, type PlanFeatures } from "./billing-plans.js";
 
@@ -130,9 +131,23 @@ export async function notifyQuotaReached(organizationId: string, reason: DenyRea
     if (custom) {
       void notifyOrganizationAdmins(organizationId, (organizationName) => buildCustomQuotaReachedEmail({ organizationName }));
       void notifyPlatformAdmins(organizationId, (organizationName) => buildCustomQuotaReachedPlatformEmail({ organizationName, messageLimit: custom.messageLimit }));
+      void notifyOrganizationPush(organizationId, {
+        category: "billing",
+        title: "⛔ Limite de messages atteinte",
+        body: "Votre assistant ne répond plus à vos clients jusqu'à la prochaine période. Contactez Brayano IA pour relever votre limite.",
+        url: "#/forfait",
+        tag: "billing",
+      });
       return true;
     }
     void notifyOrganizationAdmins(organizationId, (organizationName) => buildQuotaReachedEmail({ organizationName, reason }));
+    void notifyOrganizationPush(organizationId, {
+      category: "billing",
+      title: reason === "trial_exhausted" ? "⛔ Vos réponses offertes sont terminées" : "⛔ Votre forfait est épuisé ou terminé",
+      body: "Votre assistant ne répond plus à vos clients. Choisissez un forfait dans « Mon forfait » pour le réactiver.",
+      url: "#/forfait",
+      tag: "billing",
+    });
     return true;
   } catch (error) {
     console.error(`[org:${organizationId}] Avis de quota ignoré :`, error);
@@ -153,6 +168,13 @@ export async function notifyTrialLowCredits(organizationId: string, remaining: n
     });
     if (claimed.count === 0) return false;
     void notifyOrganizationAdmins(organizationId, (organizationName) => buildTrialLowCreditsEmail({ organizationName, remaining }));
+    void notifyOrganizationPush(organizationId, {
+      category: "billing",
+      title: `⏳ Plus que ${remaining} réponses offertes`,
+      body: "Choisissez un forfait dans « Mon forfait » pour que votre assistant continue de répondre sans interruption.",
+      url: "#/forfait",
+      tag: "billing",
+    });
     return true;
   } catch (error) {
     console.error(`[org:${organizationId}] Avis d'essai bientôt épuisé ignoré :`, error);
@@ -182,6 +204,13 @@ export async function checkExpiringSubscriptions(now = new Date()): Promise<numb
         const planName = planOrNull(subscription.plan)?.name ?? subscription.plan;
         void notifyOrganizationAdmins(subscription.organizationId, (organizationName) =>
           buildSubscriptionExpiringEmail({ organizationName, planName, expiresAt: subscription.expiresAt }));
+        void notifyOrganizationPush(subscription.organizationId, {
+          category: "billing",
+          title: `⏳ Votre forfait ${planName} se termine bientôt`,
+          body: `Il se termine le ${subscription.expiresAt.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Douala" })}. Renouvelez-le dans « Mon forfait » pour ne pas couper votre assistant.`,
+          url: "#/forfait",
+          tag: "billing",
+        });
         notified += 1;
       } catch (error) {
         console.error(`[org:${subscription.organizationId}] Avis d'abonnement bientôt terminé ignoré :`, error);

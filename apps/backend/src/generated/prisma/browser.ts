@@ -65,6 +65,11 @@ export type BillingSubscription = Prisma.BillingSubscriptionModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model PushSubscription
+ * Un appareil (téléphone, ordinateur) sur lequel une personne a autorisé les notifications.
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel
+/**
  * Model AllowedEmail
  * 
  */

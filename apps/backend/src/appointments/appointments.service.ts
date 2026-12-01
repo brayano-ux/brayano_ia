@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { prisma } from "../database/client.js";
 import { buildAppointmentEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
+import { customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import {
   computeFreeSlots,
@@ -382,6 +383,15 @@ export async function applyAiBooking(
           service: ("service" in decision ? decision.service : undefined) || agenda.serviceLabel,
         }),
       );
+      const who = customerLabel(context.contactName, context.contactPhone);
+      const service = ("service" in decision ? decision.service : undefined) || agenda.serviceLabel;
+      void notifyOrganizationPush(context.organizationId, {
+        category: "appointments",
+        title: kind === "booked" ? `📅 Nouveau rendez-vous : ${who}` : kind === "rescheduled" ? `📅 Rendez-vous déplacé : ${who}` : `📅 Rendez-vous annulé : ${who}`,
+        body: [whenLabel, service].filter(Boolean).join(" · ") || "Voir le détail dans vos rendez-vous.",
+        url: "#/rendez-vous",
+        tag: `appointment-${context.conversationId}`,
+      });
     }
     return { ...describeBookingOutcome(decision, agenda.config.timezone), kind: decision.kind };
   } catch (error) {

@@ -55,6 +55,11 @@ const envSchema = z.object({
   /** Un ou plusieurs modèles OpenRouter séparés par des virgules, essayés dans l'ordre (voir openRouterModels). */
   OPENROUTER_MODEL: z.string().default("openai/gpt-4o-mini"),
   OPENROUTER_TRANSCRIPTION_MODEL: z.string().trim().min(1).default("openai/whisper-1"),
+  /** Notifications sur le téléphone (Web Push). Les deux clés se génèrent une fois (npx web-push generate-vapid-keys). Vides : désactivées. */
+  VAPID_PUBLIC_KEY: z.string().trim().optional().or(z.literal("")),
+  VAPID_PRIVATE_KEY: z.string().trim().optional().or(z.literal("")),
+  /** Contact transmis aux services de notification (mailto:… ou https://…). Vide : SUPPORT_EMAIL. */
+  VAPID_SUBJECT: z.string().trim().optional().or(z.literal("")),
   SMTP_HOST: z.string().optional().or(z.literal("")),
   SMTP_PORT: z.coerce.number().int().positive().default(587),
   SMTP_USER: z.string().optional().or(z.literal("")),

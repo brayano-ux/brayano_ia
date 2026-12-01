@@ -36,6 +36,11 @@ describe("isAllowedForRole", () => {
     ["PUT", `${org}/orders/abc/payment`],
     ["POST", `${org}/appointments`],
     ["PUT", `${org}/appointments/abc`],
+    ["GET", "/push"],
+    ["POST", "/push/subscriptions"],
+    ["DELETE", "/push/subscriptions"],
+    ["PUT", "/push/preferences"],
+    ["POST", "/push/test"],
   ])("laisse l'employé faire %s %s", (method, url) => {
     expect(isAllowedForRole("AGENT", method, url)).toBe(true);
   });
@@ -73,6 +78,8 @@ describe("isAllowedForRole", () => {
     ["POST", "/organizations"],
     ["DELETE", `${org}/conversations/abc`],
     ["GET", "/anything-else"],
+    ["GET", "/push-anything"],
+    ["POST", "/push/other"],
   ])("refuse à l'employé %s %s", (method, url) => {
     expect(isAllowedForRole("AGENT", method, url)).toBe(false);
   });

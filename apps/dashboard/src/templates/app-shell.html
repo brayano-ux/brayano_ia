@@ -42,6 +42,7 @@
       <button type="button" class="nav-item admin-only" data-view="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-settings"/></svg><span>Paramètres</span></button>
       <p class="nav-group platform-only">Administration</p>
       <button type="button" class="nav-item platform-only" data-view="clients"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Clients</span></button>
+      <button type="button" class="nav-item nav-push hidden" data-open-push><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><span>Notifications</span></button>
       <button type="button" class="nav-item nav-install hidden" data-install-app><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg><span>Installer l'application</span></button>
       <button type="button" class="nav-item nav-help" data-open-help><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Aide et assistance</span></button>
     </nav>
@@ -70,6 +71,7 @@
             <button type="button" data-theme-choice="auto"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-monitor"/></svg>Auto</button>
           </div>
           <div class="menu-sep"></div>
+          <button type="button" class="menu-item hidden" role="menuitem" data-open-push><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg>Notifications</button>
           <button type="button" class="menu-item" role="menuitem" data-open-help><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lifebuoy"/></svg>Aide et assistance</button>
           <button type="button" class="menu-item" role="menuitem" data-open-palette><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>Recherche rapide<kbd data-shortcut-label>Ctrl K</kbd></button>
           <div class="menu-sep"></div>
@@ -199,3 +201,34 @@
     </div>
   </div>
 </div>
+
+<!-- Notifications sur le téléphone : activation sur cet appareil, essai et choix de ce qu'on reçoit. -->
+<aside class="drawer push-drawer" id="push-drawer" aria-labelledby="push-drawer-title" aria-hidden="true">
+  <header class="drawer-header">
+    <div>
+      <h2 id="push-drawer-title" class="drawer-title">Notifications</h2>
+      <p class="muted">Soyez prévenu sur ce téléphone, même quand l’application est fermée.</p>
+    </div>
+    <button type="button" class="btn-icon btn-ghost" data-drawer-close aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="drawer-body push-body">
+    <div class="push-status" id="push-status">
+      <span class="icon-tile" id="push-status-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg></span>
+      <div>
+        <p class="push-status-title" id="push-status-title">Notifications désactivées</p>
+        <p class="muted" id="push-status-text">Activez-les pour être prévenu tout de suite.</p>
+      </div>
+    </div>
+    <div class="push-actions">
+      <button type="button" class="btn btn-primary btn-block" id="push-enable" data-push-enable>Activer sur ce téléphone</button>
+      <button type="button" class="btn btn-secondary btn-block hidden" id="push-test">Envoyer une notification d’essai</button>
+      <button type="button" class="btn btn-ghost btn-block hidden" id="push-disable">Désactiver sur ce téléphone</button>
+      <button type="button" class="btn btn-secondary btn-block hidden" id="push-install" data-install-app>Installer l’application d’abord</button>
+    </div>
+    <section class="push-categories hidden" id="push-categories-section" aria-labelledby="push-categories-title">
+      <h3 id="push-categories-title" class="push-section-title">Ce que je reçois</h3>
+      <p class="muted">Ces choix valent pour tous vos appareils.</p>
+      <ul class="push-categories-list" id="push-categories"></ul>
+    </section>
+  </div>
+</aside>
