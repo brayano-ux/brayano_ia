@@ -25,6 +25,19 @@
     <div class="alert-actions admin-only"><button type="button" class="btn btn-sm btn-secondary" data-view-target="agent">Ouvrir l'agent</button></div>
   </div>
 
+  <!-- Notifications sur le téléphone : proposées tant qu'elles ne sont pas activées sur cet appareil. -->
+  <div id="push-banner" class="alert push-banner hidden" role="status">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg>
+    <div class="alert-body">
+      <p class="alert-title">Soyez prévenu sur ce téléphone</p>
+      <p>Un client veut vous parler, une commande arrive, un paiement est à vérifier : recevez une notification tout de suite.</p>
+    </div>
+    <div class="alert-actions">
+      <button type="button" class="btn btn-sm btn-primary" data-push-enable>Activer</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-push-dismiss>Plus tard</button>
+    </div>
+  </div>
+
   <!-- Guide de démarrage : 4 étapes validées automatiquement par le serveur. -->
   <section id="onboarding-guide" class="card onboarding-guide admin-only hidden" aria-labelledby="onboarding-summary">
     <div class="onboarding-heading">

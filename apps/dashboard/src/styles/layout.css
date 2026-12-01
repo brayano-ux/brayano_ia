@@ -241,3 +241,19 @@ body.role-agent .system-status { cursor: default; }
     .tabbar { background: color-mix(in srgb, var(--surface) 92%, transparent); }
   }
 }
+
+/* ----- Notifications sur le téléphone ----- */
+.push-banner { margin-bottom: var(--space-4); }
+.push-banner .alert-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-self: center; }
+.push-body { display: flex; flex-direction: column; gap: var(--space-5); }
+.push-status { display: flex; gap: var(--space-3); align-items: flex-start; }
+.push-status-title { font-weight: 700; font-size: var(--text-md, 1rem); margin-bottom: 2px; }
+.push-actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.push-section-title { font-size: var(--text-base); font-weight: 700; margin-bottom: 2px; }
+.push-categories-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.push-category { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 12px 14px; font-size: var(--text-sm); }
+.push-category + .push-category { border-top: 1px solid var(--border-soft); }
+@media (max-width: 640px) {
+  .push-banner { flex-wrap: wrap; }
+  .push-banner .alert-actions { width: 100%; padding-left: 32px; }
+}

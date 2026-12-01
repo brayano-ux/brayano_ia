@@ -25,6 +25,7 @@ import { applyPlatformAdmin, applyRole, isAgentRole, isViewForbidden, loadRole }
 import { initClients, loadClients } from "./features/clients/clients.js";
 import { initKeyboardAwareness } from "./ui/keyboard.js";
 import { initInstallApp } from "./features/install/install.js";
+import { initPush, loadPush } from "./features/notifications/push.js";
 import { initConfigAssistant } from "./features/config-assistant/config-assistant.js";
 import { isAuthenticated, readSession } from "./services/storage.js";
 import { isNetworkError } from "./services/api.js";
@@ -137,6 +138,7 @@ async function onAuthenticated() {
     await loadOrganizations(refreshAll);
     updateRealtimeHeader();
     void checkFirstLoginPersona();
+    void loadPush();
     // Retour depuis la page de paiement Chariow (voir redirect_url côté serveur) : on ramène
     // l'utilisateur directement sur « Mon forfait » et on attend la confirmation de l'activation.
     if (new URLSearchParams(window.location.search).get("chariow") === "done") {
@@ -258,6 +260,7 @@ function bootstrap() {
   initClients();
   initKeyboardAwareness();
   initInstallApp();
+  initPush();
   initHelp();
   initTeamSettings();
   initIgnoredContacts();

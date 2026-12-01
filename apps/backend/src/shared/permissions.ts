@@ -17,6 +17,8 @@ interface Rule {
 const AGENT_RULES: Rule[] = [
   { methods: ["GET"], pattern: /^\/me(?:\?.*)?$/ },
   { methods: ["GET"], pattern: /^\/organizations(?:\?.*)?$/ },
+  // Ses propres notifications sur le téléphone (appareils, catégories reçues, essai)
+  { methods: ["GET", "POST", "PUT", "DELETE"], pattern: /^\/push(?:\/(?:subscriptions|preferences|test))?(?:\?.*)?$/ },
   // Consultation
   { methods: ["GET"], pattern: new RegExp(`${ORG}/(?:stats|orders|appointments|products|prospects/export|ai-corrections|conversations)${END}`) },
   { methods: ["GET"], pattern: new RegExp(`${ORG}/whatsapp/status${END}`) },

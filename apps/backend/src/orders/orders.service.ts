@@ -4,6 +4,7 @@ import { NotFoundError } from "../shared/errors.js";
 import { setPaymentCheckPending } from "../conversations/conversations.service.js";
 import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
+import { customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
 import {
   decideOrder,
   decideOrderCancellation,
@@ -251,6 +252,14 @@ export async function applyAiOrder(
         notes: decision.notes,
       }),
     );
+    const orderTotal = decision.total !== null ? ` · ${formatAmount(decision.total)}` : "";
+    void notifyOrganizationPush(context.organizationId, {
+      category: "orders",
+      title: `🛍️ Nouvelle commande de ${customerLabel(decision.customerName, decision.phone ?? context.contactPhone)}`,
+      body: `${decision.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
+      url: "#/commandes",
+      tag: `order-${context.conversationId}`,
+    });
     return { ...describeOrderOutcome(decision), kind: "create" };
   } catch (error) {
     console.error(`❌ [orders:${context.organizationId}] Échec de l'enregistrement de la commande :`, error);
@@ -288,6 +297,16 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
         totalLabel: order?.total != null ? formatAmount(order.total) : null,
       }),
     );
+    const who = customerLabel(context.contactName, context.contactPhone);
+    void notifyOrganizationPush(context.organizationId, {
+      category: "orders",
+      title: decision.kind === "cancel" ? `❌ Commande annulée par ${who}` : `⚠️ ${who} veut annuler sa commande`,
+      body: decision.kind === "cancel"
+        ? `${items.map((item) => `${item.quantity} × ${item.name}`).join(", ")} : la commande a été annulée.`
+        : "La commande est déjà confirmée : répondez-lui pour décider ensemble.",
+      url: "#/commandes",
+      tag: `order-${context.conversationId}`,
+    });
   }
   return { ...describeOrderOutcome(decision), kind: decision.kind };
 }

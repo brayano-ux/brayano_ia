@@ -1,3 +1,4 @@
+import { notifyOrganizationPush } from "./push.service.js";
 import { env } from "../config/env.js";
 import { prisma } from "../database/client.js";
 import { getPlatformAdminEmails } from "../organizations/platform-admins.js";
@@ -213,6 +214,13 @@ export async function sendClientDisconnectEmail(outage: ConnectionOutage, nowMs:
   const details = await loadOrganizationDetails(outage.organizationId);
   if (!details) return 0;
   const { subject, text } = buildClientDisconnectEmail(details, outage, nowMs);
+  void notifyOrganizationPush(outage.organizationId, {
+    category: "assistant",
+    title: "⚠️ WhatsApp déconnecté : l'assistant ne répond plus",
+    body: `Déconnecté depuis ${formatDuration(nowMs - outage.since.getTime())}. Touchez ici pour le reconnecter.`,
+    url: "#/whatsapp",
+    tag: "whatsapp",
+  });
   return deliverToClient(details, subject, text);
 }
 
@@ -220,5 +228,12 @@ export async function sendClientRecoveredEmail(outage: ConnectionOutage) {
   const details = await loadOrganizationDetails(outage.organizationId);
   if (!details) return 0;
   const { subject, text } = buildClientRecoveredEmail(details);
+  void notifyOrganizationPush(outage.organizationId, {
+    category: "assistant",
+    title: "✅ WhatsApp reconnecté",
+    body: "Votre assistant répond de nouveau à vos clients.",
+    url: "#/whatsapp",
+    tag: "whatsapp",
+  });
   return deliverToClient(details, subject, text);
 }

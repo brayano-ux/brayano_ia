@@ -59,6 +59,8 @@ export function showDashboard() {
 }
 
 export function logoutUser(mode = "login") {
+  // Les notifications de ce téléphone appartiennent à la personne qui se déconnecte : elles s'arrêtent avec sa session.
+  if (isAuthenticated()) document.dispatchEvent(new CustomEvent("brayano:before-logout"));
   // On prévient le serveur pour qu'il supprime la session : le jeton ne doit plus servir après la déconnexion.
   if (isAuthenticated()) void api("/logout", { method: "POST" }).catch(() => undefined);
   clearSession();

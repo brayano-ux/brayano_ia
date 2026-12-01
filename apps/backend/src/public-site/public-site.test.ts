@@ -312,6 +312,15 @@ describe("application installable (tableau de bord)", () => {
     expect(worker).toContain('if (request.method !== "GET") return;');
     expect(worker).toContain("if (url.origin !== self.location.origin) return;");
   });
+
+  it("affiche les notifications reçues et ouvre la page concernée au toucher, sans sortir de l'application", () => {
+    const worker = read("app/sw.js");
+    expect(worker).toContain('self.addEventListener("push"');
+    expect(worker).toContain('self.addEventListener("notificationclick"');
+    // L'adresse ouverte est toujours celle du tableau de bord : seule la partie « #/… » vient de la notification.
+    expect(worker).toContain("const target = new URL(self.registration.scope);");
+    for (const icon of ["../assets/app-icon-192.png"]) expect(existsSync(fromApp(icon)), icon).toBe(true);
+  });
 });
 
 describe("application Android", () => {

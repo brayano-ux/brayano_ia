@@ -37,7 +37,8 @@ import { applyAiOrder, getContactOrderState, loadOrderPrompt } from "../orders/o
 import { withConversationReplyQueue, withConversationSendLock } from "../conversations/conversation-send-lock.js";
 import { prisma } from "../database/client.js";
 import { deleteClientMediaFile, saveClientMedia, type StoredClientMedia } from "../media/client-media.service.js";
-import { buildAiUnavailableEmail, buildHandoffEmail, buildMediaReceivedEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
+import { buildAiUnavailableEmail, buildHandoffEmail, buildMediaReceivedEmail, describeHandoffReason, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
+import { conversationUrl, customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
 import { getPlatformSuspension } from "../organizations/platform-suspension.service.js";
 import { notifyQuotaReached, notifyTrialLowCredits, releaseAiResponse, reserveAiResponse, type AiResponseEntitlement } from "../billing/subscription.service.js";
 import { registerQualifiedLead } from "../lead-routing/lead-routing.service.js";
@@ -136,6 +137,13 @@ async function handleAiUnavailable(input: {
       aiUnavailableNoticeAt.set(input.organizationId, now);
       void notifyOrganizationAdmins(input.organizationId, (organizationName) =>
         buildAiUnavailableEmail({ organizationName, contactLabel: `+${jidToPhone(input.contactJid)}`, detail: null }));
+      void notifyOrganizationPush(input.organizationId, {
+        category: "assistant",
+        title: "⚠️ L'assistant ne peut pas répondre en ce moment",
+        body: `+${jidToPhone(input.contactJid)} a reçu un message d'attente. Répondez-lui vous-même si c'est urgent.`,
+        url: conversationUrl(input.conversationId),
+        tag: "ai-unavailable",
+      });
     }
     console.error(`❌ [org:${input.organizationId}] IA indisponible : message d'attente ${alreadyWaiting ? "déjà envoyé" : "envoyé"}, l'assistant réessaiera au prochain message.`);
   } catch (error) {
@@ -230,6 +238,13 @@ async function reportReceivedMedia(input: {
         summary: received.summary,
       }),
     );
+    void notifyOrganizationPush(organizationId, {
+      category: "payments",
+      title: `🧾 Preuve de paiement de ${customerLabel(input.leadName, jidToPhone(input.fromJid))}`,
+      body: "Vérifiez votre solde Orange Money / MTN MoMo avant de livrer.",
+      url: conversationUrl(conversationId),
+      tag: `payment-${conversationId}`,
+    });
   } catch (error) {
     console.error(`❌ [org:${organizationId}] Signalement du fichier reçu ignoré :`, error);
   }
@@ -882,6 +897,13 @@ async function notifyHandoff(input: {
         leadData: input.leadData,
       }),
     );
+    void notifyOrganizationPush(input.organizationId, {
+      category: "conversations",
+      title: `🙋 ${customerLabel(readLeadName(input.leadData), jidToPhone(input.fromJid))} veut parler à une personne`,
+      body: `${describeHandoffReason(input.intent)} L'agent vous a passé la main : répondez-lui depuis la conversation.`,
+      url: conversationUrl(input.conversationId),
+      tag: `handoff-${input.conversationId}`,
+    });
   } catch (error) {
     console.error(`❌ [org:${input.organizationId}] Email de prise de relais ignoré :`, error);
   }

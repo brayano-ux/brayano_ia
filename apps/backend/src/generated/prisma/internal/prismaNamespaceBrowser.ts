@@ -60,6 +60,7 @@ export const ModelName = {
   BillingPayment: 'BillingPayment',
   BillingSubscription: 'BillingSubscription',
   User: 'User',
+  PushSubscription: 'PushSubscription',
   AllowedEmail: 'AllowedEmail',
   SignupVerification: 'SignupVerification',
   PasswordResetVerification: 'PasswordResetVerification',
@@ -258,10 +259,26 @@ export const UserScalarFieldEnum = {
   role: 'role',
   active: 'active',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  pushPreferences: 'pushPreferences'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  lastSuccessAt: 'lastSuccessAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
 
 
 export const AllowedEmailScalarFieldEnum = {

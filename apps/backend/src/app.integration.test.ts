@@ -80,6 +80,53 @@ describe.skipIf(!integrationEnabled)("API complète (HTTP, base réelle)", () =>
     void other;
   });
 
+  describe("notifications sur le téléphone", () => {
+    const subscription = { endpoint: "https://fcm.googleapis.com/fcm/send/appareil-1", keys: { p256dh: "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM", auth: "tBHItJI5svbpez7KI4CCXg" } };
+
+    it("le propriétaire enregistre son téléphone, coupe une catégorie, puis retire l'appareil", async () => {
+      const { token } = await setup();
+      const initial = await app.inject({ method: "GET", url: "/push", headers: authed(token) });
+      expect(initial.statusCode).toBe(200);
+      expect(initial.json()).toMatchObject({ enabled: false, publicKey: null, devices: 0 });
+      expect(initial.json().categories.map((category: { key: string }) => category.key)).toEqual(["conversations", "payments", "orders", "appointments", "assistant", "billing"]);
+
+      const saved = await app.inject({ method: "POST", url: "/push/subscriptions", headers: authed(token), payload: subscription });
+      expect(saved.statusCode).toBe(200);
+      expect(saved.json().devices).toBe(1);
+      // Le même appareil réenregistré (nouvelle visite) ne compte pas en double.
+      expect((await app.inject({ method: "POST", url: "/push/subscriptions", headers: authed(token), payload: subscription })).json().devices).toBe(1);
+
+      const preferences = await app.inject({ method: "PUT", url: "/push/preferences", headers: authed(token), payload: { billing: false } });
+      expect(preferences.json().categories.find((category: { key: string }) => category.key === "billing")).toMatchObject({ enabled: false });
+      expect((await app.inject({ method: "PUT", url: "/push/preferences", headers: authed(token), payload: { inconnue: true } })).statusCode).toBe(400);
+
+      const removed = await app.inject({ method: "DELETE", url: "/push/subscriptions", headers: authed(token), payload: { endpoint: subscription.endpoint } });
+      expect(removed.json().devices).toBe(0);
+    });
+
+    it("refuse une adresse de notification qui n'est pas en https", async () => {
+      const { token } = await setup();
+      const response = await app.inject({ method: "POST", url: "/push/subscriptions", headers: authed(token), payload: { ...subscription, endpoint: "http://exemple.test/x" } });
+      expect(response.statusCode).toBe(400);
+    });
+
+    it("un employé gère ses propres notifications, sans les catégories réservées au propriétaire", async () => {
+      const { organization, token } = await setup();
+      await app.inject({ method: "POST", url: `/organizations/${organization.id}/team`, headers: authed(token), payload: { name: "Fatou", email: "fatou@example.com", password: PASSWORD } });
+      const { token: agentToken } = await login("fatou@example.com");
+      const state = await app.inject({ method: "GET", url: "/push", headers: authed(agentToken) });
+      expect(state.statusCode).toBe(200);
+      expect(state.json().categories.map((category: { key: string }) => category.key)).toEqual(["conversations", "payments", "orders", "appointments"]);
+      expect((await app.inject({ method: "POST", url: "/push/subscriptions", headers: authed(agentToken), payload: subscription })).statusCode).toBe(200);
+      const stored = await prisma.pushSubscription.findUniqueOrThrow({ where: { endpoint: subscription.endpoint }, include: { user: true } });
+      expect(stored.user.email).toBe("fatou@example.com");
+    });
+
+    it("refuse sans connexion", async () => {
+      expect((await app.inject({ method: "GET", url: "/push" })).statusCode).toBe(401);
+    });
+  });
+
   describe("équipe et droits", () => {
     async function addAgent(ownerToken: string, organizationId: string, email = "fatou@example.com") {
       return app.inject({ method: "POST", url: `/organizations/${organizationId}/team`, headers: authed(ownerToken), payload: { name: "Fatou", email, password: PASSWORD } });
