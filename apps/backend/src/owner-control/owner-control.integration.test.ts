@@ -68,6 +68,20 @@ describe.skipIf(!integrationEnabled)("pilotage de l'agent par WhatsApp (base ré
     expect(clientAi).toHaveLength(0);
   });
 
+  it("reconnaît un numéro de gestion qui arrive sous un identifiant masqué « @lid »", async () => {
+    const { organization } = await shop();
+    await addManagerNumber(organization.id, { whatsappNumber: OWNER });
+    scriptInterpreter([{ actions: [{ type: "help" }], message: null }]);
+    const whatsapp = Object.assign(new FakeWhatsApp(), {
+      phoneJidForLid: async (jid: string) => (jid === "98765432101234@lid" ? `${OWNER}:3@s.whatsapp.net` : null),
+    });
+
+    await deliver(organization.id, whatsapp, inbound(OWNER, "aide", { fromJid: "98765432101234@lid" }));
+
+    expect(whatsapp.sent).toEqual([expect.objectContaining({ jid: "98765432101234@lid", text: expect.stringContaining("Pilotez votre agent") })]);
+    expect(await prisma.conversation.count()).toBe(0);
+  });
+
   it("un client normal continue de passer par l'agent", async () => {
     const { organization } = await shop();
     await addManagerNumber(organization.id, { whatsappNumber: OWNER });

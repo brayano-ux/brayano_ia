@@ -87,6 +87,8 @@
 @media (max-width: 720px) {
   .owner-manager-form, .owner-notice-form { grid-template-columns: 1fr; padding-inline: var(--space-4); }
   .owner-manager-form .btn, .owner-notice-form .btn { width: 100%; }
+  /* Sur téléphone, l'aide sur l'indicatif reste juste sous le champ du numéro. */
+  .owner-manager-form > .field + .field, .owner-manager-form > .btn { order: 1; }
 }
 .owner-options .setting-row + .setting-row { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-soft); }
 @media (max-width: 720px) { .owner-options .form-actions .btn { width: 100%; } }

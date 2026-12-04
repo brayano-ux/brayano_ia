@@ -437,6 +437,16 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     this.humanMessageHandlers.push(handler);
   }
 
+  async phoneJidForLid(jid: string): Promise<string | null> {
+    if (!jid.endsWith("@lid") || !this.socket) return null;
+    try {
+      const phoneJid = await this.socket.signalRepository.lidMapping.getPNForLID(jid);
+      return phoneJid?.endsWith("@s.whatsapp.net") ? phoneJid : null;
+    } catch {
+      return null;
+    }
+  }
+
   onSelfMessage(handler: (message: IncomingWhatsAppMessage) => void): void {
     this.selfMessageHandlers.push(handler);
   }

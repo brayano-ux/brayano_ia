@@ -97,7 +97,11 @@ export async function handleManagerInbound(
   context: { organizationId: string; instance: WhatsAppProvider; now?: Date },
   message: IncomingWhatsAppMessage,
 ): Promise<boolean> {
-  if (!(await isManagerNumber(context.organizationId, message.fromJid))) return false;
+  // WhatsApp masque parfois le numéro derrière un identifiant « @lid » : on retrouve le numéro quand c'est possible.
+  const senderJid = message.fromJid.endsWith("@lid")
+    ? (await context.instance.phoneJidForLid?.(message.fromJid).catch(() => null)) ?? message.fromJid
+    : message.fromJid;
+  if (!(await isManagerNumber(context.organizationId, senderJid))) return false;
   try {
     await reply(context.organizationId, message, message.fromJid, context.instance, context.now ?? new Date());
   } catch (error) {
