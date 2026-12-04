@@ -19,6 +19,7 @@ import { initHelp } from "./features/help/help.js";
 import { handleChariowReturn, initBilling, loadBilling, refreshBillingBanner } from "./features/billing/billing.js";
 import { initTeamSettings, loadTeam } from "./features/settings/team-settings.js";
 import { initIgnoredContacts, loadIgnoredContacts } from "./features/settings/ignored-contacts.js";
+import { initOwnerControl, loadOwnerControl } from "./features/settings/owner-control.js";
 import { initSettingsTabs } from "./features/settings/settings-tabs.js";
 import { checkFirstLoginPersona, initPersonaPicker } from "./features/persona/persona.js";
 import { applyPlatformAdmin, applyRole, isAgentRole, isViewForbidden, loadRole } from "./features/navigation/roles.js";
@@ -91,6 +92,7 @@ const viewLoaders = {
     loadRoutingConfig();
     loadTeam();
     loadIgnoredContacts();
+    loadOwnerControl();
   },
   whatsapp: loadWhatsApp,
   clients: loadClients,
@@ -264,6 +266,7 @@ function bootstrap() {
   initHelp();
   initTeamSettings();
   initIgnoredContacts();
+  initOwnerControl();
   initSettingsTabs();
   initPersonaPicker(() => setView("whatsapp", viewLoaders));
   initDelaySettings();

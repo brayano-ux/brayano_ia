@@ -57,6 +57,7 @@ const ACTION_RESULTS = {
     nothing_to_cancel: "Aucune commande à annuler",
     missing: "Information manquante pour la commande (adresse ou nom)",
     unknown_product: "Produit absent du catalogue",
+    out_of_stock: "Article en rupture de stock",
   },
 };
 

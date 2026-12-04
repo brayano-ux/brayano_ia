@@ -25,6 +25,7 @@ const updateProductSchema = z.object({
   category: z.string().trim().max(120).optional(),
   price: z.string().trim().max(80).optional(),
   active: z.boolean().optional(),
+  outOfStock: z.boolean().optional(),
 }).refine((input) => Object.keys(input).length > 0, "Aucune modification fournie.");
 
 export async function productsRoute(app: FastifyInstance) {

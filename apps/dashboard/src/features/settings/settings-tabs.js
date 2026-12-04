@@ -1,7 +1,7 @@
 import { $, $$ } from "../../utils/dom.js";
 
 /**
- * Onglets de la page Paramètres : Réponses, Équipe, Numéros à ignorer, Zones et commerciaux.
+ * Onglets de la page Paramètres : Réponses, Piloter par WhatsApp, Équipe, Numéros à ignorer, Zones et commerciaux.
  * Une seule section visible à la fois au lieu d'une colonne de plusieurs écrans de haut.
  */
 export function openSettingsTab(tab) {

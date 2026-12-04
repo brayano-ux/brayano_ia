@@ -30,6 +30,9 @@ model Organization {
   orderSettings            OrderSettings?
   orders                   Order[]
   aiCorrections            AiCorrection[]
+  managerNumbers           ManagerNumber[]
+  agentNotices             AgentNotice[]
+  ownerControl             OwnerControlSettings?
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -98,6 +101,8 @@ model Product {
   price          String?
   imageUrl       String?  @map("image_url")
   active         Boolean  @default(true)
+  /// En rupture : l'agent connaît l'article mais dit qu'il n'est pas disponible et ne le vend pas.
+  outOfStock     Boolean  @default(false) @map("out_of_stock")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -776,4 +781,54 @@ model LandingPageView {
   @@index([day])
   @@index([day, visitorHash])
   @@map("landing_page_views")
+}
+
+/// Numéro personnel autorisé à piloter l'agent par WhatsApp (« rupture robe rouge », « combien j'ai vendu ? »)
+/// et à recevoir le bilan du soir. Ses messages ne sont jamais traités comme ceux d'un client.
+model ManagerNumber {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  whatsappNumber String   @map("whatsapp_number")
+  label          String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, whatsappNumber])
+  @@index([organizationId])
+  @@map("manager_numbers")
+}
+
+/// Annonce du moment donnée par le propriétaire (promotion, fermeture exceptionnelle…), connue de l'agent jusqu'à sa fin.
+model AgentNotice {
+  id             String    @id @default(uuid())
+  organizationId String    @map("organization_id")
+  text           String
+  /// Dernier jour inclus (date locale AAAA-MM-JJ) ; absent = jusqu'à ce que le propriétaire la retire.
+  endsOn         String?   @map("ends_on")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@map("agent_notices")
+}
+
+/// Pilotage de l'agent par WhatsApp et bilan du soir.
+model OwnerControlSettings {
+  organizationId     String   @id @map("organization_id")
+  /// Le propriétaire peut aussi écrire à son agent dans la discussion « Moi » du téléphone de l'entreprise.
+  selfChatEnabled    Boolean  @default(false) @map("self_chat_enabled")
+  dailyReportEnabled Boolean  @default(true) @map("daily_report_enabled")
+  /// Heure locale d'envoi du bilan (0-23).
+  dailyReportHour    Int      @default(20) @map("daily_report_hour")
+  /// Jour local (AAAA-MM-JJ) du dernier bilan envoyé : jamais deux bilans le même jour.
+  dailyReportLastDay String?  @map("daily_report_last_day")
+  /// Questions sans réponse du dernier bilan, numérotées : « 2 : la livraison coûte 1 000 F » y répond.
+  lastReportQuestions Json?   @map("last_report_questions")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("owner_control_settings")
 }

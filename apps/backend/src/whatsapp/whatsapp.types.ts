@@ -76,5 +76,9 @@ export interface WhatsAppProvider {
   onMessage(handler: (message: IncomingWhatsAppMessage) => void): void;
   /** Un humain écrit à un prospect depuis le téléphone : l'IA doit se mettre en pause. */
   onHumanMessage?(handler: (message: HumanOutgoingMessage) => void): void;
+  /** Message écrit dans la discussion « Moi » du téléphone de l'entreprise (le propriétaire s'écrit à lui-même). */
+  onSelfMessage?(handler: (message: IncomingWhatsAppMessage) => void): void;
+  /** Numéro (JID @s.whatsapp.net) derrière un identifiant masqué « @lid », si WhatsApp l'a déjà fait connaître ; null sinon. */
+  phoneJidForLid?(jid: string): Promise<string | null>;
   onConnectionUpdate(handler: (update: ConnectionUpdatePayload) => void): void;
 }

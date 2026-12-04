@@ -72,3 +72,21 @@ export function extractHumanOutgoing(msg: RawMessage, botSent: BotSentIds, nowMs
 
   return { externalId: msg.key.id, toJid, text: text?.trim() ? text : null, timestamp };
 }
+
+/**
+ * Vrai si le message est écrit dans la discussion « Moi » (le propriétaire s'écrit à lui-même depuis le téléphone
+ * de l'entreprise). WhatsApp désigne ce numéro soit par son numéro de téléphone, soit par son identifiant « lid ».
+ */
+export function isOwnChat(
+  key: { remoteJid?: string | null; remoteJidAlt?: string | null },
+  user: { id?: string | null; lid?: string | null } | null | undefined,
+): boolean {
+  const bare = (jid: string | null | undefined) => (jid ?? "").split("@")[0]!.split(":")[0]!;
+  const own = [bare(user?.id), bare(user?.lid)].filter(Boolean);
+  if (!own.length) return false;
+  return [key.remoteJid, key.remoteJidAlt].some((jid) => {
+    if (!jid || jid.endsWith("@g.us") || jid === "status@broadcast") return false;
+    const id = bare(jid);
+    return Boolean(id) && own.includes(id);
+  });
+}

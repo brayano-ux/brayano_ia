@@ -1,15 +1,16 @@
-<!-- VUE : PARAMÈTRES — délai de réponse, équipe, numéros ignorés, zones et commerciaux. -->
+<!-- VUE : PARAMÈTRES — délai de réponse, pilotage par WhatsApp, équipe, numéros ignorés, zones et commerciaux. -->
 <section id="settings-view" class="view hidden">
   <header class="page-header">
     <div>
       <h1 class="page-title">Paramètres</h1>
-      <p class="page-subtitle">Le rythme de réponse de l’agent, votre équipe, les numéros à ignorer et la répartition de vos prospects.</p>
+      <p class="page-subtitle">Le rythme de réponse de l’agent, son pilotage par WhatsApp, votre équipe, les numéros à ignorer et la répartition de vos prospects.</p>
     </div>
   </header>
 
   <div class="settings-layout">
     <nav class="settings-nav settings-tabs" role="tablist" aria-label="Sections des paramètres">
       <button type="button" class="settings-nav-item active" role="tab" data-settings-tab="responses"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-timer"/></svg><span>Réponses</span></button>
+      <button type="button" class="settings-nav-item" role="tab" data-settings-tab="owner"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Piloter par WhatsApp</span></button>
       <button type="button" class="settings-nav-item" role="tab" data-settings-tab="team"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg><span>Équipe</span></button>
       <button type="button" class="settings-nav-item" role="tab" data-settings-tab="ignored"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ban"/></svg><span>Numéros à ignorer</span></button>
       <button type="button" class="settings-nav-item" role="tab" data-settings-tab="routing"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-route"/></svg><span>Zones et commerciaux</span></button>
@@ -32,6 +33,68 @@
           </div>
           <div class="form-actions"><button class="btn btn-primary" id="save-settings" type="button">Enregistrer le délai</button></div>
         </form>
+      </div>
+
+      <!-- ============ Piloter l'agent par WhatsApp ============ -->
+      <div class="settings-pane hidden" data-settings-pane="owner">
+        <section class="card card-pad owner-intro settings-card" aria-labelledby="owner-title">
+          <div class="pane-head">
+            <h2 id="owner-title">Pilotez votre agent depuis WhatsApp</h2>
+            <p>Plus besoin d’ouvrir le tableau de bord : écrivez à votre agent, ou envoyez-lui un vocal, depuis votre téléphone. Il fait le changement et vous confirme ce qui a été modifié. Chaque soir, il vous envoie aussi le bilan de la journée.</p>
+          </div>
+          <ul class="owner-examples" aria-label="Exemples de messages">
+            <li><b>« rupture robe rouge »</b><span>l’agent dit aux clients qu’elle n’est plus disponible</span></li>
+            <li><b>« la robe bleue passe à 15000 »</b><span>le prix change tout de suite</span></li>
+            <li><b>« promo -20 % sur tout ce weekend »</b><span>l’agent en parle aux clients jusqu’à dimanche</span></li>
+            <li><b>« combien j’ai vendu aujourd’hui ? »</b><span>les chiffres du jour, et les commandes à traiter</span></li>
+            <li><b>« mets l’agent en pause »</b><span>il ne répond plus jusqu’à « reprends »</span></li>
+          </ul>
+          <p class="owner-hint" id="owner-business-number" hidden></p>
+        </section>
+
+        <section class="card owner-managers settings-card" aria-labelledby="owner-managers-title">
+          <div class="card-header"><div><h2 class="card-title" id="owner-managers-title">Vos numéros de gestion</h2><p class="card-subtitle">Le numéro WhatsApp personnel du propriétaire, ou d’un gérant de confiance. Seuls ces numéros peuvent donner des ordres à l’agent : leurs messages ne sont jamais traités comme ceux d’un client.</p></div></div>
+          <div id="owner-managers-list" class="list" aria-live="polite"><div class="skeleton-row"><span class="skeleton skeleton-circle"></span><span class="grow stack-sm"><span class="skeleton skeleton-line" style="width:35%"></span></span></div></div>
+          <form id="owner-manager-form" class="owner-manager-form">
+            <label class="field"><span class="field-label">Numéro WhatsApp</span><input id="owner-manager-number" type="text" inputmode="tel" required placeholder="+237 6 90 00 00 00" aria-describedby="owner-manager-number-hint" /></label>
+            <label class="field"><span class="field-label">Nom <span class="optional">facultatif</span></span><input id="owner-manager-label" type="text" maxlength="60" placeholder="Ex. Mon téléphone, Gérant Akwa" /></label>
+            <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter</button>
+            <p class="field-hint owner-form-hint" id="owner-manager-number-hint">Hors du Cameroun, commencez par l’indicatif du pays (ex. +33 6 12 34 56 78).</p>
+          </form>
+        </section>
+
+        <section class="card card-pad owner-options settings-card" aria-label="Options">
+          <div class="setting-row">
+            <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+            <div class="setting-text">
+              <p class="setting-title">Écrire depuis la discussion « Moi »</p>
+              <p class="setting-desc">Si vous n’avez qu’un seul téléphone, celui de l’entreprise : ouvrez dans WhatsApp la discussion avec vous-même (« Moi ») et écrivez-y à votre agent. Laissez désactivé si vous utilisez cette discussion pour vos notes personnelles.</p>
+            </div>
+            <label class="switch"><input id="owner-self-chat" type="checkbox" aria-label="Écrire depuis la discussion Moi" /><span class="switch-track" aria-hidden="true"></span></label>
+          </div>
+          <div class="setting-row">
+            <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bar-chart"/></svg></span>
+            <div class="setting-text">
+              <p class="setting-title">Bilan du soir sur WhatsApp</p>
+              <p class="setting-desc">Clients, commandes et ventes du jour, ce qui vous attend demain, et les questions auxquelles l’agent n’a pas su répondre. Répondez « 1 : … » et il retient la bonne réponse.</p>
+              <label class="owner-hour"><span>Envoyé à</span>
+                <select id="owner-report-hour" aria-label="Heure du bilan du soir"></select>
+              </label>
+            </div>
+            <label class="switch"><input id="owner-report-enabled" type="checkbox" aria-label="Bilan du soir sur WhatsApp" /><span class="switch-track" aria-hidden="true"></span></label>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-secondary" id="owner-report-now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg>Recevoir le bilan maintenant</button></div>
+        </section>
+
+        <section class="card owner-notices settings-card" aria-labelledby="owner-notices-title">
+          <div class="card-header"><div><h2 class="card-title" id="owner-notices-title">Annonces du moment</h2><p class="card-subtitle">Promotion, fermeture exceptionnelle, nouveauté… L’agent en parle aux clients jusqu’à la date de fin, puis l’annonce disparaît toute seule. Vous pouvez aussi les donner par WhatsApp.</p></div></div>
+          <div id="owner-notices-list" class="list" aria-live="polite"></div>
+          <form id="owner-notice-form" class="owner-notice-form">
+            <label class="field owner-notice-text"><span class="field-label">Annonce</span><input id="owner-notice-text" type="text" maxlength="300" required placeholder="Ex. -20 % sur toutes les robes" /></label>
+            <label class="field"><span class="field-label">Jusqu’au <span class="optional">facultatif</span></span><input id="owner-notice-end" type="date" /></label>
+            <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-megaphone"/></svg>Publier</button>
+          </form>
+        </section>
       </div>
 
       <!-- ============ Équipe ============ -->

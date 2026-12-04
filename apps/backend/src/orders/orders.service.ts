@@ -181,7 +181,8 @@ export async function previewAiOrder(
     const decision = decideOrderCancellation(simulatedLatest ? [{ id: "simulated", status: "NEW", createdAt: new Date() }] : []);
     return { decision, outcome: { ...describeOrderOutcome(decision), kind: decision.kind }, order: null as null | { items: Array<{ quantity: number; name: string }>; total: number | null; address: string } };
   }
-  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true } });
+  // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
+  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true } });
   const decision = decideOrder({ request, catalog, fallbackName: "Client test", fallbackPhone: null });
   return {
     decision,
@@ -200,9 +201,10 @@ export async function applyAiOrder(
     if (request.action === "cancel") {
       return await applyOrderCancellation(context);
     }
+    // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
     const catalog = await prisma.product.findMany({
       where: { organizationId: context.organizationId, active: true },
-      select: { id: true, name: true, price: true },
+      select: { id: true, name: true, price: true, outOfStock: true },
     });
     const decision = decideOrder({
       request,

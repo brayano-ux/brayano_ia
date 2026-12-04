@@ -103,7 +103,7 @@ export async function listProducts(organizationId: string) {
 export async function listProductsForAssistant(organizationId: string) {
   const products = await prisma.product.findMany({
     where: { organizationId, active: true },
-    select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true },
+    select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true, outOfStock: true },
     orderBy: { updatedAt: "desc" },
     take: CATALOG_MAX_PRODUCTS,
   });
@@ -131,7 +131,14 @@ export async function createProduct(
 export async function updateProduct(
   organizationId: string,
   productId: string,
-  input: { name?: string | undefined; description?: string | undefined; category?: string | undefined; price?: string | undefined; active?: boolean | undefined },
+  input: {
+    name?: string | undefined;
+    description?: string | undefined;
+    category?: string | undefined;
+    price?: string | undefined;
+    active?: boolean | undefined;
+    outOfStock?: boolean | undefined;
+  },
 ) {
   const product = await prisma.product.findFirst({ where: { id: productId, organizationId } });
   if (!product) throw new NotFoundError("Produit introuvable.");
@@ -144,6 +151,7 @@ export async function updateProduct(
       ...(input.category !== undefined ? { category: input.category.trim() || null } : {}),
       ...(input.price !== undefined ? { price: input.price.trim() || null } : {}),
       ...(input.active !== undefined ? { active: input.active } : {}),
+      ...(input.outOfStock !== undefined ? { outOfStock: input.outOfStock } : {}),
     },
   });
 }

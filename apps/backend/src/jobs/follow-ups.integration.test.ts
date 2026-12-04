@@ -72,6 +72,20 @@ describe.skipIf(!integrationEnabled)("relances automatiques (base réelle)", () 
     expect(last.aiMeta).toMatchObject({ kind: "follow_up", number: 1 });
   });
 
+  it("ne relance pas un numéro de gestion (le téléphone du propriétaire qui avait essayé l'agent)", async () => {
+    const { organization } = await createTestOrganization();
+    await enable(organization.id);
+    await seed(organization.id, { jid: "237690111222@s.whatsapp.net" });
+    await prisma.managerNumber.create({ data: { organizationId: organization.id, whatsappNumber: "237690111222" } });
+    const calls = installScriptedAi([aiReply({ reply: "Une relance." })]);
+    const { deps, sent } = makeDeps();
+
+    await runFollowUps(deps);
+
+    expect(sent).toHaveLength(0);
+    expect(calls).toHaveLength(0);
+  });
+
   it("ne relance qu'une fois avec le maximum à 1", async () => {
     const { organization } = await createTestOrganization();
     await enable(organization.id);
