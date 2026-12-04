@@ -5,7 +5,7 @@ import { prisma } from "../database/client.js";
 import { AppError, ValidationError } from "../shared/errors.js";
 import { formatWhatsAppNumber } from "../shared/phone.js";
 import { getWhatsAppAccountStatus, sendWhatsAppMessageForOrg } from "../whatsapp/whatsapp.registry.js";
-import { addNotice, listActiveNotices, removeNotice } from "./notices.js";
+import { addNotice, isValidDay, listActiveNotices, removeNotice } from "./notices.js";
 import {
   addManagerNumber,
   getOwnerControlSettings,
@@ -29,7 +29,7 @@ const managerSchema = z.object({
 
 const noticeSchema = z.object({
   text: z.string().trim().min(1, "Écrivez le texte de l'annonce.").max(300),
-  endsOn: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "Date de fin invalide.").nullish().or(z.literal("")),
+  endsOn: z.string().trim().refine(isValidDay, "Date de fin invalide.").nullish().or(z.literal("")),
 });
 
 async function overview(organizationId: string) {

@@ -18,6 +18,25 @@ export interface DailyReportDeps {
 const CATCH_UP_HOURS = 3;
 const PAUSE_BETWEEN_SENDS_MS = 3_000;
 
+/**
+ * Réserve le bilan du jour pour cette entreprise : vrai pour un seul appelant, même si deux serveurs tournent en même
+ * temps (pendant un déploiement). Noté avant l'envoi : un redémarrage pendant l'envoi ne produit pas un second bilan.
+ */
+async function claimReportDay(organizationId: string, today: string): Promise<boolean> {
+  const claimed = await prisma.ownerControlSettings.updateMany({
+    where: { organizationId, OR: [{ dailyReportLastDay: null }, { dailyReportLastDay: { not: today } }] },
+    data: { dailyReportLastDay: today },
+  });
+  if (claimed.count) return true;
+  if (await prisma.ownerControlSettings.findUnique({ where: { organizationId }, select: { organizationId: true } })) return false;
+  try {
+    await prisma.ownerControlSettings.create({ data: { organizationId, dailyReportLastDay: today } });
+    return true;
+  } catch {
+    return false; // créé au même instant par un autre serveur : c'est lui qui envoie
+  }
+}
+
 export function isReportDue(input: { hour: number; localTime: string; today: string; lastDay: string | null }): boolean {
   if (input.lastDay === input.today) return false;
   const currentHour = Number(input.localTime.slice(0, 2));
@@ -64,12 +83,7 @@ export async function runDailyReports(deps: DailyReportDeps): Promise<number> {
 
       const data = await collectReport(organization.id, 1, now);
       const text = buildReportText(data);
-      // Noté avant l'envoi : un redémarrage pendant l'envoi ne doit pas produire un second bilan.
-      await prisma.ownerControlSettings.upsert({
-        where: { organizationId: organization.id },
-        update: { dailyReportLastDay: today },
-        create: { organizationId: organization.id, dailyReportLastDay: today },
-      });
+      if (!(await claimReportDay(organization.id, today))) continue;
       await rememberReportQuestions(organization.id, questionsOf(data));
 
       let delivered = 0;

@@ -100,6 +100,9 @@ describe.skipIf(!integrationEnabled)("API complète (HTTP, base réelle)", () =>
 
       const notice = await app.inject({ method: "POST", url: `${base}/notices`, headers: authed(token), payload: { text: "Livraison gratuite ce mois-ci", endsOn: "" } });
       expect(notice.json().notices).toEqual([expect.objectContaining({ text: "Livraison gratuite ce mois-ci", endsOn: null })]);
+      for (const endsOn of ["2026-13-01", "2026-12-32", "2027-02-30"]) {
+        expect((await app.inject({ method: "POST", url: `${base}/notices`, headers: authed(token), payload: { text: "Date impossible", endsOn } })).statusCode).toBe(400);
+      }
       const removed = await app.inject({ method: "DELETE", url: `${base}/notices/${notice.json().notices[0].id}`, headers: authed(token) });
       expect(removed.json().notices).toEqual([]);
 

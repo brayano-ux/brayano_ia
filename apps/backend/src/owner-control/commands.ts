@@ -2,11 +2,12 @@ import { z } from "zod";
 import { getRawProviders } from "../ai/ai.factory.js";
 import { extractJsonObject } from "../ai/ai-orchestrator.js";
 import type { AIChatMessage, AIProvider } from "../ai/ai.types.js";
+import { getOrCreateAiSettings } from "../ai/ai-settings.service.js";
 import { createCorrection } from "../ai/corrections.service.js";
 import { addDays } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { selectCatalogForPrompt } from "../products/catalog-search.js";
-import { addNotice, clearNotices, formatDay, listActiveNotices, localToday, removeNotice } from "./notices.js";
+import { addNotice, clearNotices, formatDay, isValidDay, listActiveNotices, localToday, removeNotice } from "./notices.js";
 import { buildReportText, collectReport, questionsOf, readReportQuestions, rememberReportQuestions } from "./report.js";
 
 /**
@@ -22,7 +23,6 @@ const MAX_ACTIONS = 5;
 const CANDIDATE_PRODUCTS = 40;
 const MEMORY_TURNS = 6;
 const MEMORY_TTL_MS = 30 * 60_000;
-const MAX_COMMANDS_PER_HOUR = 60;
 
 const productId = z.string().min(1).max(80);
 const actionSchema = z.discriminatedUnion("type", [
@@ -107,7 +107,7 @@ ACTIONS POSSIBLES
 - {"type":"report","days":1} : chiffres (ventes, clients, commandes). days = 1 (aujourd'hui), 7 (semaine) ou 30 (mois).
 - {"type":"list_orders"} : commandes nouvelles à traiter.
 - {"type":"set_agent","enabled":false} : mettre l'agent en pause (il ne répond plus aux clients) ; true pour le relancer.
-- {"type":"teach","questionNumber":2,"question":null,"answer":"…"} : apprendre une réponse à l'agent. "questionNumber" = numéro d'une question sans réponse du dernier bilan (le propriétaire écrit « 2 : … » ou « pour la 2, … ») ; sinon mets "question" = la question des clients concernée et questionNumber null.
+- {"type":"teach","questionNumber":2,"question":null,"answer":"…"} : apprendre une réponse à l'agent. "questionNumber" = numéro d'une question sans réponse du dernier bilan (le propriétaire écrit « pour la 2, … ») ; sinon mets "question" = la question des clients concernée, avec les mots du propriétaire, et questionNumber null.
 - {"type":"help"} : le propriétaire demande ce qu'il peut faire.
 
 ARTICLES (utilise uniquement ces identifiants)
@@ -117,7 +117,7 @@ ANNONCES EN COURS
 ${context.notices.length ? JSON.stringify(context.notices) : "Aucune."}
 
 QUESTIONS SANS RÉPONSE DU DERNIER BILAN
-${context.questions.length ? context.questions.map((q) => `${q.n}. ${q.question ? `« ${q.question} »` : ""} (manquait : ${q.missing})`).join("\n") : "Aucune."}
+${context.questions.length ? `Le dernier bilan listait ${context.questions.length} question${context.questions.length > 1 ? "s" : ""} de clients, numérotée${context.questions.length > 1 ? "s" : ""} de 1 à ${context.questions.length}. Leur texte ne t'est pas donné : utilise seulement leur numéro.` : "Aucune."}
 
 RÈGLES
 1. Si l'article visé est ambigu (plusieurs articles possibles) ou introuvable, ne fais AUCUNE action sur lui : pose la question dans "message" en citant les noms possibles.
@@ -142,17 +142,8 @@ function remember(key: string, now: number, turns: AIChatMessage[]) {
   if (memory.size > 500) memory.delete(memory.keys().next().value!);
 }
 
-const usage = new Map<string, number[]>();
-function overRateLimit(organizationId: string, now: number) {
-  const hits = (usage.get(organizationId) ?? []).filter((time) => now - time < 3_600_000);
-  hits.push(now);
-  usage.set(organizationId, hits);
-  return hits.length > MAX_COMMANDS_PER_HOUR;
-}
-
 export function resetOwnerCommandStateForTests() {
   memory.clear();
-  usage.clear();
 }
 
 // ------------------------------------------------------------------ exécution
@@ -186,7 +177,7 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       return `✅ *${product.name}* : ${product.price ? `${product.price} → ` : ""}*${price}*.`;
     }
     case "add_notice": {
-      const endsOn = action.endsOn && /^\d{4}-\d{2}-\d{2}$/.test(action.endsOn) && action.endsOn >= context.today ? action.endsOn : null;
+      const endsOn = action.endsOn && isValidDay(action.endsOn) && action.endsOn >= context.today ? action.endsOn : null;
       try {
         const notice = await addNotice(organizationId, { text: action.text, endsOn }, now);
         return `📢 Annonce ajoutée${notice.endsOn ? ` jusqu'au ${formatDay(notice.endsOn)} inclus` : " (jusqu'à ce que vous la retiriez)"} :\n« ${notice.text} »\nVotre agent en parlera aux clients.`;
@@ -211,7 +202,8 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
     }
     case "report": {
       const data = await collectReport(organizationId, action.days, now);
-      if (action.days === 1) await rememberReportQuestions(organizationId, questionsOf(data));
+      // Quelle que soit la période : « 1 : … » répond toujours à la liste que le propriétaire a sous les yeux.
+      await rememberReportQuestions(organizationId, questionsOf(data));
       return buildReportText(data);
     }
     case "list_orders": {
@@ -233,27 +225,42 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       return `🛍️ *${count} commande${count > 1 ? "s" : ""} à traiter*\n${lines.join("\n")}${count > orders.length ? `\n… et ${count - orders.length} autre${count - orders.length > 1 ? "s" : ""} dans le tableau de bord.` : ""}`;
     }
     case "set_agent": {
-      await prisma.aiSettings.updateMany({ where: { organizationId }, data: { aiEnabled: action.enabled } });
+      await getOrCreateAiSettings(organizationId); // une entreprise sans réglages IA en reçoit, sinon rien ne changerait
+      await prisma.aiSettings.update({ where: { organizationId }, data: { aiEnabled: action.enabled } });
       return action.enabled
         ? "▶️ Votre agent répond de nouveau aux clients."
         : "⏸️ Votre agent est en pause : il ne répond plus aux clients. Écrivez « reprends » pour le relancer.";
     }
-    case "teach": {
-      const fromReport = action.questionNumber ? context.questions.find((question) => question.n === action.questionNumber) : undefined;
-      if (action.questionNumber && !fromReport) return `❓ Je ne trouve pas la question n° ${action.questionNumber} du dernier bilan.`;
-      const question = fromReport ? fromReport.question ?? fromReport.missing : action.question?.trim() || "";
-      try {
-        await createCorrection(organizationId, { question, correctReply: action.answer });
-      } catch (error) {
-        return `⚠️ ${(error as Error).message}`;
-      }
-      return question
-        ? `🧠 C'est noté. Quand un client demandera « ${question} », votre agent répondra :\n« ${action.answer} »`
-        : `🧠 C'est noté, votre agent s'en souviendra :\n« ${action.answer} »`;
-    }
+    case "teach":
+      return teach(organizationId, action, context.questions);
     case "help":
       return HELP_TEXT;
   }
+}
+
+async function teach(organizationId: string, action: Extract<OwnerAction, { type: "teach" }>, questions: CommandContext["questions"]): Promise<string> {
+  const fromReport = action.questionNumber ? questions.find((question) => question.n === action.questionNumber) : undefined;
+  if (action.questionNumber && !fromReport) return `❓ Je ne trouve pas la question n° ${action.questionNumber} du dernier bilan.`;
+  const question = fromReport ? fromReport.question ?? fromReport.missing : action.question?.trim() || "";
+  try {
+    await createCorrection(organizationId, { question, correctReply: action.answer });
+  } catch (error) {
+    return `⚠️ ${(error as Error).message}`;
+  }
+  return question
+    ? `🧠 C'est noté. Quand un client demandera « ${question} », votre agent répondra :\n« ${action.answer} »`
+    : `🧠 C'est noté, votre agent s'en souviendra :\n« ${action.answer} »`;
+}
+
+/**
+ * « 2 : la livraison coûte 1 000 F » en réponse au bilan : reconnu par le serveur, sans passer par l'IA.
+ * Le texte des questions vient des clients : il n'est jamais donné à l'IA qui exécute les ordres du propriétaire.
+ */
+export function parseNumberedAnswer(text: string): { questionNumber: number; answer: string } | null {
+  const match = /^\s*(?:(?:question|n°|no\.?|numéro)\s*)?(\d{1,2})\s*[:.)=\-–—]\s*(\S[\s\S]*)$/i.exec(text);
+  if (!match) return null;
+  const answer = match[2]!.replace(/\s+/g, " ").trim().slice(0, 1000);
+  return /\p{L}/u.test(answer) ? { questionNumber: Number(match[1]), answer } : null;
 }
 
 async function loadContext(organizationId: string, text: string, now: Date): Promise<CommandContext> {
@@ -308,9 +315,22 @@ export async function answerOwnerMessage(organizationId: string, conversationKey
     const clean = text.replace(/^\[Transcription audio\]\s*/, "").trim();
     if (!clean) return HELP_TEXT;
     if (isHelpRequest(clean)) return HELP_TEXT;
-    if (overRateLimit(organizationId, now.getTime())) return "⏳ Beaucoup de demandes cette heure-ci. Réessayez dans un moment, ou utilisez le tableau de bord.";
 
     const key = `${organizationId}|${conversationKey}`;
+    const numbered = parseNumberedAnswer(clean);
+    if (numbered) {
+      const questions = await readReportQuestions(organizationId);
+      if (questions.some((question) => question.n === numbered.questionNumber)) {
+        const action = { type: "teach" as const, questionNumber: numbered.questionNumber, question: null, answer: numbered.answer };
+        const reply = await teach(organizationId, action, questions);
+        remember(key, now.getTime(), [
+          { role: "user", content: clean.slice(0, 2000) },
+          { role: "assistant", content: JSON.stringify({ actions: [action], message: null }) },
+        ]);
+        return reply;
+      }
+    }
+
     const context = await loadContext(organizationId, clean, now);
     const history: AIChatMessage[] = [...recall(key, now.getTime()), { role: "user", content: clean.slice(0, 2000) }];
     const interpretation = await interpret(buildInterpreterPrompt(context), history, providersForTests ?? getRawProviders());

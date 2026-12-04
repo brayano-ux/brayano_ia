@@ -56,9 +56,10 @@
           <div class="card-header"><div><h2 class="card-title" id="owner-managers-title">Vos numéros de gestion</h2><p class="card-subtitle">Le numéro WhatsApp personnel du propriétaire, ou d’un gérant de confiance. Seuls ces numéros peuvent donner des ordres à l’agent : leurs messages ne sont jamais traités comme ceux d’un client.</p></div></div>
           <div id="owner-managers-list" class="list" aria-live="polite"><div class="skeleton-row"><span class="skeleton skeleton-circle"></span><span class="grow stack-sm"><span class="skeleton skeleton-line" style="width:35%"></span></span></div></div>
           <form id="owner-manager-form" class="owner-manager-form">
-            <label class="field"><span class="field-label">Numéro WhatsApp</span><input id="owner-manager-number" type="text" inputmode="tel" required placeholder="+237 6 90 00 00 00" /></label>
+            <label class="field"><span class="field-label">Numéro WhatsApp</span><input id="owner-manager-number" type="text" inputmode="tel" required placeholder="+237 6 90 00 00 00" aria-describedby="owner-manager-number-hint" /></label>
             <label class="field"><span class="field-label">Nom <span class="optional">facultatif</span></span><input id="owner-manager-label" type="text" maxlength="60" placeholder="Ex. Mon téléphone, Gérant Akwa" /></label>
             <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter</button>
+            <p class="field-hint owner-form-hint" id="owner-manager-number-hint">Hors du Cameroun, commencez par l’indicatif du pays (ex. +33 6 12 34 56 78).</p>
           </form>
         </section>
 

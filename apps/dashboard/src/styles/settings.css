@@ -80,6 +80,7 @@
 .owner-manager-form, .owner-notice-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-3); align-items: end; padding: var(--space-4) var(--space-5, 20px) var(--space-5, 20px); border-top: 1px solid var(--border-soft); }
 .owner-notice-form { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
 .owner-notice-title { white-space: normal; }
+.owner-form-hint { grid-column: 1 / -1; margin: calc(-1 * var(--space-2)) 0 0; }
 .owner-hour { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--text-sm); color: var(--text-2); }
 .owner-hour select { width: auto; min-width: 90px; }
 .owner-options .form-actions { margin-top: var(--space-4); }

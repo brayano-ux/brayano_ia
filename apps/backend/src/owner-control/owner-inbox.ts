@@ -12,6 +12,42 @@ import { isManagerNumber, isSelfChatEnabled } from "./owner-control.service.js";
 const MAX_AGE_MS = 10 * 60_000;
 const handled = new Set<string>();
 
+/**
+ * Limites : 60 demandes par heure pour l'entreprise, et 10 en 3 minutes pour une même discussion (un humain n'écrit pas
+ * aussi vite : c'est sans doute un autre robot qui répond à l'agent). Une limite atteinte est signalée UNE fois, puis
+ * l'agent se tait jusqu'à la fin de la période : deux robots ne peuvent pas se répondre sans fin.
+ */
+const HOUR_MS = 3_600_000;
+const MAX_PER_HOUR = 60;
+const MAX_PER_BURST = 10;
+const BURST_MS = 3 * 60_000;
+export const THROTTLED_TEXT = "⏳ Beaucoup de demandes d'un coup. Je fais une pause : réessayez dans quelques minutes, ou utilisez le tableau de bord.";
+const hits = new Map<string, number[]>();
+const warnedAt = new Map<string, number>();
+
+function countHit(key: string, now: number, windowMs: number) {
+  const recent = (hits.get(key) ?? []).filter((time) => now - time < windowMs);
+  recent.push(now);
+  hits.set(key, recent.slice(-200));
+  if (hits.size > 2000) hits.delete(hits.keys().next().value!);
+  return recent.length;
+}
+
+/** « ok » : on répond ; « warn » : on prévient (une seule fois) ; « silent » : on ne répond plus. */
+export function throttleOwnerMessage(organizationId: string, chat: string, now: number): "ok" | "warn" | "silent" {
+  const hourKey = `h:${organizationId}`;
+  const burstKey = `b:${organizationId}|${chat}`;
+  const perHour = countHit(hourKey, now, HOUR_MS);
+  const perBurst = countHit(burstKey, now, BURST_MS);
+  const limit = perHour > MAX_PER_HOUR ? { key: hourKey, windowMs: HOUR_MS } : perBurst > MAX_PER_BURST ? { key: burstKey, windowMs: BURST_MS } : null;
+  if (!limit) return "ok";
+  const last = warnedAt.get(limit.key);
+  if (last !== undefined && now - last < limit.windowMs) return "silent";
+  warnedAt.set(limit.key, now);
+  if (warnedAt.size > 2000) warnedAt.delete(warnedAt.keys().next().value!);
+  return "warn";
+}
+
 function alreadyHandled(organizationId: string, externalId: string) {
   const key = `${organizationId}:${externalId}`;
   if (handled.has(key)) return true;
@@ -36,6 +72,16 @@ async function textOf(organizationId: string, message: IncomingWhatsAppMessage):
 async function reply(organizationId: string, message: IncomingWhatsAppMessage, replyJid: string, instance: WhatsAppProvider, now: Date) {
   if (alreadyHandled(organizationId, message.externalId)) return;
   if (now.getTime() - message.timestamp.getTime() > MAX_AGE_MS) return;
+  // Avant toute transcription ou appel à l'IA.
+  const gate = throttleOwnerMessage(organizationId, replyJid, now.getTime());
+  if (gate === "silent") {
+    console.warn(`⏳ [org:${organizationId}] Trop de demandes du propriétaire : message ignoré.`);
+    return;
+  }
+  if (gate === "warn") {
+    await instance.sendMessage(replyJid, THROTTLED_TEXT);
+    return;
+  }
   const text = await textOf(organizationId, message);
   const answer = text === null
     ? message.audio
@@ -75,4 +121,6 @@ export async function handleSelfChatMessage(
 
 export function resetOwnerInboxForTests() {
   handled.clear();
+  hits.clear();
+  warnedAt.clear();
 }

@@ -13,7 +13,10 @@ let state = null;
 
 const base = () => `/organizations/${getState().organizationId}/owner-control`;
 const DAY = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-const formatDay = (day) => DAY.format(new Date(`${day}T12:00:00Z`));
+const formatDay = (day) => {
+  const date = new Date(`${day}T12:00:00Z`);
+  return Number.isNaN(date.getTime()) ? day : DAY.format(date);
+};
 
 function managerRow(manager) {
   return `

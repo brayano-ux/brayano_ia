@@ -43,6 +43,11 @@ export async function addManagerNumber(organizationId: string, input: { whatsapp
   if (sameWhatsAppNumber(digits, business?.phoneNumber) || sameWhatsAppNumber(digits, organization?.whatsappNumber)) {
     throw new ValidationError("C'est le numéro de l'entreprise. Pour écrire à votre agent depuis ce téléphone, activez plutôt « Discussion Moi » ci-dessous.");
   }
+  // Le WhatsApp d'une autre entreprise suivie par un agent : son agent répondrait au bilan, et les deux se répondraient sans fin.
+  const otherAgent = await prisma.whatsAppAccount.findFirst({ where: { organizationId: { not: organizationId }, OR: [{ phoneNumber: digits }, { phoneNumber: `+${digits}` }, { phoneNumber: { startsWith: `${digits}@` } }] }, select: { id: true } });
+  if (otherAgent) {
+    throw new ValidationError("Ce numéro est déjà le WhatsApp d'une entreprise où répond un agent : les deux agents se répondraient sans fin. Ajoutez plutôt votre numéro personnel.");
+  }
   const existing = await prisma.managerNumber.findUnique({ where: { organizationId_whatsappNumber: { organizationId, whatsappNumber: digits } } });
   if (!existing && (await prisma.managerNumber.count({ where: { organizationId } })) >= MAX_MANAGER_NUMBERS) {
     throw new ValidationError(`Vous pouvez enregistrer jusqu'à ${MAX_MANAGER_NUMBERS} numéros de gestion.`);

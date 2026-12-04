@@ -18,6 +18,13 @@ export interface NoticeView {
   createdAt: Date;
 }
 
+/** Vrai pour une vraie date du calendrier AAAA-MM-JJ : « 2026-02-30 » ou « 2026-13-01 » sont refusées. */
+export function isValidDay(day: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+  const date = new Date(`${day}T12:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === day;
+}
+
 /** Une annonce est encore valable tant que son dernier jour n'est pas passé (comparaison de dates AAAA-MM-JJ). */
 export function isNoticeActive(notice: { endsOn: string | null }, today: string): boolean {
   return !notice.endsOn || notice.endsOn >= today;
@@ -42,7 +49,7 @@ export async function addNotice(organizationId: string, input: { text: string; e
   const text = input.text.replace(/\s+/g, " ").trim().slice(0, MAX_NOTICE_CHARS);
   if (!text) throw new ValidationError("Écrivez le texte de l'annonce.");
   const endsOn = input.endsOn?.trim() || null;
-  if (endsOn && !/^\d{4}-\d{2}-\d{2}$/.test(endsOn)) throw new ValidationError("Date de fin invalide.");
+  if (endsOn && !isValidDay(endsOn)) throw new ValidationError("Date de fin invalide.");
   const today = await localToday(organizationId, now);
   if (endsOn && endsOn < today) throw new ValidationError("La date de fin est déjà passée.");
   // Les annonces terminées ne servent plus : on fait le ménage au passage.
@@ -65,9 +72,9 @@ export async function clearNotices(organizationId: string) {
 
 const DAY_FORMAT = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
-/** « samedi 6 décembre » pour une date AAAA-MM-JJ. */
+/** « samedi 6 décembre » pour une date AAAA-MM-JJ (une date impossible est rendue telle quelle, sans lever). */
 export function formatDay(day: string): string {
-  return DAY_FORMAT.format(new Date(`${day}T12:00:00Z`));
+  return isValidDay(day) ? DAY_FORMAT.format(new Date(`${day}T12:00:00Z`)) : day;
 }
 
 /** Section du prompt de l'agent. Null s'il n'y a aucune annonce en cours. */

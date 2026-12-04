@@ -202,7 +202,7 @@ export async function simulateAssistantReply(organizationId: string, input: Test
       simulation.order = null;
       effects.push({ type: "order", label: "Commande qui serait annulée (le propriétaire serait prévenu par email)" });
     } else {
-      const reasons: Record<string, string> = { missing: "il manque une information (adresse ou nom)", unknown_product: "produit absent du catalogue", nothing_to_cancel: "aucune commande à annuler", cancel_too_late: "commande déjà confirmée : le propriétaire serait prévenu", already_created: "déjà enregistrée" };
+      const reasons: Record<string, string> = { missing: "il manque une information (adresse ou nom)", unknown_product: "produit absent du catalogue", out_of_stock: "article en rupture de stock", nothing_to_cancel: "aucune commande à annuler", cancel_too_late: "commande déjà confirmée : le propriétaire serait prévenu", already_created: "déjà enregistrée" };
       effects.push({ type: "order", label: `Aucune commande enregistrée : ${reasons[preview.decision.kind] ?? preview.decision.kind}` });
     }
   }
