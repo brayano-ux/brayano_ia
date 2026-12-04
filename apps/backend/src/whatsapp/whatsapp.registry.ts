@@ -12,6 +12,7 @@ import {
 } from "../notifications/whatsapp-alerts.js";
 import { BaileysWhatsAppProvider } from "./baileys.provider.js";
 import { processIncomingMessage } from "./incoming-message.js";
+import { handleSelfChatMessage } from "../owner-control/owner-inbox.js";
 import { createConnectionMonitor } from "./connection-monitor.js";
 import { buildAccountHistoryUpdate } from "./disconnect-reasons.js";
 import type {
@@ -111,6 +112,8 @@ function getOrCreateProvider(organizationId: string): WhatsAppProvider {
   });
 
   instance.onMessage((message: IncomingWhatsAppMessage) => processIncomingMessage({ organizationId, instance }, message));
+  // Le propriétaire s'écrit dans la discussion « Moi » : il pilote son agent (si cette option est activée).
+  instance.onSelfMessage?.((message) => void handleSelfChatMessage({ organizationId, instance }, message));
 
   return instance;
 }

@@ -12,7 +12,7 @@ import makeWASocket, {
 import pino from "pino";
 import QRCode from "qrcode";
 import { describeCloseCode } from "./disconnect-reasons.js";
-import { BotSentIds, extractHumanOutgoing } from "./outgoing-detection.js";
+import { BotSentIds, extractHumanOutgoing, isOwnChat } from "./outgoing-detection.js";
 import { startedFromAdClick } from "./ad-referral.js";
 import { extractQuotedMessageId } from "./quoted-reply.js";
 import type {
@@ -76,6 +76,7 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
 
   private messageHandlers: Array<(message: IncomingWhatsAppMessage) => void> = [];
   private humanMessageHandlers: Array<(message: HumanOutgoingMessage) => void> = [];
+  private selfMessageHandlers: Array<(message: IncomingWhatsAppMessage) => void> = [];
   /** Identifiants des messages envoyés par l'application : tout autre message sortant vient d'un humain. */
   private readonly botSentIds = new BotSentIds();
   private connectionHandlers: Array<(update: ConnectionUpdatePayload) => void> = [];
@@ -159,6 +160,12 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     this.socket.ev.on("messages.upsert", async ({ messages }) => {
       for (const msg of messages) {
         if (msg.key.fromMe) {
+          // Discussion « Moi » : le propriétaire écrit à son agent. Nos propres réponses (botSentIds) sont ignorées.
+          if (msg.message && msg.key.id && !this.botSentIds.has(msg.key.id) && isOwnChat(msg.key, this.socket?.user)) {
+            const self = await this.extractSelfMessage(msg);
+            if (self) for (const handler of this.selfMessageHandlers) handler(self);
+            continue;
+          }
           const human = extractHumanOutgoing(msg, this.botSentIds);
           if (human) {
             for (const handler of this.humanMessageHandlers) handler(human);
@@ -428,6 +435,35 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
 
   onHumanMessage(handler: (message: HumanOutgoingMessage) => void): void {
     this.humanMessageHandlers.push(handler);
+  }
+
+  onSelfMessage(handler: (message: IncomingWhatsAppMessage) => void): void {
+    this.selfMessageHandlers.push(handler);
+  }
+
+  /** Texte ou vocal écrit dans la discussion « Moi ». Les réponses partent vers le numéro de l'entreprise lui-même. */
+  private async extractSelfMessage(msg: Parameters<typeof downloadMediaMessage>[0]): Promise<IncomingWhatsAppMessage | null> {
+    if (!this.selfMessageHandlers.length || !msg.message || !msg.key.id) return null;
+    const content = msg.message.ephemeralMessage?.message ?? msg.message;
+    const ownNumber = this.socket?.user?.id?.split(":")[0]?.split("@")[0];
+    if (!ownNumber) return null;
+    const base = { externalId: msg.key.id, fromJid: `${ownNumber}@s.whatsapp.net`, timestamp: new Date(Number(msg.messageTimestamp) * 1000) };
+    const text = content.conversation ?? content.extendedTextMessage?.text ?? null;
+    if (text?.trim()) return { ...base, text };
+    const audioMessage = content.audioMessage;
+    if (!audioMessage) return null;
+    try {
+      const declared = Number(audioMessage.fileLength ?? 0);
+      if (!declared || declared > MAX_AUDIO_BYTES) return null;
+      const data = await downloadCapped(
+        () => downloadMediaMessage(msg, "stream", {}, { logger, reuploadRequest: this.socket!.updateMediaMessage }),
+        MAX_AUDIO_BYTES,
+      );
+      return { ...base, text: "[Audio à transcrire]", audio: { data, mimeType: audioMessage.mimetype || "audio/ogg" } };
+    } catch (error) {
+      console.error("❌ Impossible de télécharger le vocal de la discussion « Moi » :", error);
+      return null;
+    }
   }
 
   onConnectionUpdate(handler: (update: ConnectionUpdatePayload) => void): void {

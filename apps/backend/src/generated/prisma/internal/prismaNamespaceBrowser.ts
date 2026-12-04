@@ -82,7 +82,10 @@ export const ModelName = {
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
   BroadcastRecipient: 'BroadcastRecipient',
-  LandingPageView: 'LandingPageView'
+  LandingPageView: 'LandingPageView',
+  ManagerNumber: 'ManagerNumber',
+  AgentNotice: 'AgentNotice',
+  OwnerControlSettings: 'OwnerControlSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -169,6 +172,7 @@ export const ProductScalarFieldEnum = {
   price: 'price',
   imageUrl: 'imageUrl',
   active: 'active',
+  outOfStock: 'outOfStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -631,6 +635,41 @@ export const LandingPageViewScalarFieldEnum = {
 } as const
 
 export type LandingPageViewScalarFieldEnum = (typeof LandingPageViewScalarFieldEnum)[keyof typeof LandingPageViewScalarFieldEnum]
+
+
+export const ManagerNumberScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  whatsappNumber: 'whatsappNumber',
+  label: 'label',
+  createdAt: 'createdAt'
+} as const
+
+export type ManagerNumberScalarFieldEnum = (typeof ManagerNumberScalarFieldEnum)[keyof typeof ManagerNumberScalarFieldEnum]
+
+
+export const AgentNoticeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  text: 'text',
+  endsOn: 'endsOn',
+  createdAt: 'createdAt'
+} as const
+
+export type AgentNoticeScalarFieldEnum = (typeof AgentNoticeScalarFieldEnum)[keyof typeof AgentNoticeScalarFieldEnum]
+
+
+export const OwnerControlSettingsScalarFieldEnum = {
+  organizationId: 'organizationId',
+  selfChatEnabled: 'selfChatEnabled',
+  dailyReportEnabled: 'dailyReportEnabled',
+  dailyReportHour: 'dailyReportHour',
+  dailyReportLastDay: 'dailyReportLastDay',
+  lastReportQuestions: 'lastReportQuestions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OwnerControlSettingsScalarFieldEnum = (typeof OwnerControlSettingsScalarFieldEnum)[keyof typeof OwnerControlSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

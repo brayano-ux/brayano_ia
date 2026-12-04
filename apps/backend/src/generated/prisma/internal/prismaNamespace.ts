@@ -428,7 +428,10 @@ export const ModelName = {
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
   BroadcastRecipient: 'BroadcastRecipient',
-  LandingPageView: 'LandingPageView'
+  LandingPageView: 'LandingPageView',
+  ManagerNumber: 'ManagerNumber',
+  AgentNotice: 'AgentNotice',
+  OwnerControlSettings: 'OwnerControlSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView"
+    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2816,6 +2819,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ManagerNumber: {
+      payload: Prisma.$ManagerNumberPayload<ExtArgs>
+      fields: Prisma.ManagerNumberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ManagerNumberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ManagerNumberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        findFirst: {
+          args: Prisma.ManagerNumberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ManagerNumberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        findMany: {
+          args: Prisma.ManagerNumberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>[]
+        }
+        create: {
+          args: Prisma.ManagerNumberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        createMany: {
+          args: Prisma.ManagerNumberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ManagerNumberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>[]
+        }
+        delete: {
+          args: Prisma.ManagerNumberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        update: {
+          args: Prisma.ManagerNumberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        deleteMany: {
+          args: Prisma.ManagerNumberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ManagerNumberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ManagerNumberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>[]
+        }
+        upsert: {
+          args: Prisma.ManagerNumberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ManagerNumberPayload>
+        }
+        aggregate: {
+          args: Prisma.ManagerNumberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateManagerNumber>
+        }
+        groupBy: {
+          args: Prisma.ManagerNumberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ManagerNumberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ManagerNumberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ManagerNumberCountAggregateOutputType> | number
+        }
+      }
+    }
+    AgentNotice: {
+      payload: Prisma.$AgentNoticePayload<ExtArgs>
+      fields: Prisma.AgentNoticeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AgentNoticeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AgentNoticeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        findFirst: {
+          args: Prisma.AgentNoticeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AgentNoticeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        findMany: {
+          args: Prisma.AgentNoticeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>[]
+        }
+        create: {
+          args: Prisma.AgentNoticeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        createMany: {
+          args: Prisma.AgentNoticeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AgentNoticeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>[]
+        }
+        delete: {
+          args: Prisma.AgentNoticeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        update: {
+          args: Prisma.AgentNoticeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        deleteMany: {
+          args: Prisma.AgentNoticeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AgentNoticeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AgentNoticeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>[]
+        }
+        upsert: {
+          args: Prisma.AgentNoticeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AgentNoticePayload>
+        }
+        aggregate: {
+          args: Prisma.AgentNoticeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAgentNotice>
+        }
+        groupBy: {
+          args: Prisma.AgentNoticeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgentNoticeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AgentNoticeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AgentNoticeCountAggregateOutputType> | number
+        }
+      }
+    }
+    OwnerControlSettings: {
+      payload: Prisma.$OwnerControlSettingsPayload<ExtArgs>
+      fields: Prisma.OwnerControlSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OwnerControlSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OwnerControlSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.OwnerControlSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OwnerControlSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.OwnerControlSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.OwnerControlSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.OwnerControlSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OwnerControlSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.OwnerControlSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        update: {
+          args: Prisma.OwnerControlSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.OwnerControlSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OwnerControlSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OwnerControlSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.OwnerControlSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerControlSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.OwnerControlSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOwnerControlSettings>
+        }
+        groupBy: {
+          args: Prisma.OwnerControlSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerControlSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OwnerControlSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerControlSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2923,6 +3148,7 @@ export const ProductScalarFieldEnum = {
   price: 'price',
   imageUrl: 'imageUrl',
   active: 'active',
+  outOfStock: 'outOfStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3385,6 +3611,41 @@ export const LandingPageViewScalarFieldEnum = {
 } as const
 
 export type LandingPageViewScalarFieldEnum = (typeof LandingPageViewScalarFieldEnum)[keyof typeof LandingPageViewScalarFieldEnum]
+
+
+export const ManagerNumberScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  whatsappNumber: 'whatsappNumber',
+  label: 'label',
+  createdAt: 'createdAt'
+} as const
+
+export type ManagerNumberScalarFieldEnum = (typeof ManagerNumberScalarFieldEnum)[keyof typeof ManagerNumberScalarFieldEnum]
+
+
+export const AgentNoticeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  text: 'text',
+  endsOn: 'endsOn',
+  createdAt: 'createdAt'
+} as const
+
+export type AgentNoticeScalarFieldEnum = (typeof AgentNoticeScalarFieldEnum)[keyof typeof AgentNoticeScalarFieldEnum]
+
+
+export const OwnerControlSettingsScalarFieldEnum = {
+  organizationId: 'organizationId',
+  selfChatEnabled: 'selfChatEnabled',
+  dailyReportEnabled: 'dailyReportEnabled',
+  dailyReportHour: 'dailyReportHour',
+  dailyReportLastDay: 'dailyReportLastDay',
+  lastReportQuestions: 'lastReportQuestions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OwnerControlSettingsScalarFieldEnum = (typeof OwnerControlSettingsScalarFieldEnum)[keyof typeof OwnerControlSettingsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3980,6 +4241,9 @@ export type GlobalOmitConfig = {
   broadcast?: Prisma.BroadcastOmit
   broadcastRecipient?: Prisma.BroadcastRecipientOmit
   landingPageView?: Prisma.LandingPageViewOmit
+  managerNumber?: Prisma.ManagerNumberOmit
+  agentNotice?: Prisma.AgentNoticeOmit
+  ownerControlSettings?: Prisma.OwnerControlSettingsOmit
 }
 
 /* Types for Logging */

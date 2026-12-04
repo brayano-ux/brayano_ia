@@ -181,3 +181,19 @@ export type BroadcastRecipient = Prisma.BroadcastRecipientModel
  * de visiteurs distincts dans la même journée ; elle change chaque jour et ne permet pas de retrouver qui que ce soit.
  */
 export type LandingPageView = Prisma.LandingPageViewModel
+/**
+ * Model ManagerNumber
+ * Numéro personnel autorisé à piloter l'agent par WhatsApp (« rupture robe rouge », « combien j'ai vendu ? »)
+ * et à recevoir le bilan du soir. Ses messages ne sont jamais traités comme ceux d'un client.
+ */
+export type ManagerNumber = Prisma.ManagerNumberModel
+/**
+ * Model AgentNotice
+ * Annonce du moment donnée par le propriétaire (promotion, fermeture exceptionnelle…), connue de l'agent jusqu'à sa fin.
+ */
+export type AgentNotice = Prisma.AgentNoticeModel
+/**
+ * Model OwnerControlSettings
+ * Pilotage de l'agent par WhatsApp et bilan du soir.
+ */
+export type OwnerControlSettings = Prisma.OwnerControlSettingsModel

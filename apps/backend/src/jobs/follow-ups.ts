@@ -10,6 +10,7 @@ import { getRecentHistoryForAi, recordOutboundMessage } from "../conversations/c
 import { prisma } from "../database/client.js";
 import { buildCatalogIndexSection, selectCatalogForPrompt } from "../products/catalog-search.js";
 import { listProductsForAssistant } from "../products/products.service.js";
+import { loadNoticesSection } from "../owner-control/notices.js";
 
 export interface JobDeps {
   now?: Date;
@@ -98,9 +99,10 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
         orderBy: { createdAt: "desc" },
         select: { content: true },
       });
-      const [products, memory] = await Promise.all([
+      const [products, memory, noticesSection] = await Promise.all([
         listProductsForAssistant(organizationId),
         loadMemorySections(organizationId, conversation.id, lastClientMessage?.content ?? ""),
+        loadNoticesSection(organizationId, now),
       ]);
       const history = await getRecentHistoryForAi(conversation.id);
       // La relance parle des articles évoqués dans la conversation, pas des 30 derniers modifiés.
@@ -113,6 +115,7 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
           catalogIndexSection: buildCatalogIndexSection(catalog.others),
           hoursSection: buildBusinessHoursPrompt(hours, now),
           correctionsSection: memory.corrections,
+          noticesSection,
         }),
         buildFollowUpInstruction({ hoursSinceLastMessage: (now.getTime() - lastMessage.createdAt.getTime()) / 3600_000, followUpNumber }),
       ].join("\n\n");

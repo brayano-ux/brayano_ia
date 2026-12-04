@@ -49,6 +49,8 @@ import {
 } from "../products/product-image-selection.js";
 import { buildCatalogIndexSection, CATALOG_DETAILED_LIMIT, selectCatalogForPrompt } from "../products/catalog-search.js";
 import { listProductsForAssistant } from "../products/products.service.js";
+import { loadNoticesSection } from "../owner-control/notices.js";
+import { handleManagerInbound } from "../owner-control/owner-inbox.js";
 import { findLatestSentProductId, findProductIdForSentImage, findRecentSentProductIds, recordSentProductImage } from "../products/sent-product-images.service.js";
 import { createTypingSession, EARLY_TYPING_MAX_DELAY_SECONDS, planReplyPacing, sendInBubbles, type TypingSession } from "./human-pacing.js";
 import {
@@ -265,6 +267,9 @@ function readLeadName(leadData: unknown): string | null {
 export async function processIncomingMessage(context: IncomingMessageContext, message: IncomingWhatsAppMessage): Promise<void> {
   const { organizationId, instance } = context;
   try {
+    // Le propriétaire (ou un gérant) écrit à son agent pour le piloter : ce n'est pas un client.
+    if (await handleManagerInbound({ organizationId, instance }, message)) return;
+
     if (message.audio) {
       const transcription = await getAiOrchestrator().transcribeAudio(message.audio);
       if (!transcription) {
@@ -482,6 +487,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       new Date(),
     );
     const memory = await loadMemorySections(organizationId, conversation.id, groupText);
+    const noticesSection = await loadNoticesSection(organizationId);
 
     // Le client répond directement à une photo de produit envoyée plus tôt : on dit à l'IA de quel produit il s'agit,
     // sans attendre qu'il le nomme (voir products/sent-product-images.service.ts).
@@ -518,6 +524,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       hoursSection,
       correctionsSection: memory.corrections,
       examplesSection: memory.examples,
+      noticesSection,
       welcomeSent,
       topicGateSection: topicGateActive ? buildTopicGateSection(settings.topicGateTopic!.trim()) : null,
       negotiationSection: settings.negotiationEnabled ? buildNegotiationSection() : null,

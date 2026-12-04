@@ -4,6 +4,7 @@ import { env } from "../config/env.js";
 import { cleanupOldClientMedia } from "../media/client-media-cleanup.js";
 import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
+import { runDailyReports } from "../owner-control/daily-report.job.js";
 import { runWhatsAppConnectReminders } from "../notifications/whatsapp-connect-reminders.js";
 
 const TICK_MS = 5 * 60_000;
@@ -28,6 +29,13 @@ async function tick() {
       return null;
     });
     if (followUps?.sent) console.log(`🔔 ${followUps.sent} relance(s) envoyée(s).`);
+
+    // Bilan du soir sur WhatsApp, à l'heure choisie par chaque entreprise.
+    const reports = await runDailyReports(whatsappBroadcastDeps).catch((error) => {
+      console.error("❌ Bilans du soir impossibles :", error);
+      return 0;
+    });
+    if (reports) console.log(`📊 Bilan du soir envoyé pour ${reports} entreprise(s).`);
 
     if (Date.now() - lastCleanupAt > DAY_MS) {
       lastCleanupAt = Date.now();

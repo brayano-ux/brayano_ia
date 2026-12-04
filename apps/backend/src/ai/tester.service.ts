@@ -14,6 +14,7 @@ import { buildClaimCorrection, describeUnbackedClaims, findUnbackedClaims } from
 import { loadMemorySections } from "./memory.service.js";
 import { classifyByCaption, describeMediaKindLabel, type MediaAnalysis, type MediaKind } from "./media-analysis.js";
 import { buildNegotiationSection, buildSystemPrompt } from "./prompt.js";
+import { loadNoticesSection } from "../owner-control/notices.js";
 import { buildNegotiationInstruction, isNegotiationState, nextNegotiationOffer, startNegotiation, type NegotiationState, resolveDiscountLimit } from "./price-negotiation.js";
 import { parsePriceAmount } from "../products/price-parsing.js";
 import { decideWelcome } from "./welcome.js";
@@ -112,6 +113,7 @@ export async function simulateAssistantReply(organizationId: string, input: Test
     hoursSection,
     correctionsSection: memory.corrections,
     examplesSection: memory.examples,
+    noticesSection: await loadNoticesSection(organizationId, now),
     welcomeSent: Boolean(welcome.welcome),
     negotiationSection: settings.negotiationEnabled ? buildNegotiationSection() : null,
   });

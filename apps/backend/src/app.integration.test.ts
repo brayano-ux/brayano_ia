@@ -80,6 +80,57 @@ describe.skipIf(!integrationEnabled)("API complète (HTTP, base réelle)", () =>
     void other;
   });
 
+  describe("piloter l'agent par WhatsApp", () => {
+    it("le propriétaire enregistre un numéro de gestion, règle le bilan du soir et gère les annonces", async () => {
+      const { organization, token } = await setup();
+      const base = `/organizations/${organization.id}/owner-control`;
+      const initial = await app.inject({ method: "GET", url: base, headers: authed(token) });
+      expect(initial.statusCode).toBe(200);
+      expect(initial.json()).toMatchObject({ settings: { selfChatEnabled: false, dailyReportEnabled: true, dailyReportHour: 20 }, managers: [], notices: [] });
+
+      const added = await app.inject({ method: "POST", url: `${base}/managers`, headers: authed(token), payload: { whatsappNumber: "6 90 11 12 22", label: "Mon téléphone" } });
+      expect(added.statusCode).toBe(200);
+      expect(added.json().managers).toEqual([expect.objectContaining({ whatsappNumber: "237690111222", displayNumber: "+237 6 90 11 12 22", label: "Mon téléphone" })]);
+      expect((await app.inject({ method: "POST", url: `${base}/managers`, headers: authed(token), payload: { whatsappNumber: "abc" } })).statusCode).toBe(400);
+
+      const settings = await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { selfChatEnabled: true, dailyReportHour: 21 } });
+      expect(settings.json().settings).toEqual({ selfChatEnabled: true, dailyReportEnabled: true, dailyReportHour: 21 });
+      expect((await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { dailyReportHour: 3 } })).statusCode).toBe(400);
+      expect((await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { autre: true } })).statusCode).toBe(400);
+
+      const notice = await app.inject({ method: "POST", url: `${base}/notices`, headers: authed(token), payload: { text: "Livraison gratuite ce mois-ci", endsOn: "" } });
+      expect(notice.json().notices).toEqual([expect.objectContaining({ text: "Livraison gratuite ce mois-ci", endsOn: null })]);
+      const removed = await app.inject({ method: "DELETE", url: `${base}/notices/${notice.json().notices[0].id}`, headers: authed(token) });
+      expect(removed.json().notices).toEqual([]);
+
+      const managerId = added.json().managers[0].id;
+      expect((await app.inject({ method: "DELETE", url: `${base}/managers/${managerId}`, headers: authed(token) })).json().managers).toEqual([]);
+    });
+
+    it("le bilan à la demande exige un destinataire", async () => {
+      const { organization, token } = await setup();
+      const response = await app.inject({ method: "POST", url: `/organizations/${organization.id}/owner-control/report/send`, headers: authed(token) });
+      expect(response.statusCode).toBe(400);
+      expect(JSON.stringify(response.json())).toMatch(/numéro de gestion|WhatsApp/);
+    });
+
+    it("un employé ne peut pas toucher à ces réglages", async () => {
+      const { organization, token } = await setup();
+      await app.inject({ method: "POST", url: `/organizations/${organization.id}/team`, headers: authed(token), payload: { name: "Fatou", email: "fatou@example.com", password: PASSWORD } });
+      const { token: agentToken } = await login("fatou@example.com");
+      expect((await app.inject({ method: "GET", url: `/organizations/${organization.id}/owner-control`, headers: authed(agentToken) })).statusCode).toBe(403);
+      expect((await app.inject({ method: "POST", url: `/organizations/${organization.id}/owner-control/managers`, headers: authed(agentToken), payload: { whatsappNumber: "690111222" } })).statusCode).toBe(403);
+    });
+
+    it("un article peut être marqué en rupture depuis le tableau de bord", async () => {
+      const { organization, token } = await setup();
+      const product = await prisma.product.create({ data: { organizationId: organization.id, name: "Robe", description: "Coton" } });
+      const response = await app.inject({ method: "PUT", url: `/organizations/${organization.id}/products/${product.id}`, headers: authed(token), payload: { outOfStock: true } });
+      expect(response.statusCode).toBe(200);
+      expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).outOfStock).toBe(true);
+    });
+  });
+
   describe("notifications sur le téléphone", () => {
     const subscription = { endpoint: "https://fcm.googleapis.com/fcm/send/appareil-1", keys: { p256dh: "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM", auth: "tBHItJI5svbpez7KI4CCXg" } };
 
