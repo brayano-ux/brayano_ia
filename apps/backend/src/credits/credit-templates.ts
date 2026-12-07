@@ -59,3 +59,36 @@ export function buildReminderText(input: ReminderTextInput): string {
   const due = input.dueOn ? formatDueDay(input.dueOn, input.language) : null;
   return templates[index]!(business, formatAmount(input.amount), due);
 }
+
+/** Ce que l'agent sait du crédit du client qui écrit (null : l'entreprise n'utilise pas le cahier). */
+export type CreditPromptInput =
+  | null
+  | { found: false }
+  | { found: true; balance: number; dueOn: string | null; lastPayment: { amount: number; occurredOn: string } | null };
+
+const formatDay = (day: string) => {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+};
+
+/** Section du prompt « CAHIER DE CRÉDIT ». Les montants viennent du cahier, jamais de l'IA. */
+export function buildCreditPromptSection(credit: CreditPromptInput): string | null {
+  if (!credit) return null;
+  let status: string;
+  if (!credit.found) {
+    status = "aucun compte crédit n'est relié à ce numéro WhatsApp. Tu ne sais PAS si ce client doit quelque chose : ne dis jamais qu'il ne doit rien. S'il demande ce qu'il doit, dis que le responsable va vérifier et lui répondre.";
+  } else if (credit.balance > 0) {
+    status = `ce client doit actuellement ${formatAmount(credit.balance)} à l'entreprise${credit.dueOn ? ` (paiement promis pour le ${formatDay(credit.dueOn)})` : ""}.`;
+    if (credit.lastPayment) status += ` Dernier paiement noté : ${formatAmount(credit.lastPayment.amount)} le ${formatDay(credit.lastPayment.occurredOn)}.`;
+  } else {
+    status = "le compte de ce client est à jour : il ne doit rien en ce moment.";
+  }
+  return `CAHIER DE CRÉDIT (achats à crédit chez l'entreprise)
+Statut : ${status}
+Règles :
+- N'en parle que si le client en parle (dette, crédit, ce qu'il doit, un rappel de paiement reçu). Ne réclame jamais l'argent toi-même.
+- Donne uniquement le montant ci-dessus, sans le recalculer ni l'arrondir. Ne dis jamais qu'une dette est réglée, effacée ou annulée : seul le responsable met le cahier à jour.
+- Reste poli et chaleureux, sans pression ni menace. Tu ne peux pas accorder de délai ni de réduction : propose que le responsable le recontacte.
+- Si le client dit qu'il a payé sa dette (ou envoie une preuve de paiement pour elle), ajoute "debtPaymentClaimed": true à ta réponse JSON et dis que le responsable va vérifier puis mettre son compte à jour. Sinon n'ajoute pas ce champ.
+- Ces informations concernent UNIQUEMENT ce client : ne les donne jamais pour une autre personne.`;
+}

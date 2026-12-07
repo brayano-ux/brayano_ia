@@ -157,3 +157,17 @@ describe("textes des rappels", () => {
     expect(cleanInlineText("😀😀😀😀", 3)).toBe("😀😀…");
   });
 });
+
+describe("section du prompt", () => {
+  it("rien si l'entreprise n'a pas de cahier ; prudence si le numéro n'est relié à aucune fiche", async () => {
+    const { buildCreditPromptSection } = await import("./credit-templates.js");
+    expect(buildCreditPromptSection(null)).toBeNull();
+    expect(buildCreditPromptSection({ found: false })).toContain("ne dis jamais qu'il ne doit rien");
+    const owing = buildCreditPromptSection({ found: true, balance: 7000, dueOn: "2026-12-20", lastPayment: { amount: 5000, occurredOn: "2026-12-05" } })!;
+    expect(owing).toContain("doit actuellement 7 000 FCFA");
+    expect(owing).toContain("20 décembre 2026");
+    expect(owing).toContain("5 000 FCFA le 5 décembre 2026");
+    expect(owing).toContain('"debtPaymentClaimed": true');
+    expect(buildCreditPromptSection({ found: true, balance: 0, dueOn: null, lastPayment: null })).toContain("il ne doit rien en ce moment");
+  });
+});

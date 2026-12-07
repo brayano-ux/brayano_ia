@@ -83,6 +83,8 @@ export interface AgentSettingsForPrompt {
   catalogIndexSection?: string | null;
   /** Annonces du moment données par le propriétaire (promotion, fermeture…), voir owner-control/notices.ts. */
   noticesSection?: string | null;
+  /** Ce que le client doit à l'entreprise d'après le cahier de crédit (voir credits/credit-templates.ts). */
+  creditSection?: string | null;
   /** La réponse porte sur plusieurs messages envoyés d'affilée (voir whatsapp/message-grouping.ts). */
   groupedMessagesSection?: string | null;
   /** Le message d'accueil de l'entreprise vient d'être envoyé juste avant cette réponse. */
@@ -193,7 +195,7 @@ lorsque les informations disponibles le permettent.
 INFORMATIONS SUR L'ENTREPRISE
 
 ${settings.businessInfo ?? "Aucune information supplémentaire fournie."}
-${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}
+${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}${settings.creditSection ? `\n${settings.creditSection}\n` : ""}
 CATALOGUE DES PRODUITS ACTIFS
 
 ${productCatalog.length ? JSON.stringify(productCatalog) : "Aucun produit actif n’est configuré."}

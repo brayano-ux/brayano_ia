@@ -21,6 +21,13 @@ function isPlainText(content: string) {
   return content.trim().length >= 6 && !content.trim().startsWith("[");
 }
 
+/** Réponse qui contient le crédit d'un client (montant dû, rappel) : jamais montrée comme exemple à un autre client. */
+function holdsCreditData(aiMeta: unknown): boolean {
+  if (!aiMeta || typeof aiMeta !== "object" || Array.isArray(aiMeta)) return false;
+  const meta = aiMeta as { creditShown?: unknown; kind?: unknown };
+  return meta.creditShown === true || meta.kind === "credit_reminder";
+}
+
 /**
  * Paires « question du client → réponse » tirées de conversations passées terminées par une commande ou un rendez-vous.
  * Uniquement l'entreprise concernée : jamais d'échange d'une autre entreprise.
@@ -37,7 +44,7 @@ export async function loadSuccessfulExchanges(organizationId: string, excludeCon
   const messages = await prisma.message.findMany({
     where: { conversationId: { in: winners.map((conversation) => conversation.id) }, type: "TEXT" },
     orderBy: [{ conversationId: "asc" }, { createdAt: "asc" }],
-    select: { conversationId: true, direction: true, author: true, content: true },
+    select: { conversationId: true, direction: true, author: true, content: true, aiMeta: true },
     take: 4000,
   });
 
@@ -48,7 +55,7 @@ export async function loadSuccessfulExchanges(organizationId: string, excludeCon
       pending = isPlainText(message.content) ? { conversationId: message.conversationId, text: message.content } : null;
       continue;
     }
-    if (pending && pending.conversationId === message.conversationId && isPlainText(message.content)) {
+    if (pending && pending.conversationId === message.conversationId && isPlainText(message.content) && !holdsCreditData(message.aiMeta)) {
       pairs.push({ customer: pending.text, reply: message.content });
     }
     pending = null;

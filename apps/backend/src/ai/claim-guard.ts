@@ -8,7 +8,7 @@
  * une promesse que bloquer une réponse légitime.
  */
 
-export type UnbackedClaim = "booking_confirmed" | "booking_cancelled" | "order_recorded" | "order_cancelled" | "payment_confirmed";
+export type UnbackedClaim = "booking_confirmed" | "booking_cancelled" | "order_recorded" | "order_cancelled" | "payment_confirmed" | "debt_cleared";
 
 const BOOKING_CONFIRMED =
   /(?:rendez[\s-]?vous|rdv|r[ée]servation|cr[ée]neau)[^.!?\n]{0,60}?(?:confirmé(?:e|es|s)?(?![\p{L}])|enregistré(?:e|es|s)?(?![\p{L}])|r[ée]servé(?:e|es|s)?(?![\p{L}])|programmé(?:e|es|s)?(?![\p{L}])|reprogrammé(?:e|es|s)?(?![\p{L}])|d[ée]placé(?:e|es|s)?(?![\p{L}])|noté(?:e|es|s)?(?![\p{L}]))|(?:appointment|booking)[^.!?\n]{0,40}?(?:confirmed|booked|scheduled|rescheduled|moved)(?![\p{L}])/giu;
@@ -42,6 +42,28 @@ function claims(pattern: RegExp, text: string): boolean {
   return false;
 }
 
+// ----- Cahier de crédit : « votre dette est réglée » -----
+
+/** Une affirmation tient dans une proposition : on coupe aussi sur les virgules, parenthèses, tirets et « et / mais ». */
+const CLAUSE_SPLIT = /[.!?\n,;:()]|\s[–—-]\s|\s(?:et|mais|and|but)\s/iu;
+const SHORT_GAP = "[^.!?\\n,;:]{0,40}?";
+const DEBT_SUBJECT = "(?:dette|cr[ée]dit|ardoise|compte|solde|debt|balance|account)";
+const SETTLED_WORD = "(?:r[ée]gl[ée](?:e|es|s)?|sold[ée](?:e|es|s)?|pay[ée](?:e|es|s)?|effac[ée](?:e|es|s)?|annul[ée](?:e|es|s)?|rembours[ée](?:e|es|s)?|[àa] jour|cleared|settled|paid(?:\\s+off)?|cleared off|up to date)(?![\\p{L}])";
+const DEBT_SETTLED = new RegExp(`${DEBT_SUBJECT}${SHORT_GAP}${SETTLED_WORD}`, "iu");
+/** Formulations qui disent directement que le client ne doit rien (la négation fait partie de l'affirmation). */
+const DEBT_NOTHING_OWED =
+  /(?:vous\s+ne\s+(?:me\s+|nous\s+)?devez\s+(?:plus\s+)?rien|tu\s+ne\s+(?:me\s+|nous\s+)?dois\s+(?:plus\s+)?rien|(?:vous\s+[êe]tes|tu\s+es)\s+quittes?|tout\s+est\s+r[ée]gl[ée](?!\s+pour)|plus\s+rien\s+[àa]\s+payer(?!\s+(?:[àa]|pour|chez|sur))|rien\s+[àa]\s+payer(?!\s+(?:[àa]|pour|chez|sur))|you(?:'re|’re|\s+are)\s+all\s+settled|you\s+owe\s+(?:us\s+|me\s+)?nothing|you\s+don'?t\s+owe\s+(?:us\s+|me\s+)?anything|(?:solde|reste|balance)\s*(?:est\s+(?:de\s+)?|:|is\s+|of\s+)?0\s*(?:f(?:cfa)?|xaf)(?![\p{L}]))/iu;
+const DEBT_NEGATION = /\b(?:pas|jamais|non|ni|plus|not|never|no|yet|encore)\b|n['’]|partiel|partly|partially|reste|remaining|still/iu;
+const DEBT_CONDITIONAL = /\b(?:d[èe]s que|une fois|quand|lorsque|si|tant que|until|once|when|after|if|as soon as|va|vont|sera|seront|will|pourra|can)\b|v[ée]rifi|check/iu;
+
+function claimsDebtCleared(text: string): boolean {
+  return text.split(/(?<=[.!?\n])/).some((sentence) => {
+    if (DEBT_CONDITIONAL.test(sentence)) return false;
+    if (DEBT_NOTHING_OWED.test(sentence)) return true;
+    return sentence.split(CLAUSE_SPLIT).some((clause) => DEBT_SETTLED.test(clause) && !DEBT_NEGATION.test(clause));
+  });
+}
+
 export interface ClaimCheckInput {
   reply: string;
   agendaEnabled: boolean;
@@ -54,6 +76,10 @@ export interface ClaimCheckInput {
   hasRecentOrder: boolean;
   /** Le client a une commande encore « Nouvelle » (annulable). */
   hasOpenNewOrder: boolean;
+  /** Solde dû d'après le cahier de crédit (0 si rien, ou si l'entreprise n'a pas de cahier). */
+  debtBalance?: number;
+  /** L'entreprise tient un cahier mais ce numéro n'y est relié à aucune fiche : on ne sait pas s'il doit. */
+  debtUnknown?: boolean;
 }
 
 export function findUnbackedClaims(input: ClaimCheckInput): UnbackedClaim[] {
@@ -61,6 +87,7 @@ export function findUnbackedClaims(input: ClaimCheckInput): UnbackedClaim[] {
   const { reply } = input;
 
   if (claimsPayment(reply)) found.push("payment_confirmed");
+  if (((input.debtBalance ?? 0) > 0 || input.debtUnknown) && claimsDebtCleared(reply)) found.push("debt_cleared");
 
   if (input.agendaEnabled && !input.booking) {
     if (!input.hasUpcomingAppointment && claims(BOOKING_CONFIRMED, reply)) found.push("booking_confirmed");
@@ -84,6 +111,8 @@ const CORRECTIONS: Record<UnbackedClaim, string> = {
     'Tu as écrit que la commande était annulée alors que "order" était null : rien n\'a été annulé. Si le client veut annuler, renseigne "order" avec {"action":"cancel"} ; sinon ne dis pas qu\'elle est annulée.',
   payment_confirmed:
     "Tu as écrit qu'un paiement était reçu ou confirmé. Tu ne peux JAMAIS confirmer un paiement : tu ne vois pas le compte de l'entreprise. Dis seulement que tu as bien reçu la photo ou le message, que l'équipe va vérifier le paiement et qu'elle reviendra vers le client.",
+  debt_cleared:
+    "Tu as écrit que le client ne doit plus rien ou que sa dette est réglée. Ne déclare jamais une dette réglée ni effacée : seul le responsable met le cahier de crédit à jour, après vérification. Donne seulement le montant indiqué dans « CAHIER DE CRÉDIT » (ou, s'il n'y a pas de compte relié, dis que le responsable va vérifier), et si le client dit avoir payé, dis que le responsable va vérifier.",
 };
 
 /** Texte ajouté au prompt pour la nouvelle tentative. */
@@ -102,6 +131,8 @@ const NOTICES: Record<UnbackedClaim, string> = {
     "⚠️ Cette commande n'a pas été annulée. Souhaitez-vous que je l'annule ? / That order has not been cancelled. Would you like me to cancel it?",
   payment_confirmed:
     "⚠️ Je ne peux pas confirmer un paiement moi-même : l'équipe va le vérifier et vous répondre. / I can't confirm a payment myself: our team will check it and get back to you.",
+  debt_cleared:
+    "⚠️ Je ne peux pas confirmer l'état de votre compte moi-même : le responsable va vérifier et vous répondre. / I can't confirm your account balance myself: the manager will check and get back to you.",
 };
 
 /** Dernier recours si la nouvelle tentative contient encore une promesse non tenue : on le dit honnêtement. */

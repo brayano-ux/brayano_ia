@@ -32,6 +32,8 @@ import {
 } from "../conversations/conversations.service.js";
 import { applyAiBooking, findContactUpcoming, loadAgendaPrompt, type ActionOutcome } from "../appointments/appointments.service.js";
 import { buildClaimCorrection, describeUnbackedClaims, findUnbackedClaims, type UnbackedClaim } from "../ai/claim-guard.js";
+import { buildCreditPromptSection } from "../credits/credit-templates.js";
+import { findCreditForContact, markPaymentClaimed, type ContactCredit } from "../credits/credits.service.js";
 import type { WorkingHours } from "../appointments/availability.js";
 import { applyAiOrder, getContactOrderState, loadOrderPrompt } from "../orders/orders.service.js";
 import { withConversationReplyQueue, withConversationSendLock } from "../conversations/conversation-send-lock.js";
@@ -216,6 +218,7 @@ function jidToPhone(jid: string) {
 async function reportReceivedMedia(input: {
   organizationId: string;
   conversationId: string;
+  contactId: string;
   fromJid: string;
   leadName: string | null;
   caption: string | null;
@@ -229,6 +232,9 @@ async function reportReceivedMedia(input: {
     if (received.kind !== "payment_proof") return;
 
     await setPaymentCheckPending(conversationId, true);
+    // Preuve de paiement d'un client qui doit au cahier de crédit : plus de rappel le temps que le propriétaire vérifie.
+    const credit = await findCreditForContact(organizationId, input.contactId, input.fromJid).catch(() => null);
+    if (credit?.found && credit.balance > 0) await markPaymentClaimed(organizationId, credit.customerId, null).catch(() => false);
 
     void notifyOrganizationAdmins(organizationId, (organizationName) =>
       buildMediaReceivedEmail({
@@ -313,6 +319,7 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
       await reportReceivedMedia({
         organizationId,
         conversationId: conversation.id,
+        contactId: conversation.contactId,
         fromJid: message.fromJid,
         leadName: readLeadName(conversation.leadData),
         caption: message.media?.caption ?? null,
@@ -477,6 +484,11 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       console.error(`❌ [orders:${organizationId}] Chargement des commandes ignoré :`, error);
       return null;
     });
+    // Cahier de crédit : ce que doit le client qui écrit (null si l'entreprise ne tient pas de cahier).
+    const credit: ContactCredit | null = await findCreditForContact(organizationId, conversation.contactId, message.fromJid).catch((error) => {
+      console.error(`❌ [credits:${organizationId}] Chargement du crédit ignoré :`, error);
+      return null;
+    });
     const hoursSection = buildBusinessHoursPrompt(
       {
         enabled: settings.businessHoursEnabled,
@@ -525,6 +537,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       correctionsSection: memory.corrections,
       examplesSection: memory.examples,
       noticesSection,
+      creditSection: buildCreditPromptSection(credit),
       welcomeSent,
       topicGateSection: topicGateActive ? buildTopicGateSection(settings.topicGateTopic!.trim()) : null,
       negotiationSection: settings.negotiationEnabled ? buildNegotiationSection() : null,
@@ -577,6 +590,8 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           order: reply.order ?? null,
           hasUpcomingAppointment: Boolean(upcoming),
           ...orderState,
+          debtBalance: credit?.found ? credit.balance : 0,
+          debtUnknown: credit?.found === false,
         });
       unbackedClaims = check(aiReply);
       if (unbackedClaims.length) {
@@ -835,6 +850,9 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           // Pour les statistiques : article dont parlait le client, et information qui a manqué à l'assistant.
           ...(discussedProduct ? { discussedProductId: discussedProduct.id, discussedProductName: discussedProduct.name } : {}),
           ...(aiReply.missingInfo ? { missingInfo: aiReply.missingInfo } : {}),
+          // Réponse qui peut contenir le crédit du client : jamais réutilisée comme exemple pour un autre client.
+          ...(credit?.found ? { creditShown: true } : {}),
+          ...(aiReply.debtPaymentClaimed && credit?.found && credit.balance > 0 ? { debtPaymentClaimed: true } : {}),
         },
       });
       return true;
@@ -845,6 +863,13 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
     }
     // Une réponse d'excuse de l'IA en panne ne compte pas dans le forfait.
     replyDelivered = aiReply.intent !== "erreur_traitement";
+
+    // Le client dit avoir payé sa dette : pause des rappels, le propriétaire vérifie (notification).
+    if (aiReply.debtPaymentClaimed && credit?.found && credit.balance > 0) {
+      await markPaymentClaimed(organizationId, credit.customerId, conversation.id).catch((error) => {
+        console.error(`❌ [credits:${organizationId}] Déclaration de paiement non enregistrée :`, error);
+      });
+    }
 
     // Étiquette de suivi (Nouveau → Intéressé → A commandé / À rappeler).
     const converted = actions.some((action) =>
