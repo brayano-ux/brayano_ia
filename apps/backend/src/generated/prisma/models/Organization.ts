@@ -303,6 +303,10 @@ export type OrganizationWhereInput = {
   managerNumbers?: Prisma.ManagerNumberListRelationFilter
   agentNotices?: Prisma.AgentNoticeListRelationFilter
   ownerControl?: Prisma.XOR<Prisma.OwnerControlSettingsNullableScalarRelationFilter, Prisma.OwnerControlSettingsWhereInput> | null
+  creditCustomers?: Prisma.CreditCustomerListRelationFilter
+  creditEntries?: Prisma.CreditEntryListRelationFilter
+  creditReminders?: Prisma.CreditReminderListRelationFilter
+  creditSettings?: Prisma.XOR<Prisma.CreditSettingsNullableScalarRelationFilter, Prisma.CreditSettingsWhereInput> | null
   broadcasts?: Prisma.BroadcastListRelationFilter
   billingPayments?: Prisma.BillingPaymentListRelationFilter
   billingSubscription?: Prisma.XOR<Prisma.BillingSubscriptionNullableScalarRelationFilter, Prisma.BillingSubscriptionWhereInput> | null
@@ -341,6 +345,10 @@ export type OrganizationOrderByWithRelationInput = {
   managerNumbers?: Prisma.ManagerNumberOrderByRelationAggregateInput
   agentNotices?: Prisma.AgentNoticeOrderByRelationAggregateInput
   ownerControl?: Prisma.OwnerControlSettingsOrderByWithRelationInput
+  creditCustomers?: Prisma.CreditCustomerOrderByRelationAggregateInput
+  creditEntries?: Prisma.CreditEntryOrderByRelationAggregateInput
+  creditReminders?: Prisma.CreditReminderOrderByRelationAggregateInput
+  creditSettings?: Prisma.CreditSettingsOrderByWithRelationInput
   broadcasts?: Prisma.BroadcastOrderByRelationAggregateInput
   billingPayments?: Prisma.BillingPaymentOrderByRelationAggregateInput
   billingSubscription?: Prisma.BillingSubscriptionOrderByWithRelationInput
@@ -382,6 +390,10 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   managerNumbers?: Prisma.ManagerNumberListRelationFilter
   agentNotices?: Prisma.AgentNoticeListRelationFilter
   ownerControl?: Prisma.XOR<Prisma.OwnerControlSettingsNullableScalarRelationFilter, Prisma.OwnerControlSettingsWhereInput> | null
+  creditCustomers?: Prisma.CreditCustomerListRelationFilter
+  creditEntries?: Prisma.CreditEntryListRelationFilter
+  creditReminders?: Prisma.CreditReminderListRelationFilter
+  creditSettings?: Prisma.XOR<Prisma.CreditSettingsNullableScalarRelationFilter, Prisma.CreditSettingsWhereInput> | null
   broadcasts?: Prisma.BroadcastListRelationFilter
   billingPayments?: Prisma.BillingPaymentListRelationFilter
   billingSubscription?: Prisma.XOR<Prisma.BillingSubscriptionNullableScalarRelationFilter, Prisma.BillingSubscriptionWhereInput> | null
@@ -460,6 +472,10 @@ export type OrganizationCreateInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -498,6 +514,10 @@ export type OrganizationUncheckedCreateInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -536,6 +556,10 @@ export type OrganizationUpdateInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -574,6 +598,10 @@ export type OrganizationUncheckedUpdateInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -1026,6 +1054,62 @@ export type OrganizationUpdateOneRequiredWithoutOwnerControlNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutOwnerControlInput, Prisma.OrganizationUpdateWithoutOwnerControlInput>, Prisma.OrganizationUncheckedUpdateWithoutOwnerControlInput>
 }
 
+export type OrganizationCreateNestedOneWithoutCreditCustomersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCreditCustomersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditCustomersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCreditCustomersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCreditCustomersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditCustomersInput
+  upsert?: Prisma.OrganizationUpsertWithoutCreditCustomersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditCustomersInput, Prisma.OrganizationUpdateWithoutCreditCustomersInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditCustomersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCreditEntriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedCreateWithoutCreditEntriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditEntriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCreditEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedCreateWithoutCreditEntriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditEntriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutCreditEntriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditEntriesInput, Prisma.OrganizationUpdateWithoutCreditEntriesInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditEntriesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCreditRemindersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedCreateWithoutCreditRemindersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditRemindersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCreditRemindersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedCreateWithoutCreditRemindersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditRemindersInput
+  upsert?: Prisma.OrganizationUpsertWithoutCreditRemindersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditRemindersInput, Prisma.OrganizationUpdateWithoutCreditRemindersInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditRemindersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCreditSettingsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedCreateWithoutCreditSettingsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditSettingsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCreditSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedCreateWithoutCreditSettingsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditSettingsInput
+  upsert?: Prisma.OrganizationUpsertWithoutCreditSettingsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditSettingsInput, Prisma.OrganizationUpdateWithoutCreditSettingsInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditSettingsInput>
+}
+
 export type OrganizationCreateWithoutAiSettingsInput = {
   id?: string
   name: string
@@ -1058,6 +1142,10 @@ export type OrganizationCreateWithoutAiSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -1095,6 +1183,10 @@ export type OrganizationUncheckedCreateWithoutAiSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -1148,6 +1240,10 @@ export type OrganizationUpdateWithoutAiSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -1185,6 +1281,10 @@ export type OrganizationUncheckedUpdateWithoutAiSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -1222,6 +1322,10 @@ export type OrganizationCreateWithoutProductsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -1259,6 +1363,10 @@ export type OrganizationUncheckedCreateWithoutProductsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -1312,6 +1420,10 @@ export type OrganizationUpdateWithoutProductsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -1349,6 +1461,10 @@ export type OrganizationUncheckedUpdateWithoutProductsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -1387,6 +1503,10 @@ export type OrganizationCreateWithoutBillingPaymentsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
 }
@@ -1424,6 +1544,10 @@ export type OrganizationUncheckedCreateWithoutBillingPaymentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
@@ -1477,6 +1601,10 @@ export type OrganizationUpdateWithoutBillingPaymentsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
@@ -1514,6 +1642,10 @@ export type OrganizationUncheckedUpdateWithoutBillingPaymentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
@@ -1551,6 +1683,10 @@ export type OrganizationCreateWithoutBillingSubscriptionInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
 }
@@ -1588,6 +1724,10 @@ export type OrganizationUncheckedCreateWithoutBillingSubscriptionInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -1641,6 +1781,10 @@ export type OrganizationUpdateWithoutBillingSubscriptionInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
 }
@@ -1678,6 +1822,10 @@ export type OrganizationUncheckedUpdateWithoutBillingSubscriptionInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -1714,6 +1862,10 @@ export type OrganizationCreateWithoutUsersInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -1751,6 +1903,10 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -1804,6 +1960,10 @@ export type OrganizationUpdateWithoutUsersInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -1841,6 +2001,10 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -1878,6 +2042,10 @@ export type OrganizationCreateWithoutWhatsappAccountsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -1915,6 +2083,10 @@ export type OrganizationUncheckedCreateWithoutWhatsappAccountsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -1968,6 +2140,10 @@ export type OrganizationUpdateWithoutWhatsappAccountsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2005,6 +2181,10 @@ export type OrganizationUncheckedUpdateWithoutWhatsappAccountsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2042,6 +2222,10 @@ export type OrganizationCreateWithoutContactsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2079,6 +2263,10 @@ export type OrganizationUncheckedCreateWithoutContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2132,6 +2320,10 @@ export type OrganizationUpdateWithoutContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2169,6 +2361,10 @@ export type OrganizationUncheckedUpdateWithoutContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2206,6 +2402,10 @@ export type OrganizationCreateWithoutIgnoredContactsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2243,6 +2443,10 @@ export type OrganizationUncheckedCreateWithoutIgnoredContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2296,6 +2500,10 @@ export type OrganizationUpdateWithoutIgnoredContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2333,6 +2541,10 @@ export type OrganizationUncheckedUpdateWithoutIgnoredContactsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2370,6 +2582,10 @@ export type OrganizationCreateWithoutConversationsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2407,6 +2623,10 @@ export type OrganizationUncheckedCreateWithoutConversationsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2460,6 +2680,10 @@ export type OrganizationUpdateWithoutConversationsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2497,6 +2721,10 @@ export type OrganizationUncheckedUpdateWithoutConversationsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2534,6 +2762,10 @@ export type OrganizationCreateWithoutLocationsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2571,6 +2803,10 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2624,6 +2860,10 @@ export type OrganizationUpdateWithoutLocationsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2661,6 +2901,10 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2698,6 +2942,10 @@ export type OrganizationCreateWithoutResponsibleAgentsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2735,6 +2983,10 @@ export type OrganizationUncheckedCreateWithoutResponsibleAgentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2788,6 +3040,10 @@ export type OrganizationUpdateWithoutResponsibleAgentsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2825,6 +3081,10 @@ export type OrganizationUncheckedUpdateWithoutResponsibleAgentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -2862,6 +3122,10 @@ export type OrganizationCreateWithoutRoutingSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -2899,6 +3163,10 @@ export type OrganizationUncheckedCreateWithoutRoutingSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -2952,6 +3220,10 @@ export type OrganizationUpdateWithoutRoutingSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -2989,6 +3261,10 @@ export type OrganizationUncheckedUpdateWithoutRoutingSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3026,6 +3302,10 @@ export type OrganizationCreateWithoutProspectLeadsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3063,6 +3343,10 @@ export type OrganizationUncheckedCreateWithoutProspectLeadsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3116,6 +3400,10 @@ export type OrganizationUpdateWithoutProspectLeadsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3153,6 +3441,10 @@ export type OrganizationUncheckedUpdateWithoutProspectLeadsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3190,6 +3482,10 @@ export type OrganizationCreateWithoutAppointmentSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3227,6 +3523,10 @@ export type OrganizationUncheckedCreateWithoutAppointmentSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3280,6 +3580,10 @@ export type OrganizationUpdateWithoutAppointmentSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3317,6 +3621,10 @@ export type OrganizationUncheckedUpdateWithoutAppointmentSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3354,6 +3662,10 @@ export type OrganizationCreateWithoutAppointmentsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3391,6 +3703,10 @@ export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3444,6 +3760,10 @@ export type OrganizationUpdateWithoutAppointmentsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3481,6 +3801,10 @@ export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3518,6 +3842,10 @@ export type OrganizationCreateWithoutOrderSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3555,6 +3883,10 @@ export type OrganizationUncheckedCreateWithoutOrderSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3608,6 +3940,10 @@ export type OrganizationUpdateWithoutOrderSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3645,6 +3981,10 @@ export type OrganizationUncheckedUpdateWithoutOrderSettingsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3682,6 +4022,10 @@ export type OrganizationCreateWithoutOrdersInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3719,6 +4063,10 @@ export type OrganizationUncheckedCreateWithoutOrdersInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3772,6 +4120,10 @@ export type OrganizationUpdateWithoutOrdersInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3809,6 +4161,10 @@ export type OrganizationUncheckedUpdateWithoutOrdersInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -3846,6 +4202,10 @@ export type OrganizationCreateWithoutAiCorrectionsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -3883,6 +4243,10 @@ export type OrganizationUncheckedCreateWithoutAiCorrectionsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -3936,6 +4300,10 @@ export type OrganizationUpdateWithoutAiCorrectionsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -3973,6 +4341,10 @@ export type OrganizationUncheckedUpdateWithoutAiCorrectionsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -4011,6 +4383,10 @@ export type OrganizationCreateWithoutBroadcastsInput = {
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
 }
@@ -4048,6 +4424,10 @@ export type OrganizationUncheckedCreateWithoutBroadcastsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
 }
@@ -4101,6 +4481,10 @@ export type OrganizationUpdateWithoutBroadcastsInput = {
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
 }
@@ -4138,6 +4522,10 @@ export type OrganizationUncheckedUpdateWithoutBroadcastsInput = {
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
 }
@@ -4174,6 +4562,10 @@ export type OrganizationCreateWithoutManagerNumbersInput = {
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -4211,6 +4603,10 @@ export type OrganizationUncheckedCreateWithoutManagerNumbersInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -4264,6 +4660,10 @@ export type OrganizationUpdateWithoutManagerNumbersInput = {
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -4301,6 +4701,10 @@ export type OrganizationUncheckedUpdateWithoutManagerNumbersInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -4338,6 +4742,10 @@ export type OrganizationCreateWithoutAgentNoticesInput = {
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -4375,6 +4783,10 @@ export type OrganizationUncheckedCreateWithoutAgentNoticesInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -4428,6 +4840,10 @@ export type OrganizationUpdateWithoutAgentNoticesInput = {
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -4465,6 +4881,10 @@ export type OrganizationUncheckedUpdateWithoutAgentNoticesInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -4502,6 +4922,10 @@ export type OrganizationCreateWithoutOwnerControlInput = {
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
@@ -4539,6 +4963,10 @@ export type OrganizationUncheckedCreateWithoutOwnerControlInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
@@ -4592,6 +5020,10 @@ export type OrganizationUpdateWithoutOwnerControlInput = {
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
@@ -4629,6 +5061,730 @@ export type OrganizationUncheckedUpdateWithoutOwnerControlInput = {
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCreditCustomersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCreditCustomersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCreditCustomersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCreditCustomersInput>
+}
+
+export type OrganizationUpsertWithoutCreditCustomersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedUpdateWithoutCreditCustomersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCreditCustomersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCreditCustomersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditCustomersInput, Prisma.OrganizationUncheckedUpdateWithoutCreditCustomersInput>
+}
+
+export type OrganizationUpdateWithoutCreditCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCreditCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCreditEntriesInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCreditEntriesInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCreditEntriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedCreateWithoutCreditEntriesInput>
+}
+
+export type OrganizationUpsertWithoutCreditEntriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedUpdateWithoutCreditEntriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedCreateWithoutCreditEntriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCreditEntriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditEntriesInput, Prisma.OrganizationUncheckedUpdateWithoutCreditEntriesInput>
+}
+
+export type OrganizationUpdateWithoutCreditEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCreditEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCreditRemindersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCreditRemindersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCreditRemindersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedCreateWithoutCreditRemindersInput>
+}
+
+export type OrganizationUpsertWithoutCreditRemindersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedUpdateWithoutCreditRemindersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedCreateWithoutCreditRemindersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCreditRemindersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditRemindersInput, Prisma.OrganizationUncheckedUpdateWithoutCreditRemindersInput>
+}
+
+export type OrganizationUpdateWithoutCreditRemindersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCreditRemindersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCreditSettingsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCreditSettingsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCreditSettingsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedCreateWithoutCreditSettingsInput>
+}
+
+export type OrganizationUpsertWithoutCreditSettingsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedUpdateWithoutCreditSettingsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedCreateWithoutCreditSettingsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCreditSettingsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditSettingsInput, Prisma.OrganizationUncheckedUpdateWithoutCreditSettingsInput>
+}
+
+export type OrganizationUpdateWithoutCreditSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCreditSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -4654,6 +5810,9 @@ export type OrganizationCountOutputType = {
   aiCorrections: number
   managerNumbers: number
   agentNotices: number
+  creditCustomers: number
+  creditEntries: number
+  creditReminders: number
   broadcasts: number
   billingPayments: number
 }
@@ -4673,6 +5832,9 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   aiCorrections?: boolean | OrganizationCountOutputTypeCountAiCorrectionsArgs
   managerNumbers?: boolean | OrganizationCountOutputTypeCountManagerNumbersArgs
   agentNotices?: boolean | OrganizationCountOutputTypeCountAgentNoticesArgs
+  creditCustomers?: boolean | OrganizationCountOutputTypeCountCreditCustomersArgs
+  creditEntries?: boolean | OrganizationCountOutputTypeCountCreditEntriesArgs
+  creditReminders?: boolean | OrganizationCountOutputTypeCountCreditRemindersArgs
   broadcasts?: boolean | OrganizationCountOutputTypeCountBroadcastsArgs
   billingPayments?: boolean | OrganizationCountOutputTypeCountBillingPaymentsArgs
 }
@@ -4788,6 +5950,27 @@ export type OrganizationCountOutputTypeCountAgentNoticesArgs<ExtArgs extends run
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountCreditCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditCustomerWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCreditEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditEntryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCreditRemindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditReminderWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountBroadcastsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BroadcastWhereInput
 }
@@ -4833,6 +6016,10 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   managerNumbers?: boolean | Prisma.Organization$managerNumbersArgs<ExtArgs>
   agentNotices?: boolean | Prisma.Organization$agentNoticesArgs<ExtArgs>
   ownerControl?: boolean | Prisma.Organization$ownerControlArgs<ExtArgs>
+  creditCustomers?: boolean | Prisma.Organization$creditCustomersArgs<ExtArgs>
+  creditEntries?: boolean | Prisma.Organization$creditEntriesArgs<ExtArgs>
+  creditReminders?: boolean | Prisma.Organization$creditRemindersArgs<ExtArgs>
+  creditSettings?: boolean | Prisma.Organization$creditSettingsArgs<ExtArgs>
   broadcasts?: boolean | Prisma.Organization$broadcastsArgs<ExtArgs>
   billingPayments?: boolean | Prisma.Organization$billingPaymentsArgs<ExtArgs>
   billingSubscription?: boolean | Prisma.Organization$billingSubscriptionArgs<ExtArgs>
@@ -4908,6 +6095,10 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   managerNumbers?: boolean | Prisma.Organization$managerNumbersArgs<ExtArgs>
   agentNotices?: boolean | Prisma.Organization$agentNoticesArgs<ExtArgs>
   ownerControl?: boolean | Prisma.Organization$ownerControlArgs<ExtArgs>
+  creditCustomers?: boolean | Prisma.Organization$creditCustomersArgs<ExtArgs>
+  creditEntries?: boolean | Prisma.Organization$creditEntriesArgs<ExtArgs>
+  creditReminders?: boolean | Prisma.Organization$creditRemindersArgs<ExtArgs>
+  creditSettings?: boolean | Prisma.Organization$creditSettingsArgs<ExtArgs>
   broadcasts?: boolean | Prisma.Organization$broadcastsArgs<ExtArgs>
   billingPayments?: boolean | Prisma.Organization$billingPaymentsArgs<ExtArgs>
   billingSubscription?: boolean | Prisma.Organization$billingSubscriptionArgs<ExtArgs>
@@ -4938,6 +6129,10 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     managerNumbers: Prisma.$ManagerNumberPayload<ExtArgs>[]
     agentNotices: Prisma.$AgentNoticePayload<ExtArgs>[]
     ownerControl: Prisma.$OwnerControlSettingsPayload<ExtArgs> | null
+    creditCustomers: Prisma.$CreditCustomerPayload<ExtArgs>[]
+    creditEntries: Prisma.$CreditEntryPayload<ExtArgs>[]
+    creditReminders: Prisma.$CreditReminderPayload<ExtArgs>[]
+    creditSettings: Prisma.$CreditSettingsPayload<ExtArgs> | null
     broadcasts: Prisma.$BroadcastPayload<ExtArgs>[]
     billingPayments: Prisma.$BillingPaymentPayload<ExtArgs>[]
     billingSubscription: Prisma.$BillingSubscriptionPayload<ExtArgs> | null
@@ -5372,6 +6567,10 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   managerNumbers<T extends Prisma.Organization$managerNumbersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$managerNumbersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManagerNumberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   agentNotices<T extends Prisma.Organization$agentNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$agentNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ownerControl<T extends Prisma.Organization$ownerControlArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ownerControlArgs<ExtArgs>>): Prisma.Prisma__OwnerControlSettingsClient<runtime.Types.Result.GetResult<Prisma.$OwnerControlSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  creditCustomers<T extends Prisma.Organization$creditCustomersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$creditCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditEntries<T extends Prisma.Organization$creditEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$creditEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditReminders<T extends Prisma.Organization$creditRemindersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$creditRemindersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditSettings<T extends Prisma.Organization$creditSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$creditSettingsArgs<ExtArgs>>): Prisma.Prisma__CreditSettingsClient<runtime.Types.Result.GetResult<Prisma.$CreditSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   broadcasts<T extends Prisma.Organization$broadcastsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$broadcastsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BroadcastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingPayments<T extends Prisma.Organization$billingPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$billingPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingSubscription<T extends Prisma.Organization$billingSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$billingSubscriptionArgs<ExtArgs>>): Prisma.Prisma__BillingSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$BillingSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -6238,6 +7437,97 @@ export type Organization$ownerControlArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.OwnerControlSettingsInclude<ExtArgs> | null
   where?: Prisma.OwnerControlSettingsWhereInput
+}
+
+/**
+ * Organization.creditCustomers
+ */
+export type Organization$creditCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditCustomer
+   */
+  select?: Prisma.CreditCustomerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditCustomer
+   */
+  omit?: Prisma.CreditCustomerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditCustomerInclude<ExtArgs> | null
+  where?: Prisma.CreditCustomerWhereInput
+  orderBy?: Prisma.CreditCustomerOrderByWithRelationInput | Prisma.CreditCustomerOrderByWithRelationInput[]
+  cursor?: Prisma.CreditCustomerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditCustomerScalarFieldEnum | Prisma.CreditCustomerScalarFieldEnum[]
+}
+
+/**
+ * Organization.creditEntries
+ */
+export type Organization$creditEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditEntry
+   */
+  select?: Prisma.CreditEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditEntry
+   */
+  omit?: Prisma.CreditEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditEntryInclude<ExtArgs> | null
+  where?: Prisma.CreditEntryWhereInput
+  orderBy?: Prisma.CreditEntryOrderByWithRelationInput | Prisma.CreditEntryOrderByWithRelationInput[]
+  cursor?: Prisma.CreditEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditEntryScalarFieldEnum | Prisma.CreditEntryScalarFieldEnum[]
+}
+
+/**
+ * Organization.creditReminders
+ */
+export type Organization$creditRemindersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditReminder
+   */
+  select?: Prisma.CreditReminderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditReminder
+   */
+  omit?: Prisma.CreditReminderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditReminderInclude<ExtArgs> | null
+  where?: Prisma.CreditReminderWhereInput
+  orderBy?: Prisma.CreditReminderOrderByWithRelationInput | Prisma.CreditReminderOrderByWithRelationInput[]
+  cursor?: Prisma.CreditReminderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditReminderScalarFieldEnum | Prisma.CreditReminderScalarFieldEnum[]
+}
+
+/**
+ * Organization.creditSettings
+ */
+export type Organization$creditSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditSettings
+   */
+  select?: Prisma.CreditSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditSettings
+   */
+  omit?: Prisma.CreditSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditSettingsInclude<ExtArgs> | null
+  where?: Prisma.CreditSettingsWhereInput
 }
 
 /**

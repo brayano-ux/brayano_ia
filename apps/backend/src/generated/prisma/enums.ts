@@ -184,3 +184,19 @@ export const BroadcastRecipientStatus = {
 } as const
 
 export type BroadcastRecipientStatus = (typeof BroadcastRecipientStatus)[keyof typeof BroadcastRecipientStatus]
+
+
+export const CreditEntryKind = {
+  DEBT: 'DEBT',
+  PAYMENT: 'PAYMENT'
+} as const
+
+export type CreditEntryKind = (typeof CreditEntryKind)[keyof typeof CreditEntryKind]
+
+
+export const CreditEntrySource = {
+  DASHBOARD: 'DASHBOARD',
+  WHATSAPP: 'WHATSAPP'
+} as const
+
+export type CreditEntrySource = (typeof CreditEntrySource)[keyof typeof CreditEntrySource]

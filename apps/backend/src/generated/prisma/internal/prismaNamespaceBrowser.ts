@@ -85,7 +85,11 @@ export const ModelName = {
   LandingPageView: 'LandingPageView',
   ManagerNumber: 'ManagerNumber',
   AgentNotice: 'AgentNotice',
-  OwnerControlSettings: 'OwnerControlSettings'
+  OwnerControlSettings: 'OwnerControlSettings',
+  CreditCustomer: 'CreditCustomer',
+  CreditEntry: 'CreditEntry',
+  CreditReminder: 'CreditReminder',
+  CreditSettings: 'CreditSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,6 +674,76 @@ export const OwnerControlSettingsScalarFieldEnum = {
 } as const
 
 export type OwnerControlSettingsScalarFieldEnum = (typeof OwnerControlSettingsScalarFieldEnum)[keyof typeof OwnerControlSettingsScalarFieldEnum]
+
+
+export const CreditCustomerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  phone: 'phone',
+  contactId: 'contactId',
+  language: 'language',
+  balance: 'balance',
+  owingSince: 'owingSince',
+  dueOn: 'dueOn',
+  remindersPaused: 'remindersPaused',
+  reminderCount: 'reminderCount',
+  lastReminderAt: 'lastReminderAt',
+  maxReachedAt: 'maxReachedAt',
+  paymentClaimedAt: 'paymentClaimedAt',
+  lastPaymentAt: 'lastPaymentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditCustomerScalarFieldEnum = (typeof CreditCustomerScalarFieldEnum)[keyof typeof CreditCustomerScalarFieldEnum]
+
+
+export const CreditEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  kind: 'kind',
+  amount: 'amount',
+  label: 'label',
+  dueOn: 'dueOn',
+  occurredOn: 'occurredOn',
+  voidedAt: 'voidedAt',
+  createdByUserId: 'createdByUserId',
+  createdByName: 'createdByName',
+  createdByNumber: 'createdByNumber',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditEntryScalarFieldEnum = (typeof CreditEntryScalarFieldEnum)[keyof typeof CreditEntryScalarFieldEnum]
+
+
+export const CreditReminderScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  number: 'number',
+  amount: 'amount',
+  text: 'text',
+  sentAt: 'sentAt',
+  manual: 'manual'
+} as const
+
+export type CreditReminderScalarFieldEnum = (typeof CreditReminderScalarFieldEnum)[keyof typeof CreditReminderScalarFieldEnum]
+
+
+export const CreditSettingsScalarFieldEnum = {
+  organizationId: 'organizationId',
+  remindersEnabled: 'remindersEnabled',
+  firstReminderAfterDays: 'firstReminderAfterDays',
+  repeatEveryDays: 'repeatEveryDays',
+  maxReminders: 'maxReminders',
+  skipSundays: 'skipSundays',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditSettingsScalarFieldEnum = (typeof CreditSettingsScalarFieldEnum)[keyof typeof CreditSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

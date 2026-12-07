@@ -221,3 +221,23 @@ export type AgentNotice = Prisma.AgentNoticeModel
  * Pilotage de l'agent par WhatsApp et bilan du soir.
  */
 export type OwnerControlSettings = Prisma.OwnerControlSettingsModel
+/**
+ * Model CreditCustomer
+ * Cahier de crédit : un client qui achète à crédit (« Paul doit 12 000 »).
+ */
+export type CreditCustomer = Prisma.CreditCustomerModel
+/**
+ * Model CreditEntry
+ * Ligne du cahier (jamais modifiée : une erreur est annulée, pas effacée).
+ */
+export type CreditEntry = Prisma.CreditEntryModel
+/**
+ * Model CreditReminder
+ * Rappel de paiement envoyé (automatique ou à la main depuis le téléphone du propriétaire).
+ */
+export type CreditReminder = Prisma.CreditReminderModel
+/**
+ * Model CreditSettings
+ * 
+ */
+export type CreditSettings = Prisma.CreditSettingsModel

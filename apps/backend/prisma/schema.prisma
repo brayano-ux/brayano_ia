@@ -33,6 +33,10 @@ model Organization {
   managerNumbers           ManagerNumber[]
   agentNotices             AgentNotice[]
   ownerControl             OwnerControlSettings?
+  creditCustomers          CreditCustomer[]
+  creditEntries            CreditEntry[]
+  creditReminders          CreditReminder[]
+  creditSettings           CreditSettings?
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -352,6 +356,7 @@ model Contact {
   organization        Organization         @relation(fields: [organizationId], references: [id])
   conversations       Conversation[]
   broadcastRecipients BroadcastRecipient[]
+  creditCustomers     CreditCustomer[]
 
   @@unique([organizationId, whatsappJid])
   @@index([organizationId])
@@ -831,4 +836,112 @@ model OwnerControlSettings {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@map("owner_control_settings")
+}
+
+enum CreditEntryKind {
+  DEBT
+  PAYMENT
+}
+
+enum CreditEntrySource {
+  DASHBOARD
+  WHATSAPP
+}
+
+/// Cahier de crédit : un client qui achète à crédit (« Paul doit 12 000 »).
+model CreditCustomer {
+  id               String    @id @default(uuid())
+  organizationId   String    @map("organization_id")
+  name             String
+  /// Chiffres seuls, indicatif compris (2376…).
+  phone            String?
+  contactId        String?   @map("contact_id")
+  /// Langue des rappels : fr, en ou pcm (pidgin).
+  language         String    @default("fr")
+  /// Solde dû en FCFA (jamais négatif).
+  balance          Int       @default(0)
+  /// Début de la dette en cours (remis à zéro quand le solde revient à 0).
+  owingSince       DateTime? @map("owing_since")
+  /// Échéance promise (AAAA-MM-JJ, date locale).
+  dueOn            String?   @map("due_on")
+  remindersPaused  Boolean   @default(false) @map("reminders_paused")
+  reminderCount    Int       @default(0) @map("reminder_count")
+  lastReminderAt   DateTime? @map("last_reminder_at")
+  /// Tous les rappels prévus sont partis sans paiement : au propriétaire d'appeler.
+  maxReachedAt     DateTime? @map("max_reached_at")
+  /// Le client a dit avoir payé : à vérifier par le propriétaire.
+  paymentClaimedAt DateTime? @map("payment_claimed_at")
+  lastPaymentAt    DateTime? @map("last_payment_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  contact      Contact?         @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  entries      CreditEntry[]
+  reminders    CreditReminder[]
+
+  @@unique([organizationId, phone])
+  @@index([organizationId, balance])
+  @@index([contactId])
+  @@map("credit_customers")
+}
+
+/// Ligne du cahier (jamais modifiée : une erreur est annulée, pas effacée).
+model CreditEntry {
+  id              String            @id @default(uuid())
+  organizationId  String            @map("organization_id")
+  customerId      String            @map("customer_id")
+  kind            CreditEntryKind
+  amount          Int
+  label           String?
+  dueOn           String?           @map("due_on")
+  /// Jour local de l'opération (AAAA-MM-JJ).
+  occurredOn      String            @map("occurred_on")
+  voidedAt        DateTime?         @map("voided_at")
+  createdByUserId String?           @map("created_by_user_id")
+  createdByName   String?           @map("created_by_name")
+  createdByNumber String?           @map("created_by_number")
+  source          CreditEntrySource @default(DASHBOARD)
+  createdAt       DateTime          @default(now()) @map("created_at")
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     CreditCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, createdAt])
+  @@index([organizationId, createdAt])
+  @@map("credit_entries")
+}
+
+/// Rappel de paiement envoyé (automatique ou à la main depuis le téléphone du propriétaire).
+model CreditReminder {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  customerId     String   @map("customer_id")
+  number         Int
+  amount         Int
+  text           String
+  sentAt         DateTime @default(now()) @map("sent_at")
+  manual         Boolean  @default(false)
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     CreditCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, sentAt])
+  @@index([customerId])
+  @@map("credit_reminders")
+}
+
+model CreditSettings {
+  organizationId         String   @id @map("organization_id")
+  remindersEnabled       Boolean  @default(false) @map("reminders_enabled")
+  /// Sans échéance : premier rappel N jours après le début de la dette.
+  firstReminderAfterDays Int      @default(7) @map("first_reminder_after_days")
+  repeatEveryDays        Int      @default(7) @map("repeat_every_days")
+  maxReminders           Int      @default(3) @map("max_reminders")
+  skipSundays            Boolean  @default(true) @map("skip_sundays")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("credit_settings")
 }

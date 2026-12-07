@@ -209,6 +209,7 @@ export type ContactWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   conversations?: Prisma.ConversationListRelationFilter
   broadcastRecipients?: Prisma.BroadcastRecipientListRelationFilter
+  creditCustomers?: Prisma.CreditCustomerListRelationFilter
 }
 
 export type ContactOrderByWithRelationInput = {
@@ -223,6 +224,7 @@ export type ContactOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
   broadcastRecipients?: Prisma.BroadcastRecipientOrderByRelationAggregateInput
+  creditCustomers?: Prisma.CreditCustomerOrderByRelationAggregateInput
 }
 
 export type ContactWhereUniqueInput = Prisma.AtLeast<{
@@ -241,6 +243,7 @@ export type ContactWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   conversations?: Prisma.ConversationListRelationFilter
   broadcastRecipients?: Prisma.BroadcastRecipientListRelationFilter
+  creditCustomers?: Prisma.CreditCustomerListRelationFilter
 }, "id" | "organizationId_whatsappJid">
 
 export type ContactOrderByWithAggregationInput = {
@@ -282,6 +285,7 @@ export type ContactCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutContactsInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutContactInput
   broadcastRecipients?: Prisma.BroadcastRecipientCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutContactInput
 }
 
 export type ContactUncheckedCreateInput = {
@@ -295,6 +299,7 @@ export type ContactUncheckedCreateInput = {
   updatedAt?: Date | string
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutContactInput
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutContactInput
 }
 
 export type ContactUpdateInput = {
@@ -308,6 +313,7 @@ export type ContactUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutContactsNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutContactNestedInput
   broadcastRecipients?: Prisma.BroadcastRecipientUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutContactNestedInput
 }
 
 export type ContactUncheckedUpdateInput = {
@@ -321,6 +327,7 @@ export type ContactUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutContactNestedInput
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutContactNestedInput
 }
 
 export type ContactCreateManyInput = {
@@ -408,6 +415,11 @@ export type ContactScalarRelationFilter = {
   isNot?: Prisma.ContactWhereInput
 }
 
+export type ContactNullableScalarRelationFilter = {
+  is?: Prisma.ContactWhereInput | null
+  isNot?: Prisma.ContactWhereInput | null
+}
+
 export type ContactCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.ContactCreateWithoutOrganizationInput, Prisma.ContactUncheckedCreateWithoutOrganizationInput> | Prisma.ContactCreateWithoutOrganizationInput[] | Prisma.ContactUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.ContactCreateOrConnectWithoutOrganizationInput | Prisma.ContactCreateOrConnectWithoutOrganizationInput[]
@@ -478,6 +490,22 @@ export type ContactUpdateOneRequiredWithoutBroadcastRecipientsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ContactUpdateToOneWithWhereWithoutBroadcastRecipientsInput, Prisma.ContactUpdateWithoutBroadcastRecipientsInput>, Prisma.ContactUncheckedUpdateWithoutBroadcastRecipientsInput>
 }
 
+export type ContactCreateNestedOneWithoutCreditCustomersInput = {
+  create?: Prisma.XOR<Prisma.ContactCreateWithoutCreditCustomersInput, Prisma.ContactUncheckedCreateWithoutCreditCustomersInput>
+  connectOrCreate?: Prisma.ContactCreateOrConnectWithoutCreditCustomersInput
+  connect?: Prisma.ContactWhereUniqueInput
+}
+
+export type ContactUpdateOneWithoutCreditCustomersNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactCreateWithoutCreditCustomersInput, Prisma.ContactUncheckedCreateWithoutCreditCustomersInput>
+  connectOrCreate?: Prisma.ContactCreateOrConnectWithoutCreditCustomersInput
+  upsert?: Prisma.ContactUpsertWithoutCreditCustomersInput
+  disconnect?: Prisma.ContactWhereInput | boolean
+  delete?: Prisma.ContactWhereInput | boolean
+  connect?: Prisma.ContactWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ContactUpdateToOneWithWhereWithoutCreditCustomersInput, Prisma.ContactUpdateWithoutCreditCustomersInput>, Prisma.ContactUncheckedUpdateWithoutCreditCustomersInput>
+}
+
 export type ContactCreateWithoutOrganizationInput = {
   id?: string
   whatsappJid: string
@@ -488,6 +516,7 @@ export type ContactCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   conversations?: Prisma.ConversationCreateNestedManyWithoutContactInput
   broadcastRecipients?: Prisma.BroadcastRecipientCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutContactInput
 }
 
 export type ContactUncheckedCreateWithoutOrganizationInput = {
@@ -500,6 +529,7 @@ export type ContactUncheckedCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutContactInput
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutContactInput
 }
 
 export type ContactCreateOrConnectWithoutOrganizationInput = {
@@ -552,6 +582,7 @@ export type ContactCreateWithoutConversationsInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutContactsInput
   broadcastRecipients?: Prisma.BroadcastRecipientCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutContactInput
 }
 
 export type ContactUncheckedCreateWithoutConversationsInput = {
@@ -564,6 +595,7 @@ export type ContactUncheckedCreateWithoutConversationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutContactInput
 }
 
 export type ContactCreateOrConnectWithoutConversationsInput = {
@@ -592,6 +624,7 @@ export type ContactUpdateWithoutConversationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutContactsNestedInput
   broadcastRecipients?: Prisma.BroadcastRecipientUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutContactNestedInput
 }
 
 export type ContactUncheckedUpdateWithoutConversationsInput = {
@@ -604,6 +637,7 @@ export type ContactUncheckedUpdateWithoutConversationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutContactNestedInput
 }
 
 export type ContactCreateWithoutBroadcastRecipientsInput = {
@@ -616,6 +650,7 @@ export type ContactCreateWithoutBroadcastRecipientsInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutContactsInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutContactInput
 }
 
 export type ContactUncheckedCreateWithoutBroadcastRecipientsInput = {
@@ -628,6 +663,7 @@ export type ContactUncheckedCreateWithoutBroadcastRecipientsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutContactInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutContactInput
 }
 
 export type ContactCreateOrConnectWithoutBroadcastRecipientsInput = {
@@ -656,6 +692,7 @@ export type ContactUpdateWithoutBroadcastRecipientsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutContactsNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutContactNestedInput
 }
 
 export type ContactUncheckedUpdateWithoutBroadcastRecipientsInput = {
@@ -668,6 +705,75 @@ export type ContactUncheckedUpdateWithoutBroadcastRecipientsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutContactNestedInput
+}
+
+export type ContactCreateWithoutCreditCustomersInput = {
+  id?: string
+  whatsappJid: string
+  displayName?: string | null
+  optedOut?: boolean
+  optedOutAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutContactsInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutContactInput
+  broadcastRecipients?: Prisma.BroadcastRecipientCreateNestedManyWithoutContactInput
+}
+
+export type ContactUncheckedCreateWithoutCreditCustomersInput = {
+  id?: string
+  organizationId: string
+  whatsappJid: string
+  displayName?: string | null
+  optedOut?: boolean
+  optedOutAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutContactInput
+  broadcastRecipients?: Prisma.BroadcastRecipientUncheckedCreateNestedManyWithoutContactInput
+}
+
+export type ContactCreateOrConnectWithoutCreditCustomersInput = {
+  where: Prisma.ContactWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContactCreateWithoutCreditCustomersInput, Prisma.ContactUncheckedCreateWithoutCreditCustomersInput>
+}
+
+export type ContactUpsertWithoutCreditCustomersInput = {
+  update: Prisma.XOR<Prisma.ContactUpdateWithoutCreditCustomersInput, Prisma.ContactUncheckedUpdateWithoutCreditCustomersInput>
+  create: Prisma.XOR<Prisma.ContactCreateWithoutCreditCustomersInput, Prisma.ContactUncheckedCreateWithoutCreditCustomersInput>
+  where?: Prisma.ContactWhereInput
+}
+
+export type ContactUpdateToOneWithWhereWithoutCreditCustomersInput = {
+  where?: Prisma.ContactWhereInput
+  data: Prisma.XOR<Prisma.ContactUpdateWithoutCreditCustomersInput, Prisma.ContactUncheckedUpdateWithoutCreditCustomersInput>
+}
+
+export type ContactUpdateWithoutCreditCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsappJid?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  optedOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  optedOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutContactsNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutContactNestedInput
+  broadcastRecipients?: Prisma.BroadcastRecipientUpdateManyWithoutContactNestedInput
+}
+
+export type ContactUncheckedUpdateWithoutCreditCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  whatsappJid?: Prisma.StringFieldUpdateOperationsInput | string
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  optedOut?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  optedOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutContactNestedInput
+  broadcastRecipients?: Prisma.BroadcastRecipientUncheckedUpdateManyWithoutContactNestedInput
 }
 
 export type ContactCreateManyOrganizationInput = {
@@ -690,6 +796,7 @@ export type ContactUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUpdateManyWithoutContactNestedInput
   broadcastRecipients?: Prisma.BroadcastRecipientUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutContactNestedInput
 }
 
 export type ContactUncheckedUpdateWithoutOrganizationInput = {
@@ -702,6 +809,7 @@ export type ContactUncheckedUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutContactNestedInput
   broadcastRecipients?: Prisma.BroadcastRecipientUncheckedUpdateManyWithoutContactNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutContactNestedInput
 }
 
 export type ContactUncheckedUpdateManyWithoutOrganizationInput = {
@@ -722,11 +830,13 @@ export type ContactUncheckedUpdateManyWithoutOrganizationInput = {
 export type ContactCountOutputType = {
   conversations: number
   broadcastRecipients: number
+  creditCustomers: number
 }
 
 export type ContactCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   conversations?: boolean | ContactCountOutputTypeCountConversationsArgs
   broadcastRecipients?: boolean | ContactCountOutputTypeCountBroadcastRecipientsArgs
+  creditCustomers?: boolean | ContactCountOutputTypeCountCreditCustomersArgs
 }
 
 /**
@@ -753,6 +863,13 @@ export type ContactCountOutputTypeCountBroadcastRecipientsArgs<ExtArgs extends r
   where?: Prisma.BroadcastRecipientWhereInput
 }
 
+/**
+ * ContactCountOutputType without action
+ */
+export type ContactCountOutputTypeCountCreditCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditCustomerWhereInput
+}
+
 
 export type ContactSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -766,6 +883,7 @@ export type ContactSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   conversations?: boolean | Prisma.Contact$conversationsArgs<ExtArgs>
   broadcastRecipients?: boolean | Prisma.Contact$broadcastRecipientsArgs<ExtArgs>
+  creditCustomers?: boolean | Prisma.Contact$creditCustomersArgs<ExtArgs>
   _count?: boolean | Prisma.ContactCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contact"]>
 
@@ -809,6 +927,7 @@ export type ContactInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   conversations?: boolean | Prisma.Contact$conversationsArgs<ExtArgs>
   broadcastRecipients?: boolean | Prisma.Contact$broadcastRecipientsArgs<ExtArgs>
+  creditCustomers?: boolean | Prisma.Contact$creditCustomersArgs<ExtArgs>
   _count?: boolean | Prisma.ContactCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ContactIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -824,6 +943,7 @@ export type $ContactPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     organization: Prisma.$OrganizationPayload<ExtArgs>
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
     broadcastRecipients: Prisma.$BroadcastRecipientPayload<ExtArgs>[]
+    creditCustomers: Prisma.$CreditCustomerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1231,6 +1351,7 @@ export interface Prisma__ContactClient<T, Null = never, ExtArgs extends runtime.
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   conversations<T extends Prisma.Contact$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Contact$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   broadcastRecipients<T extends Prisma.Contact$broadcastRecipientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Contact$broadcastRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BroadcastRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditCustomers<T extends Prisma.Contact$creditCustomersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Contact$creditCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1714,6 +1835,30 @@ export type Contact$broadcastRecipientsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.BroadcastRecipientScalarFieldEnum | Prisma.BroadcastRecipientScalarFieldEnum[]
+}
+
+/**
+ * Contact.creditCustomers
+ */
+export type Contact$creditCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditCustomer
+   */
+  select?: Prisma.CreditCustomerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditCustomer
+   */
+  omit?: Prisma.CreditCustomerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditCustomerInclude<ExtArgs> | null
+  where?: Prisma.CreditCustomerWhereInput
+  orderBy?: Prisma.CreditCustomerOrderByWithRelationInput | Prisma.CreditCustomerOrderByWithRelationInput[]
+  cursor?: Prisma.CreditCustomerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditCustomerScalarFieldEnum | Prisma.CreditCustomerScalarFieldEnum[]
 }
 
 /**
