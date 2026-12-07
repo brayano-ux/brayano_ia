@@ -15,7 +15,9 @@ export function isAuthenticationError(error) {
  * Client HTTP unique du dashboard. Toute feature métier passe par ici
  * afin de garder l'authentification et la gestion d'erreurs cohérentes.
  */
-export async function api(path, options = {}) {
+export async function api(path, requestOptions = {}) {
+  // responseType « blob » : réponse binaire (note vocale d'essai…) rendue telle quelle au lieu d'être lue comme du texte.
+  const { responseType, ...options } = requestOptions;
   const session = readSession();
   const protectedRequest = path === "/me" || path.startsWith("/organizations");
   if (protectedRequest && !session?.token) {
@@ -40,6 +42,8 @@ export async function api(path, options = {}) {
   } catch {
     throw new Error("Failed to fetch");
   }
+
+  if (response.ok && responseType === "blob") return response.blob();
 
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")

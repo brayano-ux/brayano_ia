@@ -4,6 +4,7 @@ import { getState, setState } from "../../state/store.js";
 import { APP_CONFIG } from "../../config.js";
 import { applyPlatformSuspension } from "../suspension/suspension.js";
 import { initLearning, loadLearning } from "./learning.js";
+import { fillVoiceSettings, initVoiceSettings, readVoiceSettings, voiceSnapshot } from "./voice-settings.js";
 import { initHoursSettings, fillHoursSettings, readHoursSettings, hoursSnapshot, validateHours, validateNegotiation } from "./hours-settings.js";
 import { initShopLocation, fillShopLocation, readShopLocation, shopLocationSnapshot } from "./shop-location.js";
 import { initTester } from "./tester.js";
@@ -29,7 +30,7 @@ function renderCustomQualificationFields(fields = []) {
 
 export async function loadSettings() {
   try {
-    const { settings, platformSuspension } = await api(`/organizations/${getState().organizationId}/ai-settings`);
+    const { settings, platformSuspension, voice } = await api(`/organizations/${getState().organizationId}/ai-settings`);
     const qualificationFields = settings.qualificationFields || [];
 
     $("#global-ai-enabled").checked = settings.aiEnabled !== false;
@@ -40,6 +41,7 @@ export async function loadSettings() {
     $("#welcome-message").value = settings.welcomeMessage || "";
     fillHoursSettings(settings);
     fillShopLocation(settings);
+    fillVoiceSettings(settings, voice);
 
     $$('input[name="qualification-field"]').forEach((input) => {
       input.checked = qualificationFields.includes(input.value);
@@ -89,6 +91,7 @@ async function saveSettings(event) {
         qualificationFields,
         ...readHoursSettings(),
         ...readShopLocation(),
+        ...readVoiceSettings(),
       }),
     });
     markClean();
@@ -148,6 +151,7 @@ function snapshot() {
     $$('input[name="qualification-field"]:checked, .custom-qualification-field:checked').map((input) => input.value).sort(),
     hoursSnapshot(),
     shopLocationSnapshot(),
+    voiceSnapshot(),
   ]);
 }
 
@@ -355,6 +359,7 @@ export function initAgent() {
     }
   };
   initHoursSettings();
+  initVoiceSettings();
   initShopLocation();
   initLearning();
   initTester();
