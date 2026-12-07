@@ -191,6 +191,23 @@ describe("bilan du soir", () => {
     expect(text).toContain("1. « Vous livrez à Bafoussam ? » — Paul (il manquait : délai de livraison à Bafoussam)");
     expect(text).toContain("Répondez par exemple « 1 : la livraison coûte 1 000 F à Douala »");
   });
+  it("cahier de crédit : total dû, rappels depuis le dernier bilan, clients à appeler, paiements à vérifier", () => {
+    const text = buildReportText({
+      ...base,
+      credit: {
+        totalOwed: 45000,
+        customersOwing: 3,
+        remindersSent: 2,
+        maxReached: [{ name: "Paul", balance: 12000 }],
+        claims: [{ name: "Awa", balance: 5000 }],
+        sinceLastReport: true,
+      },
+    });
+    expect(text).toContain("📒 *3 clients* vous doivent *45 000 FCFA* · 2 rappels envoyés depuis le dernier bilan");
+    expect(text).toContain("📞 Tous les rappels envoyés, toujours rien : Paul (12 000 F). Un appel de votre part ?");
+    expect(text).toContain("💰 Awa dit avoir payé : vérifiez puis notez le paiement.");
+    expect(buildReportText({ ...base, credit: { totalOwed: 0, customersOwing: 0, remindersSent: 0, maxReached: [], claims: [] } })).not.toContain("📒");
+  });
 });
 
 describe("limites des messages du propriétaire", () => {

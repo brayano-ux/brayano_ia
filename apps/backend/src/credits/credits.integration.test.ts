@@ -10,6 +10,7 @@ import { buildServer } from "../app.js";
 import { resetRateLimitsForTests } from "../auth/rate-limit.js";
 import { setBillingEnforcedForTests } from "../billing/subscription.service.js";
 import { prisma } from "../database/client.js";
+import { collectReport } from "../owner-control/report.js";
 import { createTestOrganization, disconnectTestDatabase, integrationEnabled, resetDatabase } from "../test-support/integration.js";
 import {
   addCreditEntry,
@@ -150,6 +151,20 @@ describe.skipIf(!integrationEnabled)("cahier de crédit (base réelle)", () => {
       expect(await resolveOwnerCustomer(organization.id, "Paul")).toMatchObject({ kind: "many" });
       expect(await resolveOwnerCustomer(organization.id, "Mbarga")).toMatchObject({ kind: "one" });
       expect(await resolveOwnerCustomer(organization.id, "Jean")).toEqual({ kind: "none" });
+    });
+  });
+
+  describe("bilan du soir", () => {
+    it("compte les rappels partis après le bilan d'hier", async () => {
+      const { organization } = await setup();
+      const paul = await createCreditCustomer(organization.id, { name: "Paul" });
+      await addCreditEntry(organization.id, paul.id, { kind: "DEBT", amount: 12000 }, DASHBOARD, NOW);
+      // Rappel parti hier à 21 h (Douala), après le bilan de 20 h.
+      await prisma.creditReminder.create({ data: { organizationId: organization.id, customerId: paul.id, number: 1, amount: 12000, text: "…", sentAt: new Date("2026-12-09T20:00:00Z") } });
+      const evening = new Date("2026-12-10T19:00:00Z");
+      expect((await collectReport(organization.id, 1, evening)).credit).toMatchObject({ remindersSent: 0 });
+      const withSince = await collectReport(organization.id, 1, evening, { creditSince: new Date("2026-12-09T19:00:00Z") });
+      expect(withSince.credit).toMatchObject({ remindersSent: 1, sinceLastReport: true, totalOwed: 12000 });
     });
   });
 

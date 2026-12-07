@@ -1,4 +1,4 @@
-import { formatLocalDate, formatLocalTime } from "../appointments/availability.js";
+import { addDays, formatLocalDate, formatLocalTime, zonedTimeToUtc } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { buildReportText, collectReport, questionsOf, rememberReportQuestions } from "./report.js";
 
@@ -81,7 +81,12 @@ export async function runDailyReports(deps: DailyReportDeps): Promise<number> {
       if (organization.ownerControl?.selfChatEnabled && ownNumber) recipients.push(`${ownNumber}@s.whatsapp.net`);
       if (!recipients.length) continue;
 
-      const data = await collectReport(organization.id, 1, now);
+      // Le bilan d'hier, s'il a été envoyé : le crédit couvre aussi ce qui s'est passé après son heure.
+      const lastDay = organization.ownerControl?.dailyReportLastDay ?? null;
+      const previousReportTime = lastDay && lastDay === addDays(today, -1)
+        ? zonedTimeToUtc(lastDay, `${String(organization.ownerControl?.dailyReportHour ?? 20).padStart(2, "0")}:00`, timezone)
+        : null;
+      const data = await collectReport(organization.id, 1, now, { creditSince: previousReportTime });
       const text = buildReportText(data);
       if (!(await claimReportDay(organization.id, today))) continue;
       await rememberReportQuestions(organization.id, questionsOf(data));

@@ -1,6 +1,7 @@
 import { getDashboardStats, type DashboardStats, type StatsPeriodDays } from "../analytics/stats.service.js";
 import { addDays, formatLocalDate, zonedTimeToUtc } from "../appointments/availability.js";
 import { env } from "../config/env.js";
+import { creditReportSnapshot, reportPeriodStart, type CreditReportSnapshot } from "../credits/credits.service.js";
 import { prisma } from "../database/client.js";
 import { formatDay } from "./notices.js";
 
@@ -26,6 +27,8 @@ export interface ReportData {
   /** Conversations où un client attend une personne (passage de main). */
   waitingForYou: number;
   appointmentsTomorrow: number;
+  /** Cahier de crédit (absent si l'entreprise n'en tient pas). */
+  credit?: CreditReportSnapshot | null;
 }
 
 const money = (amount: number) => `${new Intl.NumberFormat("fr-FR").format(amount).replace(/\s/g, " ")} FCFA`;
@@ -68,11 +71,15 @@ export function buildReportText(data: ReportData): string {
     if (top && top.interested > 1) lines.push(`⭐ Le plus demandé : ${top.name} (${plural(top.interested, "client")})`);
   }
 
+  const credit = creditReportLines(data.credit ?? null, when);
+  if (credit.summary) lines.push(credit.summary);
+
   const todo: string[] = [];
   if (data.waitingForYou) todo.push(`🙋 ${plural(data.waitingForYou, "client attend", "clients attendent")} une réponse de votre part`);
   if (stats.pending.newOrders) todo.push(`📦 ${plural(stats.pending.newOrders, "nouvelle commande", "nouvelles commandes")} à traiter`);
   if (stats.pending.unpaidOrders) todo.push(`💰 ${plural(stats.pending.unpaidOrders, "commande non payée", "commandes non payées")}`);
   if (data.appointmentsTomorrow) todo.push(`📅 Demain : ${plural(data.appointmentsTomorrow, "rendez-vous", "rendez-vous")}`);
+  todo.push(...credit.todo);
   if (todo.length) lines.push("", "*À faire*", ...todo);
 
   const questions = questionsOf(data);
@@ -89,12 +96,37 @@ export function buildReportText(data: ReportData): string {
   return lines.join("\n");
 }
 
+const shortMoney = (amount: number) => `${new Intl.NumberFormat("fr-FR").format(amount).replace(/\s/g, " ")} F`;
+
+/** Lignes « cahier de crédit » du bilan : total dû, rappels partis, clients à appeler, paiements à vérifier. */
+export function creditReportLines(credit: CreditReportSnapshot | null, when: string): { summary: string | null; todo: string[] } {
+  if (!credit) return { summary: null, todo: [] };
+  const todo: string[] = [];
+  if (credit.maxReached.length) {
+    todo.push(`📞 Tous les rappels envoyés, toujours rien : ${credit.maxReached.map((row) => `${row.name} (${shortMoney(row.balance)})`).join(", ")}. Un appel de votre part ?`);
+  }
+  if (credit.claims.length) {
+    const names = credit.claims.map((row) => row.name).join(", ");
+    todo.push(`💰 ${names} ${credit.claims.length > 1 ? "disent" : "dit"} avoir payé : vérifiez puis notez le paiement.`);
+  }
+  if (!credit.customersOwing && !credit.remindersSent) return { summary: null, todo };
+  const parts: string[] = [];
+  if (credit.customersOwing) parts.push(`📒 *${plural(credit.customersOwing, "client")}* vous ${credit.customersOwing > 1 ? "doivent" : "doit"} *${money(credit.totalOwed)}*`);
+  if (credit.remindersSent) parts.push(`${parts.length ? "" : "📒 "}${plural(credit.remindersSent, "rappel")} ${credit.remindersSent > 1 ? "envoyés" : "envoyé"} ${credit.sinceLastReport ? "depuis le dernier bilan" : when}`);
+  return { summary: parts.join(" · "), todo };
+}
+
 function exampleAnswer(question: ReportQuestion) {
   return /livr/i.test(`${question.question ?? ""} ${question.missing}`) ? "la livraison coûte 1 000 F à Douala" : "voici la bonne réponse…";
 }
 
 /** Rassemble les chiffres du bilan. `days` = 1 pour aujourd'hui, 7 ou 30 pour une période. */
-export async function collectReport(organizationId: string, days: StatsPeriodDays, now = new Date()): Promise<ReportData> {
+export async function collectReport(
+  organizationId: string,
+  days: StatsPeriodDays,
+  now = new Date(),
+  options: { creditSince?: Date | null } = {},
+): Promise<ReportData> {
   const [organization, settings, stats, waitingForYou] = await Promise.all([
     prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } }),
     prisma.aiSettings.findUnique({ where: { organizationId }, select: { businessTimezone: true } }),
@@ -109,7 +141,15 @@ export async function collectReport(organizationId: string, days: StatsPeriodDay
   const appointmentsTomorrow = from && to
     ? await prisma.appointment.count({ where: { organizationId, status: "BOOKED", startsAt: { gte: from, lt: to } } })
     : 0;
-  return { days, today, organizationName: organization?.name ?? "Votre entreprise", stats, waitingForYou, appointmentsTomorrow };
+  // Crédit : depuis le dernier bilan s'il est plus ancien que le début de la période (rappels partis après 20 h hier).
+  const periodStart = reportPeriodStart(now, days, timezone);
+  const creditFrom = options.creditSince && options.creditSince < periodStart ? options.creditSince : periodStart;
+  const credit = await creditReportSnapshot(organizationId, creditFrom, new Date(now.getTime() + 1)).catch((error) => {
+    console.error(`❌ [org:${organizationId}] Crédit du bilan ignoré :`, error);
+    return null;
+  });
+  if (credit && creditFrom < periodStart) credit.sinceLastReport = true;
+  return { days, today, organizationName: organization?.name ?? "Votre entreprise", stats, waitingForYou, appointmentsTomorrow, credit };
 }
 
 /** Garde les questions numérotées du dernier bilan : « 2 : … » y répond ensuite. */
