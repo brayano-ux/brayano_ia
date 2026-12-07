@@ -16,6 +16,7 @@ export const VIEWS = {
   overview: { slug: "accueil", title: "Accueil" },
   inbox: { slug: "conversations", title: "Conversations" },
   orders: { slug: "commandes", title: "Commandes" },
+  credits: { slug: "credits", title: "Crédits" },
   appointments: { slug: "rendez-vous", title: "Rendez-vous" },
   products: { slug: "produits", title: "Produits" },
   agent: { slug: "agent", title: "Agent IA" },

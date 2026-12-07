@@ -1,0 +1,51 @@
+/* ============================================================
+   CRÉDITS : cahier de crédit, fiche client, rappels.
+============================================================ */
+.credits-settings { padding: 0; }
+.credits-settings > summary { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); cursor: pointer; list-style: none; }
+.credits-settings > summary::-webkit-details-marker { display: none; }
+.credits-settings[open] > summary .chevron { transform: rotate(180deg); }
+.credits-settings-title { flex: 1 1 auto; display: grid; line-height: 1.35; min-width: 0; }
+.credits-settings-title small { color: var(--text-3); font-size: var(--text-xs); }
+.credits-settings-form { padding: 0 var(--space-5) var(--space-5); }
+.check-inline { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-2); }
+
+.credits-toolbar .chips { flex: 1 1 320px; }
+.credits-list { display: grid; gap: var(--space-2); }
+.credit-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); width: 100%; text-align: left; min-width: 0; transition: var(--transition); }
+.credit-row:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.credit-row-who { flex: 1 1 auto; display: grid; min-width: 0; line-height: 1.35; }
+.credit-row-who strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.credit-row-who small { color: var(--text-3); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.credit-row-amount { flex: none; font-weight: 650; font-size: var(--text-lg); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.credit-row-amount.zero { color: var(--text-3); font-weight: 500; font-size: var(--text-base); }
+.credit-flags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.credit-drawer .drawer-body { display: grid; gap: var(--space-4); align-content: start; }
+.credit-balance { display: grid; gap: 4px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
+.credit-balance small { color: var(--text-3); font-size: var(--text-xs); }
+.credit-balance strong { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.credit-entry-form { display: grid; gap: var(--space-3); }
+.credit-kind { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.credit-kind label { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; font-size: var(--text-sm); }
+.credit-kind input { position: absolute; opacity: 0; pointer-events: none; }
+.credit-kind span { display: inline-flex; align-items: center; gap: 6px; }
+.credit-kind input:checked + span { color: var(--primary); }
+.credit-kind label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft, var(--surface-2)); }
+.credit-section-title { font-size: var(--text-sm); font-weight: 650; color: var(--text-2); margin: 0; }
+.credit-entries { display: grid; gap: 2px; }
+.credit-entry { display: flex; align-items: center; gap: var(--space-3); padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: var(--text-sm); min-width: 0; }
+.credit-entry-text { flex: 1 1 auto; display: grid; min-width: 0; line-height: 1.35; }
+.credit-entry-text small { color: var(--text-3); font-size: var(--text-xs); overflow-wrap: anywhere; }
+.credit-entry-amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.credit-entry-amount.debt { color: var(--danger, #c0392b); }
+.credit-entry-amount.payment { color: var(--success); }
+.credit-entry.voided .credit-entry-text, .credit-entry.voided .credit-entry-amount { opacity: 0.5; text-decoration: line-through; }
+.credit-reminder-box { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); font-size: var(--text-sm); }
+.credit-reminder-text { white-space: pre-wrap; color: var(--text-2); }
+.credit-drawer-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .credit-row { flex-wrap: wrap; }
+  .credit-row-amount { margin-left: auto; }
+}

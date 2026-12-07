@@ -19,7 +19,7 @@ const EMAIL = process.env.E2E_EMAIL || "demo@brayano.test";
 const PASSWORD = process.env.E2E_PASSWORD || "DemoPassword123";
 /** Vue → fragment d'adresse attendu (voir src/features/navigation/navigation.js). */
 const VIEWS = {
-  overview: "accueil", inbox: "conversations", orders: "commandes", appointments: "rendez-vous", products: "produits",
+  overview: "accueil", inbox: "conversations", orders: "commandes", credits: "credits", appointments: "rendez-vous", products: "produits",
   agent: "agent", broadcasts: "messages-groupes", whatsapp: "whatsapp", billing: "forfait", settings: "parametres",
 };
 
