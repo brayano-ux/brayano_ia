@@ -7,6 +7,9 @@ import { createCorrection } from "../ai/corrections.service.js";
 import { addDays } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { selectCatalogForPrompt } from "../products/catalog-search.js";
+import {
+  CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
+} from "./credit-commands.js";
 import { addNotice, clearNotices, formatDay, isValidDay, listActiveNotices, localToday, removeNotice } from "./notices.js";
 import { buildReportText, collectReport, questionsOf, readReportQuestions, rememberReportQuestions } from "./report.js";
 
@@ -37,6 +40,7 @@ const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("set_agent"), enabled: z.boolean() }),
   z.object({ type: z.literal("teach"), questionNumber: z.number().int().positive().nullish(), question: z.string().trim().max(300).nullish(), answer: z.string().trim().min(1).max(1000) }),
   z.object({ type: z.literal("help") }),
+  ...creditActionSchemas,
 ]);
 export type OwnerAction = z.infer<typeof actionSchema>;
 
@@ -76,6 +80,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 🛍️ « commandes à traiter »
 ⏸️ « mets l'agent en pause » · « reprends »
 🧠 « si on te demande la livraison à Kribi, dis 2 000 F »
+📒 « Paul doit 12 000 » · « Paul a payé 5 000 » · « qui me doit ? »
 
 Chaque soir, je vous envoie aussi le bilan de la journée.`;
 
@@ -109,6 +114,7 @@ ACTIONS POSSIBLES
 - {"type":"set_agent","enabled":false} : mettre l'agent en pause (il ne répond plus aux clients) ; true pour le relancer.
 - {"type":"teach","questionNumber":2,"question":null,"answer":"…"} : apprendre une réponse à l'agent. "questionNumber" = numéro d'une question sans réponse du dernier bilan (le propriétaire écrit « pour la 2, … ») ; sinon mets "question" = la question des clients concernée, avec les mots du propriétaire, et questionNumber null.
 - {"type":"help"} : le propriétaire demande ce qu'il peut faire.
+${CREDIT_PROMPT}
 
 ARTICLES (utilise uniquement ces identifiants)
 ${products.length ? JSON.stringify(products) : "Aucun article."}
@@ -144,6 +150,7 @@ function remember(key: string, now: number, turns: AIChatMessage[]) {
 
 export function resetOwnerCommandStateForTests() {
   memory.clear();
+  resetCreditCommandStateForTests();
 }
 
 // ------------------------------------------------------------------ exécution
@@ -159,7 +166,18 @@ export function normalizePrice(raw: string): string | null {
   return text.slice(0, 60);
 }
 
-async function executeAction(organizationId: string, action: OwnerAction, context: CommandContext, now: Date): Promise<string> {
+interface ExecutionScope {
+  key: string;
+  senderNumber: string | null;
+}
+
+async function executeAction(organizationId: string, action: OwnerAction, context: CommandContext, now: Date, scope: ExecutionScope): Promise<string> {
+  if (CREDIT_ACTION_TYPES.has(action.type)) {
+    return executeCreditAction(
+      { organizationId, key: scope.key, now, actor: { source: "WHATSAPP", number: scope.senderNumber, name: null } },
+      action as CreditAction,
+    );
+  }
   const product = "productId" in action ? context.products.find((entry) => entry.id === action.productId) : undefined;
   switch (action.type) {
     case "set_stock": {
@@ -235,6 +253,8 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       return teach(organizationId, action, context.questions);
     case "help":
       return HELP_TEXT;
+    default:
+      return "Je n'ai pas compris. Écrivez « aide » pour voir ce que vous pouvez me demander.";
   }
 }
 
@@ -310,13 +330,21 @@ async function interpret(systemPrompt: string, history: AIChatMessage[], provide
  * Répond à un message du propriétaire. Renvoie le texte à lui envoyer (jamais vide). Ne lève jamais.
  * `conversationKey` distingue les échanges (un numéro de gestion, ou la discussion « Moi »).
  */
-export async function answerOwnerMessage(organizationId: string, conversationKey: string, text: string, now = new Date()): Promise<string> {
+export async function answerOwnerMessage(organizationId: string, conversationKey: string, text: string, now = new Date(), senderJid?: string): Promise<string> {
   try {
     const clean = text.replace(/^\[Transcription audio\]\s*/, "").trim();
     if (!clean) return HELP_TEXT;
     if (isHelpRequest(clean)) return HELP_TEXT;
 
     const key = `${organizationId}|${conversationKey}`;
+    // Le numéro de la personne qui écrit (pas un identifiant « @lid ») : il est gardé sur la ligne du cahier.
+    const jid = senderJid ?? conversationKey;
+    const senderNumber = jid.endsWith("@s.whatsapp.net") ? jid.split("@")[0]!.split(":")[0]! : null;
+    const scope: ExecutionScope = { key, senderNumber };
+
+    // « 2 » pour choisir un client, « annule » : sans passer par l'IA.
+    const shortcut = await handleCreditShortcut({ organizationId, key, now, actor: { source: "WHATSAPP", number: senderNumber, name: null } }, clean);
+    if (shortcut !== null) return shortcut;
     const numbered = parseNumberedAnswer(clean);
     if (numbered) {
       const questions = await readReportQuestions(organizationId);
@@ -331,6 +359,7 @@ export async function answerOwnerMessage(organizationId: string, conversationKey
       }
     }
 
+    forgetCreditUndo(key);
     const context = await loadContext(organizationId, clean, now);
     const history: AIChatMessage[] = [...recall(key, now.getTime()), { role: "user", content: clean.slice(0, 2000) }];
     const interpretation = await interpret(buildInterpreterPrompt(context), history, providersForTests ?? getRawProviders());
@@ -339,7 +368,7 @@ export async function answerOwnerMessage(organizationId: string, conversationKey
     }
 
     const parts: string[] = [];
-    for (const action of interpretation.actions) parts.push(await executeAction(organizationId, action, context, now));
+    for (const action of interpretation.actions) parts.push(await executeAction(organizationId, action, context, now, scope));
     if (interpretation.message && (!parts.length || !interpretation.actions.every((action) => action.type === "help" || action.type === "report"))) {
       parts.push(interpretation.message);
     }

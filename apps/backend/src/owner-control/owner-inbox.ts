@@ -69,7 +69,7 @@ async function textOf(organizationId: string, message: IncomingWhatsAppMessage):
   return message.text;
 }
 
-async function reply(organizationId: string, message: IncomingWhatsAppMessage, replyJid: string, instance: WhatsAppProvider, now: Date) {
+async function reply(organizationId: string, message: IncomingWhatsAppMessage, replyJid: string, instance: WhatsAppProvider, now: Date, senderJid = replyJid) {
   if (alreadyHandled(organizationId, message.externalId)) return;
   if (now.getTime() - message.timestamp.getTime() > MAX_AGE_MS) return;
   // Avant toute transcription ou appel à l'IA.
@@ -87,7 +87,7 @@ async function reply(organizationId: string, message: IncomingWhatsAppMessage, r
     ? message.audio
       ? "🎙️ Je n'ai pas réussi à écouter votre vocal. Réessayez ou écrivez votre demande."
       : "📷 Pour l'instant, je comprends les messages écrits et les vocaux. Écrivez « aide » pour voir ce que vous pouvez me demander."
-    : await answerOwnerMessage(organizationId, replyJid, text, now);
+    : await answerOwnerMessage(organizationId, replyJid, text, now, senderJid);
   console.log(`🧑‍💼 [org:${organizationId}] Demande du propriétaire traitée.`);
   await instance.sendMessage(replyJid, answer);
 }
@@ -103,7 +103,7 @@ export async function handleManagerInbound(
     : message.fromJid;
   if (!(await isManagerNumber(context.organizationId, senderJid))) return false;
   try {
-    await reply(context.organizationId, message, message.fromJid, context.instance, context.now ?? new Date());
+    await reply(context.organizationId, message, message.fromJid, context.instance, context.now ?? new Date(), senderJid);
   } catch (error) {
     console.error(`❌ [org:${context.organizationId}] Réponse au propriétaire impossible :`, error);
   }
