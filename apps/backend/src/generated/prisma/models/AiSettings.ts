@@ -77,6 +77,8 @@ export type AiSettingsMinAggregateOutputType = {
   shopLatitude: number | null
   shopLongitude: number | null
   shopLocationLabel: string | null
+  voiceReplyMode: string | null
+  voiceGender: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -112,6 +114,8 @@ export type AiSettingsMaxAggregateOutputType = {
   shopLatitude: number | null
   shopLongitude: number | null
   shopLocationLabel: string | null
+  voiceReplyMode: string | null
+  voiceGender: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -149,6 +153,8 @@ export type AiSettingsCountAggregateOutputType = {
   shopLatitude: number
   shopLongitude: number
   shopLocationLabel: number
+  voiceReplyMode: number
+  voiceGender: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -206,6 +212,8 @@ export type AiSettingsMinAggregateInputType = {
   shopLatitude?: true
   shopLongitude?: true
   shopLocationLabel?: true
+  voiceReplyMode?: true
+  voiceGender?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -241,6 +249,8 @@ export type AiSettingsMaxAggregateInputType = {
   shopLatitude?: true
   shopLongitude?: true
   shopLocationLabel?: true
+  voiceReplyMode?: true
+  voiceGender?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -278,6 +288,8 @@ export type AiSettingsCountAggregateInputType = {
   shopLatitude?: true
   shopLongitude?: true
   shopLocationLabel?: true
+  voiceReplyMode?: true
+  voiceGender?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -402,6 +414,8 @@ export type AiSettingsGroupByOutputType = {
   shopLatitude: number | null
   shopLongitude: number | null
   shopLocationLabel: string | null
+  voiceReplyMode: string
+  voiceGender: string
   createdAt: Date
   updatedAt: Date
   _count: AiSettingsCountAggregateOutputType | null
@@ -462,6 +476,8 @@ export type AiSettingsWhereInput = {
   shopLatitude?: Prisma.FloatNullableFilter<"AiSettings"> | number | null
   shopLongitude?: Prisma.FloatNullableFilter<"AiSettings"> | number | null
   shopLocationLabel?: Prisma.StringNullableFilter<"AiSettings"> | string | null
+  voiceReplyMode?: Prisma.StringFilter<"AiSettings"> | string
+  voiceGender?: Prisma.StringFilter<"AiSettings"> | string
   createdAt?: Prisma.DateTimeFilter<"AiSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AiSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -500,6 +516,8 @@ export type AiSettingsOrderByWithRelationInput = {
   shopLatitude?: Prisma.SortOrderInput | Prisma.SortOrder
   shopLongitude?: Prisma.SortOrderInput | Prisma.SortOrder
   shopLocationLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  voiceReplyMode?: Prisma.SortOrder
+  voiceGender?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -541,6 +559,8 @@ export type AiSettingsWhereUniqueInput = Prisma.AtLeast<{
   shopLatitude?: Prisma.FloatNullableFilter<"AiSettings"> | number | null
   shopLongitude?: Prisma.FloatNullableFilter<"AiSettings"> | number | null
   shopLocationLabel?: Prisma.StringNullableFilter<"AiSettings"> | string | null
+  voiceReplyMode?: Prisma.StringFilter<"AiSettings"> | string
+  voiceGender?: Prisma.StringFilter<"AiSettings"> | string
   createdAt?: Prisma.DateTimeFilter<"AiSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AiSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -579,6 +599,8 @@ export type AiSettingsOrderByWithAggregationInput = {
   shopLatitude?: Prisma.SortOrderInput | Prisma.SortOrder
   shopLongitude?: Prisma.SortOrderInput | Prisma.SortOrder
   shopLocationLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  voiceReplyMode?: Prisma.SortOrder
+  voiceGender?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AiSettingsCountOrderByAggregateInput
@@ -624,6 +646,8 @@ export type AiSettingsScalarWhereWithAggregatesInput = {
   shopLatitude?: Prisma.FloatNullableWithAggregatesFilter<"AiSettings"> | number | null
   shopLongitude?: Prisma.FloatNullableWithAggregatesFilter<"AiSettings"> | number | null
   shopLocationLabel?: Prisma.StringNullableWithAggregatesFilter<"AiSettings"> | string | null
+  voiceReplyMode?: Prisma.StringWithAggregatesFilter<"AiSettings"> | string
+  voiceGender?: Prisma.StringWithAggregatesFilter<"AiSettings"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AiSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AiSettings"> | Date | string
 }
@@ -660,6 +684,8 @@ export type AiSettingsCreateInput = {
   shopLatitude?: number | null
   shopLongitude?: number | null
   shopLocationLabel?: string | null
+  voiceReplyMode?: string
+  voiceGender?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAiSettingsInput
@@ -698,6 +724,8 @@ export type AiSettingsUncheckedCreateInput = {
   shopLatitude?: number | null
   shopLongitude?: number | null
   shopLocationLabel?: string | null
+  voiceReplyMode?: string
+  voiceGender?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -734,6 +762,8 @@ export type AiSettingsUpdateInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAiSettingsNestedInput
@@ -772,6 +802,8 @@ export type AiSettingsUncheckedUpdateInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -809,6 +841,8 @@ export type AiSettingsCreateManyInput = {
   shopLatitude?: number | null
   shopLongitude?: number | null
   shopLocationLabel?: string | null
+  voiceReplyMode?: string
+  voiceGender?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -845,6 +879,8 @@ export type AiSettingsUpdateManyMutationInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -882,6 +918,8 @@ export type AiSettingsUncheckedUpdateManyInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -924,6 +962,8 @@ export type AiSettingsCountOrderByAggregateInput = {
   shopLatitude?: Prisma.SortOrder
   shopLongitude?: Prisma.SortOrder
   shopLocationLabel?: Prisma.SortOrder
+  voiceReplyMode?: Prisma.SortOrder
+  voiceGender?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -969,6 +1009,8 @@ export type AiSettingsMaxOrderByAggregateInput = {
   shopLatitude?: Prisma.SortOrder
   shopLongitude?: Prisma.SortOrder
   shopLocationLabel?: Prisma.SortOrder
+  voiceReplyMode?: Prisma.SortOrder
+  voiceGender?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1004,6 +1046,8 @@ export type AiSettingsMinOrderByAggregateInput = {
   shopLatitude?: Prisma.SortOrder
   shopLongitude?: Prisma.SortOrder
   shopLocationLabel?: Prisma.SortOrder
+  voiceReplyMode?: Prisma.SortOrder
+  voiceGender?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1098,6 +1142,8 @@ export type AiSettingsCreateWithoutOrganizationInput = {
   shopLatitude?: number | null
   shopLongitude?: number | null
   shopLocationLabel?: string | null
+  voiceReplyMode?: string
+  voiceGender?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1134,6 +1180,8 @@ export type AiSettingsUncheckedCreateWithoutOrganizationInput = {
   shopLatitude?: number | null
   shopLongitude?: number | null
   shopLocationLabel?: string | null
+  voiceReplyMode?: string
+  voiceGender?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1186,6 +1234,8 @@ export type AiSettingsUpdateWithoutOrganizationInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1222,6 +1272,8 @@ export type AiSettingsUncheckedUpdateWithoutOrganizationInput = {
   shopLatitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLongitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   shopLocationLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voiceReplyMode?: Prisma.StringFieldUpdateOperationsInput | string
+  voiceGender?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1261,6 +1313,8 @@ export type AiSettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   shopLatitude?: boolean
   shopLongitude?: boolean
   shopLocationLabel?: boolean
+  voiceReplyMode?: boolean
+  voiceGender?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1299,6 +1353,8 @@ export type AiSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   shopLatitude?: boolean
   shopLongitude?: boolean
   shopLocationLabel?: boolean
+  voiceReplyMode?: boolean
+  voiceGender?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1337,6 +1393,8 @@ export type AiSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   shopLatitude?: boolean
   shopLongitude?: boolean
   shopLocationLabel?: boolean
+  voiceReplyMode?: boolean
+  voiceGender?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1375,11 +1433,13 @@ export type AiSettingsSelectScalar = {
   shopLatitude?: boolean
   shopLongitude?: boolean
   shopLocationLabel?: boolean
+  voiceReplyMode?: boolean
+  voiceGender?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AiSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "agentName" | "businessInfo" | "onboardingTestHash" | "agentImageUrl" | "systemPrompt" | "welcomeMessage" | "qualificationFields" | "aiEnabled" | "responseDelaySeconds" | "businessHoursEnabled" | "businessHours" | "businessTimezone" | "closedMessage" | "followUpEnabled" | "followUpDelayHours" | "followUpMax" | "agentDomain" | "agentRole" | "agentTone" | "personaPromptedAt" | "topicGateEnabled" | "topicGateTopic" | "adOnlyEnabled" | "negotiationEnabled" | "negotiationMaxDiscountPercent" | "negotiationDiscountMode" | "negotiationMaxDiscountAmount" | "shopLatitude" | "shopLongitude" | "shopLocationLabel" | "createdAt" | "updatedAt", ExtArgs["result"]["aiSettings"]>
+export type AiSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "agentName" | "businessInfo" | "onboardingTestHash" | "agentImageUrl" | "systemPrompt" | "welcomeMessage" | "qualificationFields" | "aiEnabled" | "responseDelaySeconds" | "businessHoursEnabled" | "businessHours" | "businessTimezone" | "closedMessage" | "followUpEnabled" | "followUpDelayHours" | "followUpMax" | "agentDomain" | "agentRole" | "agentTone" | "personaPromptedAt" | "topicGateEnabled" | "topicGateTopic" | "adOnlyEnabled" | "negotiationEnabled" | "negotiationMaxDiscountPercent" | "negotiationDiscountMode" | "negotiationMaxDiscountAmount" | "shopLatitude" | "shopLongitude" | "shopLocationLabel" | "voiceReplyMode" | "voiceGender" | "createdAt" | "updatedAt", ExtArgs["result"]["aiSettings"]>
 export type AiSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -1431,6 +1491,14 @@ export type $AiSettingsPayload<ExtArgs extends runtime.Types.Extensions.Internal
     shopLatitude: number | null
     shopLongitude: number | null
     shopLocationLabel: string | null
+    /**
+     * Réponses en note vocale : « off » (jamais), « mirror » (quand le client vient d'envoyer un vocal), « always ».
+     */
+    voiceReplyMode: string
+    /**
+     * Voix des notes vocales : « female » ou « male ».
+     */
+    voiceGender: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["aiSettings"]>
@@ -1889,6 +1957,8 @@ export interface AiSettingsFieldRefs {
   readonly shopLatitude: Prisma.FieldRef<"AiSettings", 'Float'>
   readonly shopLongitude: Prisma.FieldRef<"AiSettings", 'Float'>
   readonly shopLocationLabel: Prisma.FieldRef<"AiSettings", 'String'>
+  readonly voiceReplyMode: Prisma.FieldRef<"AiSettings", 'String'>
+  readonly voiceGender: Prisma.FieldRef<"AiSettings", 'String'>
   readonly createdAt: Prisma.FieldRef<"AiSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AiSettings", 'DateTime'>
 }

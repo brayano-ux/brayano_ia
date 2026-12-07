@@ -110,6 +110,11 @@ export type IgnoredContact = Prisma.IgnoredContactModel
  */
 export type Conversation = Prisma.ConversationModel
 /**
+ * Model VoiceNoteUsage
+ * Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
+ */
+export type VoiceNoteUsage = Prisma.VoiceNoteUsageModel
+/**
  * Model AiRun
  * 
  */

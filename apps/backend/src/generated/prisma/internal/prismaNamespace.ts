@@ -415,6 +415,7 @@ export const ModelName = {
   Contact: 'Contact',
   IgnoredContact: 'IgnoredContact',
   Conversation: 'Conversation',
+  VoiceNoteUsage: 'VoiceNoteUsage',
   AiRun: 'AiRun',
   Message: 'Message',
   Location: 'Location',
@@ -451,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
+    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1784,6 +1785,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ConversationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ConversationCountAggregateOutputType> | number
+        }
+      }
+    }
+    VoiceNoteUsage: {
+      payload: Prisma.$VoiceNoteUsagePayload<ExtArgs>
+      fields: Prisma.VoiceNoteUsageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VoiceNoteUsageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VoiceNoteUsageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        findFirst: {
+          args: Prisma.VoiceNoteUsageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VoiceNoteUsageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        findMany: {
+          args: Prisma.VoiceNoteUsageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>[]
+        }
+        create: {
+          args: Prisma.VoiceNoteUsageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        createMany: {
+          args: Prisma.VoiceNoteUsageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VoiceNoteUsageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>[]
+        }
+        delete: {
+          args: Prisma.VoiceNoteUsageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        update: {
+          args: Prisma.VoiceNoteUsageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        deleteMany: {
+          args: Prisma.VoiceNoteUsageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VoiceNoteUsageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VoiceNoteUsageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>[]
+        }
+        upsert: {
+          args: Prisma.VoiceNoteUsageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoiceNoteUsagePayload>
+        }
+        aggregate: {
+          args: Prisma.VoiceNoteUsageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVoiceNoteUsage>
+        }
+        groupBy: {
+          args: Prisma.VoiceNoteUsageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceNoteUsageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VoiceNoteUsageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoiceNoteUsageCountAggregateOutputType> | number
         }
       }
     }
@@ -3432,6 +3507,8 @@ export const AiSettingsScalarFieldEnum = {
   shopLatitude: 'shopLatitude',
   shopLongitude: 'shopLongitude',
   shopLocationLabel: 'shopLocationLabel',
+  voiceReplyMode: 'voiceReplyMode',
+  voiceGender: 'voiceGender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3682,6 +3759,16 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const VoiceNoteUsageScalarFieldEnum = {
+  organizationId: 'organizationId',
+  day: 'day',
+  count: 'count',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceNoteUsageScalarFieldEnum = (typeof VoiceNoteUsageScalarFieldEnum)[keyof typeof VoiceNoteUsageScalarFieldEnum]
 
 
 export const AiRunScalarFieldEnum = {
@@ -4625,6 +4712,7 @@ export type GlobalOmitConfig = {
   contact?: Prisma.ContactOmit
   ignoredContact?: Prisma.IgnoredContactOmit
   conversation?: Prisma.ConversationOmit
+  voiceNoteUsage?: Prisma.VoiceNoteUsageOmit
   aiRun?: Prisma.AiRunOmit
   message?: Prisma.MessageOmit
   location?: Prisma.LocationOmit

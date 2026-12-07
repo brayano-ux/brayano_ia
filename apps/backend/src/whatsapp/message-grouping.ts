@@ -30,6 +30,8 @@ export interface PendingInbound {
   requestText: string;
   quotedMessageId?: string | undefined;
   hasMedia: boolean;
+  /** Le client a parlé (note vocale) : l'agent peut répondre en vocal (réglage « mirror »). */
+  wasVoice?: boolean | undefined;
   receivedAt: number;
 }
 

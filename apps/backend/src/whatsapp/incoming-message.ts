@@ -67,6 +67,8 @@ import {
   type PendingInbound,
 } from "./message-grouping.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "./whatsapp.types.js";
+import { buildVoiceNote, wantsVoiceReply } from "../ai/voice/voice-reply.js";
+import { isVoiceGender } from "../ai/voice/speech-synthesis.js";
 
 export interface IncomingMessageContext {
   organizationId: string;
@@ -74,6 +76,9 @@ export interface IncomingMessageContext {
   /** Remplace l'attente avant la réponse (délai configuré dans l'agent). Utilisé par les tests. */
   wait?: (ms: number) => Promise<void>;
 }
+
+/** Texte enregistré pour un vocal que la transcription n'a pas compris (l'agent demande de répéter ou d'écrire). */
+export const UNREADABLE_VOICE_TEXT = "[Note vocale inaudible]";
 
 const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -276,13 +281,15 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
     // Le propriétaire (ou un gérant) écrit à son agent pour le piloter : ce n'est pas un client.
     if (await handleManagerInbound({ organizationId, instance }, message)) return;
 
+    const wasVoice = Boolean(message.audio);
     if (message.audio) {
-      const transcription = await getAiOrchestrator().transcribeAudio(message.audio);
-      if (!transcription) {
-        console.warn(`[org:${organizationId}] Audio reçu sans transcription exploitable.`);
-        return;
-      }
-      message.text = `[Transcription audio] ${transcription}`;
+      const transcription = await getAiOrchestrator().transcribeAudio(message.audio).catch((error: unknown) => {
+        console.warn(`[org:${organizationId}] Transcription du vocal impossible :`, error instanceof Error ? error.message : error);
+        return "";
+      });
+      // Un vocal incompris ne doit pas rester sans réponse : l'agent le dit et demande de répéter ou d'écrire.
+      if (!transcription) console.warn(`[org:${organizationId}] Audio reçu sans transcription exploitable.`);
+      message.text = transcription ? `[Transcription audio] ${transcription}` : UNREADABLE_VOICE_TEXT;
     }
 
     const received = message.media ? await prepareReceivedMedia(organizationId, message) : null;
@@ -346,6 +353,7 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
       requestText: message.media ? message.media.caption ?? "" : message.text,
       quotedMessageId: message.quotedMessageId,
       hasMedia: Boolean(received),
+      wasVoice,
     });
     // Le client écrit peut-être encore : on lui laisse un court instant avant de répondre, dosé d'après le délai
     // configuré (cette attente s'ajoute au temps de réponse de l'IA).
@@ -784,8 +792,35 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       // Une longue réponse part en deux ou trois bulles, comme une personne qui écrit depuis son téléphone
       // (voir human-pacing.ts). Le journal garde le texte complet en un seul message.
       let bubbles = 1;
+      // Note vocale (réglage « Répondre en vocal ») : préparée une fois le texte final connu. Si elle part, le texte
+      // écrit ne suit que s'il contient des montants, numéros ou liens (voir ai/voice/speech-text.ts).
+      let voiceSent = false;
+      let voiceAlongText = false;
+      const sendReplyText = async (): Promise<number> => {
+        const clientSentVoice = group.some((entry) => entry.wasVoice);
+        if (instance.sendVoiceNote && wantsVoiceReply(settings.voiceReplyMode, clientSentVoice)) {
+          await instance.sendRecordingIndicator?.(message.fromJid);
+          const voiceNote = await buildVoiceNote({
+            organizationId,
+            text: textToSend,
+            gender: isVoiceGender(settings.voiceGender) ? settings.voiceGender : "female",
+            timezone: settings.businessTimezone,
+          });
+          if (voiceNote) {
+            try {
+              await instance.sendVoiceNote(message.fromJid, voiceNote.audio, voiceNote.seconds);
+              voiceSent = true;
+              voiceAlongText = voiceNote.alsoSendText;
+            } catch (error) {
+              console.error(`❌ [org:${organizationId}] Note vocale non envoyée, réponse écrite :`, error instanceof Error ? error.message : error);
+            }
+          }
+          if (voiceSent && !voiceAlongText) return 1;
+        }
+        return sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+      };
       if (photoProducts.length) {
-        bubbles = await sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+        bubbles = await sendReplyText();
         const failedNames: string[] = [];
         for (const product of photoProducts) {
           try {
@@ -804,7 +839,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           await instance.sendMessage(message.fromJid, describeUnsentPhotos(failedNames));
         }
       } else {
-        bubbles = await sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+        bubbles = await sendReplyText();
       }
 
       // Le client demande où se trouve la boutique / comment y aller : on envoie le point GPS configuré par le propriétaire.
@@ -834,6 +869,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           imageSent: Boolean(photoProducts.length),
           photosSent: photoProducts.length - imagesFailed,
           ...(bubbles > 1 ? { bubbles } : {}),
+          ...(voiceSent ? { voiceNote: true, ...(voiceAlongText ? { voiceWithText: true } : {}) } : {}),
           ...(imagesFailed ? { imagesFailed } : {}),
           ...(locationRequested ? { locationSent } : {}),
           actions,

@@ -69,6 +69,7 @@ export const ModelName = {
   Contact: 'Contact',
   IgnoredContact: 'IgnoredContact',
   Conversation: 'Conversation',
+  VoiceNoteUsage: 'VoiceNoteUsage',
   AiRun: 'AiRun',
   Message: 'Message',
   Location: 'Location',
@@ -160,6 +161,8 @@ export const AiSettingsScalarFieldEnum = {
   shopLatitude: 'shopLatitude',
   shopLongitude: 'shopLongitude',
   shopLocationLabel: 'shopLocationLabel',
+  voiceReplyMode: 'voiceReplyMode',
+  voiceGender: 'voiceGender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -410,6 +413,16 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const VoiceNoteUsageScalarFieldEnum = {
+  organizationId: 'organizationId',
+  day: 'day',
+  count: 'count',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceNoteUsageScalarFieldEnum = (typeof VoiceNoteUsageScalarFieldEnum)[keyof typeof VoiceNoteUsageScalarFieldEnum]
 
 
 export const AiRunScalarFieldEnum = {

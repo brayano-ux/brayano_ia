@@ -429,6 +429,22 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     await this.socket.sendMessage(jid, payload as any, { messageId });
   }
 
+  async sendVoiceNote(jid: string, audio: Buffer, seconds: number): Promise<void> {
+    if (!this.socket) {
+      throw new Error("Le socket WhatsApp n'est pas connecté.");
+    }
+    const messageId = generateMessageID();
+    this.botSentIds.add(messageId);
+    // ptt : « push to talk », la bulle de note vocale (et non un fichier audio joint).
+    const payload: Record<string, unknown> = { audio, mimetype: "audio/ogg; codecs=opus", ptt: true, seconds };
+    await this.socket.sendMessage(jid, payload as any, { messageId });
+  }
+
+  async sendRecordingIndicator(jid: string): Promise<void> {
+    if (!this.socket) return;
+    await this.socket.sendPresenceUpdate("recording", jid).catch(() => undefined);
+  }
+
   onMessage(handler: (message: IncomingWhatsAppMessage) => void): void {
     this.messageHandlers.push(handler);
   }

@@ -37,6 +37,7 @@ model Organization {
   creditEntries            CreditEntry[]
   creditReminders          CreditReminder[]
   creditSettings           CreditSettings?
+  voiceNoteUsage           VoiceNoteUsage[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -88,6 +89,10 @@ model AiSettings {
   shopLatitude         Float?   @map("shop_latitude")
   shopLongitude        Float?   @map("shop_longitude")
   shopLocationLabel    String?  @map("shop_location_label")
+  /// Réponses en note vocale : « off » (jamais), « mirror » (quand le client vient d'envoyer un vocal), « always ».
+  voiceReplyMode       String   @default("off") @map("voice_reply_mode")
+  /// Voix des notes vocales : « female » ou « male ».
+  voiceGender          String   @default("female") @map("voice_gender")
   createdAt            DateTime @default(now()) @map("created_at")
   updatedAt            DateTime @updatedAt @map("updated_at")
 
@@ -451,6 +456,19 @@ enum MessageType {
   AUDIO
   STICKER
   OTHER
+}
+
+/// Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
+model VoiceNoteUsage {
+  organizationId String   @map("organization_id")
+  day            String
+  count          Int      @default(0)
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, day])
+  @@map("voice_note_usage")
 }
 
 model AiRun {
