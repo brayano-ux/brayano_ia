@@ -5,6 +5,7 @@ import { cleanupOldClientMedia } from "../media/client-media-cleanup.js";
 import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
 import { runDailyReports } from "../owner-control/daily-report.job.js";
+import { runCreditReminders } from "../credits/credit-reminders.job.js";
 import { runWhatsAppConnectReminders } from "../notifications/whatsapp-connect-reminders.js";
 
 const TICK_MS = 5 * 60_000;
@@ -29,6 +30,13 @@ async function tick() {
       return null;
     });
     if (followUps?.sent) console.log(`🔔 ${followUps.sent} relance(s) envoyée(s).`);
+
+    // Rappels de paiement du cahier de crédit (sans IA, peu à la fois, aux heures d'ouverture).
+    const credits = await runCreditReminders(whatsappBroadcastDeps).catch((error) => {
+      console.error("❌ Rappels du cahier de crédit impossibles :", error);
+      return null;
+    });
+    if (credits?.sent) console.log(`💰 ${credits.sent} rappel(s) de crédit envoyé(s).`);
 
     // Bilan du soir sur WhatsApp, à l'heure choisie par chaque entreprise.
     const reports = await runDailyReports(whatsappBroadcastDeps).catch((error) => {

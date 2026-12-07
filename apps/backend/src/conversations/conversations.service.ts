@@ -132,6 +132,7 @@ export async function recordOutboundMessage(input: RecordOutboundMessageInput) {
       type: "TEXT",
       content: input.text,
       ...(input.aiMeta ? { aiMeta: input.aiMeta } : {}),
+      ...(input.createdAt ? { createdAt: input.createdAt } : {}),
     },
   });
 }
