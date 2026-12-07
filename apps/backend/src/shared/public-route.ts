@@ -11,6 +11,7 @@ export function isPublicRoute(url: string) {
     || url.startsWith("/register/")
     || url.startsWith("/auth/google")
     || url.startsWith("/password-reset/")
+    || url.startsWith("/boutique/")
     || url.startsWith("/health")
     || url.startsWith("/admin/")
     || url === "/billing/plans"

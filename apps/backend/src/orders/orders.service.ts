@@ -244,22 +244,13 @@ export async function applyAiOrder(
       },
     });
 
-    void notifyOrganizationAdmins(context.organizationId, (organizationName) =>
-      buildOrderEmail({
-        organizationName,
-        prospect: { name: decision.customerName, phone: decision.phone ?? context.contactPhone },
-        items: decision.items,
-        totalLabel: decision.total !== null ? formatAmount(decision.total) : null,
-        address: decision.address,
-        notes: decision.notes,
-      }),
-    );
-    const orderTotal = decision.total !== null ? ` · ${formatAmount(decision.total)}` : "";
-    void notifyOrganizationPush(context.organizationId, {
-      category: "orders",
-      title: `🛍️ Nouvelle commande de ${customerLabel(decision.customerName, decision.phone ?? context.contactPhone)}`,
-      body: `${decision.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
-      url: "#/commandes",
+    notifyNewOrder(context.organizationId, {
+      customerName: decision.customerName,
+      phone: decision.phone ?? context.contactPhone ?? null,
+      items: decision.items,
+      total: decision.total,
+      address: decision.address,
+      notes: decision.notes,
       tag: `order-${context.conversationId}`,
     });
     return { ...describeOrderOutcome(decision), kind: "create" };
@@ -267,6 +258,38 @@ export async function applyAiOrder(
     console.error(`❌ [orders:${context.organizationId}] Échec de l'enregistrement de la commande :`, error);
     return null;
   }
+}
+
+/** Prévient le propriétaire d'une nouvelle commande (email et notification sur le téléphone). Ne lève jamais. */
+export function notifyNewOrder(organizationId: string, order: {
+  customerName: string;
+  phone: string | null;
+  items: Array<{ quantity: number; name: string; unitPrice: string | null }>;
+  total: number | null;
+  address: string;
+  notes: string | null;
+  tag: string;
+  /** « depuis la boutique en ligne » : précisé dans le titre de la notification. */
+  origin?: string | undefined;
+}): void {
+  void notifyOrganizationAdmins(organizationId, (organizationName) =>
+    buildOrderEmail({
+      organizationName,
+      prospect: { name: order.customerName, phone: order.phone },
+      items: order.items,
+      totalLabel: order.total !== null ? formatAmount(order.total) : null,
+      address: order.address,
+      notes: order.notes,
+    }),
+  );
+  const orderTotal = order.total !== null ? ` · ${formatAmount(order.total)}` : "";
+  void notifyOrganizationPush(organizationId, {
+    category: "orders",
+    title: `🛍️ Nouvelle commande${order.origin ? ` ${order.origin}` : ""} de ${customerLabel(order.customerName, order.phone)}`,
+    body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
+    url: "#/commandes",
+    tag: order.tag,
+  });
 }
 
 async function applyOrderCancellation(context: OrderContext): Promise<ActionOutcome> {

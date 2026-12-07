@@ -415,6 +415,8 @@ export const ModelName = {
   Contact: 'Contact',
   IgnoredContact: 'IgnoredContact',
   Conversation: 'Conversation',
+  ShopSettings: 'ShopSettings',
+  ShopCart: 'ShopCart',
   VoiceNoteUsage: 'VoiceNoteUsage',
   AiRun: 'AiRun',
   Message: 'Message',
@@ -452,7 +454,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
+    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "shopSettings" | "shopCart" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1785,6 +1787,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ConversationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ConversationCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShopSettings: {
+      payload: Prisma.$ShopSettingsPayload<ExtArgs>
+      fields: Prisma.ShopSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShopSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShopSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.ShopSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShopSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.ShopSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.ShopSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.ShopSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShopSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.ShopSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        update: {
+          args: Prisma.ShopSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShopSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShopSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShopSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShopSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.ShopSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShopSettings>
+        }
+        groupBy: {
+          args: Prisma.ShopSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShopSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    ShopCart: {
+      payload: Prisma.$ShopCartPayload<ExtArgs>
+      fields: Prisma.ShopCartFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShopCartFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShopCartFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        findFirst: {
+          args: Prisma.ShopCartFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShopCartFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        findMany: {
+          args: Prisma.ShopCartFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>[]
+        }
+        create: {
+          args: Prisma.ShopCartCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        createMany: {
+          args: Prisma.ShopCartCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShopCartCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>[]
+        }
+        delete: {
+          args: Prisma.ShopCartDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        update: {
+          args: Prisma.ShopCartUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShopCartDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShopCartUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShopCartUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShopCartUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopCartPayload>
+        }
+        aggregate: {
+          args: Prisma.ShopCartAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShopCart>
+        }
+        groupBy: {
+          args: Prisma.ShopCartGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopCartGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShopCartCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopCartCountAggregateOutputType> | number
         }
       }
     }
@@ -3761,6 +3911,40 @@ export const ConversationScalarFieldEnum = {
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
 
 
+export const ShopSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  slug: 'slug',
+  description: 'description',
+  deliveryInfo: 'deliveryInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShopSettingsScalarFieldEnum = (typeof ShopSettingsScalarFieldEnum)[keyof typeof ShopSettingsScalarFieldEnum]
+
+
+export const ShopCartScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  ref: 'ref',
+  viewToken: 'viewToken',
+  items: 'items',
+  total: 'total',
+  customerName: 'customerName',
+  deliveryAddress: 'deliveryAddress',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopCartScalarFieldEnum = (typeof ShopCartScalarFieldEnum)[keyof typeof ShopCartScalarFieldEnum]
+
+
 export const VoiceNoteUsageScalarFieldEnum = {
   organizationId: 'organizationId',
   day: 'day',
@@ -3940,6 +4124,7 @@ export const OrderScalarFieldEnum = {
   paymentNote: 'paymentNote',
   paidAt: 'paidAt',
   source: 'source',
+  shopRef: 'shopRef',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4712,6 +4897,8 @@ export type GlobalOmitConfig = {
   contact?: Prisma.ContactOmit
   ignoredContact?: Prisma.IgnoredContactOmit
   conversation?: Prisma.ConversationOmit
+  shopSettings?: Prisma.ShopSettingsOmit
+  shopCart?: Prisma.ShopCartOmit
   voiceNoteUsage?: Prisma.VoiceNoteUsageOmit
   aiRun?: Prisma.AiRunOmit
   message?: Prisma.MessageOmit

@@ -2,6 +2,7 @@ import { resumeBroadcasts } from "../broadcasts/broadcasts.service.js";
 import { whatsappBroadcastDeps } from "../broadcasts/broadcasts.route.js";
 import { env } from "../config/env.js";
 import { cleanupOldClientMedia } from "../media/client-media-cleanup.js";
+import { cleanupShopCarts } from "../shop/cart.service.js";
 import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
 import { runDailyReports } from "../owner-control/daily-report.job.js";
@@ -52,6 +53,11 @@ async function tick() {
         return 0;
       });
       if (removed) console.log(`🧹 ${removed} ancien(s) fichier(s) de clients supprimé(s).`);
+      const carts = await cleanupShopCarts().catch((error) => {
+        console.error("❌ Nettoyage des paniers de la boutique impossible :", error);
+        return 0;
+      });
+      if (carts) console.log(`🧹 ${carts} panier(s) de boutique jamais envoyé(s) supprimé(s).`);
     }
 
     if (Date.now() - lastBillingCheckAt > DAY_MS) {

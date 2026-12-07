@@ -134,6 +134,16 @@ export type IgnoredContact = Prisma.IgnoredContactModel
  */
 export type Conversation = Prisma.ConversationModel
 /**
+ * Model ShopSettings
+ * Boutique en ligne publique (« /boutique/<slug> ») : le catalogue à partager sur le statut WhatsApp et Facebook.
+ */
+export type ShopSettings = Prisma.ShopSettingsModel
+/**
+ * Model ShopCart
+ * Panier préparé sur la boutique : devient une commande quand le client envoie sa référence sur WhatsApp.
+ */
+export type ShopCart = Prisma.ShopCartModel
+/**
  * Model VoiceNoteUsage
  * Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
  */

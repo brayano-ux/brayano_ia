@@ -20,6 +20,13 @@ services:
         sync: false
       - key: APP_URL
         sync: false
+      # Adresse publique des boutiques en ligne, sans le nom de la boutique (ex. https://brayanoia.com/boutique).
+      # Vide : APP_URL/boutique. Sur le site du tableau de bord, une règle de réécriture /boutique/* → ce serveur.
+      - key: SHOP_BASE_URL
+        sync: false
+      # Voix des réponses en note vocale (Gemini) ; GEMINI_API_KEY est aussi requise.
+      - key: GEMINI_TTS_MODEL
+        value: gemini-2.5-flash-preview-tts
       - key: CORS_ALLOWED_ORIGINS
         sync: false
       # Paiement des forfaits : Chariow (Mobile Money et carte). Campay n'est pas configuré en production.

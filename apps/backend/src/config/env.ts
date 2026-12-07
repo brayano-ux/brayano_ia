@@ -8,6 +8,11 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().positive().default(3000),
   APP_URL: z.string().url(),
+  /**
+   * Adresse publique des boutiques, sans le nom de la boutique (ex. https://brayanoia.com/boutique) : le lien partagé
+   * devient https://brayanoia.com/boutique/boutique-awa. Absente : APP_URL/boutique (adresse du serveur).
+   */
+  SHOP_BASE_URL: z.string().url().optional().or(z.literal("")),
   DATABASE_URL: z.string().min(1, "DATABASE_URL est requis"),
   WHATSAPP_AUTH_DIR: z.string().default("./wa-session"),
   PRODUCT_IMAGE_DIR: z.string().optional(),

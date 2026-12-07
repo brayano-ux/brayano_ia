@@ -38,6 +38,8 @@ model Organization {
   creditReminders          CreditReminder[]
   creditSettings           CreditSettings?
   voiceNoteUsage           VoiceNoteUsage[]
+  shopSettings             ShopSettings?
+  shopCarts                ShopCart[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -458,6 +460,50 @@ enum MessageType {
   OTHER
 }
 
+/// Boutique en ligne publique (« /boutique/<slug> ») : le catalogue à partager sur le statut WhatsApp et Facebook.
+model ShopSettings {
+  id             String   @id @default(uuid())
+  organizationId String   @unique @map("organization_id")
+  enabled        Boolean  @default(false)
+  /// Adresse publique : lettres minuscules, chiffres et tirets (unique sur toute la plateforme).
+  slug           String   @unique
+  description    String?
+  deliveryInfo   String?  @map("delivery_info")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("shop_settings")
+}
+
+/// Panier préparé sur la boutique : devient une commande quand le client envoie sa référence sur WhatsApp.
+model ShopCart {
+  id              String    @id @default(uuid())
+  organizationId  String    @map("organization_id")
+  ref             String
+  /// Jeton de la page « Panier prêt » (le lien n'est pas devinable à partir de la seule référence).
+  viewToken       String    @map("view_token")
+  /// Lignes figées (OrderLine[] de orders/order-logic.ts), aux prix affichés au client.
+  items           Json
+  total           Int?
+  customerName    String    @map("customer_name")
+  deliveryAddress String    @map("delivery_address")
+  notes           String?
+  expiresAt       DateTime  @map("expires_at")
+  usedAt          DateTime? @map("used_at")
+  contactJid      String?   @map("contact_jid")
+  orderId         String?   @unique @map("order_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, ref])
+  @@index([organizationId, createdAt])
+  @@index([expiresAt])
+  @@map("shop_carts")
+}
+
 /// Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
 model VoiceNoteUsage {
   organizationId String   @map("organization_id")
@@ -717,6 +763,8 @@ model Order {
   paymentNote     String?           @map("payment_note")
   paidAt          DateTime?         @map("paid_at")
   source          AppointmentSource @default(AI)
+  /// Référence du panier de la boutique en ligne (« B-7K2M9Q ») quand la commande vient de la boutique.
+  shopRef         String?           @map("shop_ref")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 

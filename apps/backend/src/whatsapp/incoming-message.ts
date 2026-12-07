@@ -68,6 +68,8 @@ import {
 } from "./message-grouping.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "./whatsapp.types.js";
 import { buildVoiceNote, wantsVoiceReply } from "../ai/voice/voice-reply.js";
+import { conversationHasShopOrder, tryClaimShopOrder } from "../shop/claim.js";
+import { loadShopPromptSection } from "../shop/shop.service.js";
 import { isVoiceGender } from "../ai/voice/speech-synthesis.js";
 
 export interface IncomingMessageContext {
@@ -334,6 +336,9 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
       });
     }
 
+    // Commande envoyée depuis la boutique en ligne (« Commande B-XXXXXX ») : enregistrée telle quelle, sans l'agent.
+    if (!message.media && await tryClaimShopOrder({ organizationId, instance, conversation }, message)) return;
+
     // « STOP » : plus de relances ni de messages groupés pour ce contact (il peut toujours écrire et obtenir une réponse).
     if (!message.media && isOptOutRequest(message.text)) {
       await setContactOptOut(organizationId, conversation.contactId, true);
@@ -424,7 +429,8 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
 
     // Publicité uniquement : le client n'a pas démarré la conversation en cliquant sur une publicité
     // Facebook/Instagram « Cliquer pour WhatsApp ». Message gardé dans la boîte de réception, aucune réponse.
-    if (settings.adOnlyEnabled && !conversation.startedFromAd) {
+    // Exception : un client qui a commandé sur la boutique en ligne reçoit toujours une réponse.
+    if (settings.adOnlyEnabled && !conversation.startedFromAd && !(await conversationHasShopOrder(conversation.id))) {
       console.log(`📢 [org:${organizationId}] Conversation non issue d'une publicité : aucune réponse automatique.`);
       return;
     }
@@ -545,6 +551,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       correctionsSection: memory.corrections,
       examplesSection: memory.examples,
       noticesSection,
+      shopSection: await loadShopPromptSection(organizationId).catch(() => null),
       creditSection: buildCreditPromptSection(credit),
       welcomeSent,
       topicGateSection: topicGateActive ? buildTopicGateSection(settings.topicGateTopic!.trim()) : null,

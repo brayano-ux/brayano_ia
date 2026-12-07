@@ -69,6 +69,8 @@ export const ModelName = {
   Contact: 'Contact',
   IgnoredContact: 'IgnoredContact',
   Conversation: 'Conversation',
+  ShopSettings: 'ShopSettings',
+  ShopCart: 'ShopCart',
   VoiceNoteUsage: 'VoiceNoteUsage',
   AiRun: 'AiRun',
   Message: 'Message',
@@ -415,6 +417,40 @@ export const ConversationScalarFieldEnum = {
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
 
 
+export const ShopSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  slug: 'slug',
+  description: 'description',
+  deliveryInfo: 'deliveryInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShopSettingsScalarFieldEnum = (typeof ShopSettingsScalarFieldEnum)[keyof typeof ShopSettingsScalarFieldEnum]
+
+
+export const ShopCartScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  ref: 'ref',
+  viewToken: 'viewToken',
+  items: 'items',
+  total: 'total',
+  customerName: 'customerName',
+  deliveryAddress: 'deliveryAddress',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopCartScalarFieldEnum = (typeof ShopCartScalarFieldEnum)[keyof typeof ShopCartScalarFieldEnum]
+
+
 export const VoiceNoteUsageScalarFieldEnum = {
   organizationId: 'organizationId',
   day: 'day',
@@ -594,6 +630,7 @@ export const OrderScalarFieldEnum = {
   paymentNote: 'paymentNote',
   paidAt: 'paidAt',
   source: 'source',
+  shopRef: 'shopRef',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

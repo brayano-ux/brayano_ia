@@ -85,6 +85,8 @@ export interface AgentSettingsForPrompt {
   noticesSection?: string | null;
   /** Ce que le client doit à l'entreprise d'après le cahier de crédit (voir credits/credit-templates.ts). */
   creditSection?: string | null;
+  /** Lien de la boutique en ligne, quand elle est ouverte (voir shop/shop.service.ts). */
+  shopSection?: string | null;
   /** La réponse porte sur plusieurs messages envoyés d'affilée (voir whatsapp/message-grouping.ts). */
   groupedMessagesSection?: string | null;
   /** Le message d'accueil de l'entreprise vient d'être envoyé juste avant cette réponse. */
@@ -195,7 +197,7 @@ lorsque les informations disponibles le permettent.
 INFORMATIONS SUR L'ENTREPRISE
 
 ${settings.businessInfo ?? "Aucune information supplémentaire fournie."}
-${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}${settings.creditSection ? `\n${settings.creditSection}\n` : ""}
+${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}${settings.creditSection ? `\n${settings.creditSection}\n` : ""}${settings.shopSection ? `\n${settings.shopSection}\n` : ""}
 CATALOGUE DES PRODUITS ACTIFS
 
 ${productCatalog.length ? JSON.stringify(productCatalog) : "Aucun produit actif n’est configuré."}
