@@ -13,6 +13,7 @@ const templatePaths = [
   "./templates/views/inbox.html",
   "./templates/views/orders.html",
   "./templates/views/credits.html",
+  "./templates/views/shop.html",
   "./templates/views/appointments.html",
   "./templates/views/products.html",
   "./templates/views/agent.html",

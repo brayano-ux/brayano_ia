@@ -25,6 +25,7 @@ import { checkFirstLoginPersona, initPersonaPicker } from "./features/persona/pe
 import { applyPlatformAdmin, applyRole, isAgentRole, isViewForbidden, loadRole } from "./features/navigation/roles.js";
 import { initClients, loadClients } from "./features/clients/clients.js";
 import { initCredits, loadCredits } from "./features/credits/credits.js";
+import { initShop, loadShop } from "./features/shop/shop.js";
 import { initKeyboardAwareness } from "./ui/keyboard.js";
 import { initInstallApp } from "./features/install/install.js";
 import { initPush, loadPush } from "./features/notifications/push.js";
@@ -98,6 +99,7 @@ const viewLoaders = {
   whatsapp: loadWhatsApp,
   clients: loadClients,
   credits: loadCredits,
+  shop: loadShop,
 };
 
 /** Nom affiché : celui du compte s'il est connu, sinon déduit de l'adresse email. */
@@ -184,11 +186,12 @@ function initAccountMenu() {
 /** Pages et actions proposées par la recherche rapide (Ctrl/⌘ + K). */
 function initPalette() {
   const allowed = (view) => !isViewForbidden(view);
-  const icons = { overview: "home", inbox: "chats", orders: "bag", appointments: "calendar", products: "package", agent: "sparkles", broadcasts: "megaphone", whatsapp: "whatsapp", billing: "card", settings: "settings", clients: "briefcase", credits: "book" };
+  const icons = { overview: "home", inbox: "chats", orders: "bag", appointments: "calendar", products: "package", agent: "sparkles", broadcasts: "megaphone", whatsapp: "whatsapp", billing: "card", settings: "settings", clients: "briefcase", credits: "book", shop: "store" };
   const keywords = {
     overview: "tableau de bord statistiques chiffres vue d'ensemble",
     inbox: "messages clients discussions boîte de réception prospects",
     orders: "ventes paiements livraisons",
+    shop: "boutique en ligne lien catalogue partager statut facebook vitrine",
     credits: "cahier de crédit dettes ardoise doit rappels relances impayés",
     appointments: "agenda réservations créneaux",
     products: "catalogue articles photos prix",
@@ -264,6 +267,7 @@ function bootstrap() {
   initBilling();
   initClients();
   initCredits();
+  initShop();
   initKeyboardAwareness();
   initInstallApp();
   initPush();

@@ -17,6 +17,7 @@ export const VIEWS = {
   inbox: { slug: "conversations", title: "Conversations" },
   orders: { slug: "commandes", title: "Commandes" },
   credits: { slug: "credits", title: "Crédits" },
+  shop: { slug: "boutique", title: "Boutique en ligne" },
   appointments: { slug: "rendez-vous", title: "Rendez-vous" },
   products: { slug: "produits", title: "Produits" },
   agent: { slug: "agent", title: "Agent IA" },

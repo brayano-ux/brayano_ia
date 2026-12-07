@@ -77,7 +77,7 @@ function orderMarkup(order) {
         ${avatarMarkup(order.customerName, { seed: order.customerPhone || order.customerName })}
         <div class="order-card-who">
           <strong class="truncate">${escapeHtml(order.customerName)}</strong>
-          <small class="truncate">${escapeHtml(phone)}${phone ? " · " : ""}${escapeHtml(formatDate(order.createdAt))}</small>
+          <small class="truncate">${escapeHtml(phone)}${phone ? " · " : ""}${escapeHtml(formatDate(order.createdAt))}${order.shopRef ? ` · Boutique en ligne (${escapeHtml(order.shopRef)})` : ""}</small>
         </div>
         <span class="badge ${ORDER_STATUS_TONES[order.status] || "neutral"}">${escapeHtml(ORDER_STATUS_LABELS[order.status] || order.status)}</span>
         <strong class="order-total num">${order.total !== null && order.total !== undefined ? escapeHtml(formatMoney(order.total)) : "Total à confirmer"}</strong>
