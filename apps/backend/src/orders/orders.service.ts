@@ -38,13 +38,14 @@ export async function getOrderSettings(organizationId: string) {
   return prisma.orderSettings.upsert({ where: { organizationId }, update: {}, create: { organizationId } });
 }
 
-export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined }) {
+export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined; reviewRequests?: boolean | undefined }) {
   await getOrderSettings(organizationId);
   return prisma.orderSettings.update({
     where: { organizationId },
     data: {
       ...(input.enabled !== undefined ? { enabled: input.enabled } : {}),
       ...(input.customerUpdates !== undefined ? { customerUpdates: input.customerUpdates } : {}),
+      ...(input.reviewRequests !== undefined ? { reviewRequests: input.reviewRequests } : {}),
     },
   });
 }

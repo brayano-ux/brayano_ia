@@ -25,6 +25,23 @@ export interface ShopPageData {
   products: ShopPageProduct[];
   /** Numéro wa.me de la boutique (pour la question « écrivez-nous »). */
   phone: string | null;
+  /** Avis des clients (moyenne et derniers commentaires), s'il y en a. */
+  reviews?: { average: number; count: number; latest: Array<{ name: string; rating: number; comment: string | null }> } | null;
+}
+
+function starsText(rating: number): string {
+  const full = Math.round(rating);
+  return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+}
+
+function reviewsBlock(reviews: ShopPageData["reviews"]): string {
+  if (!reviews?.count) return "";
+  const average = reviews.average.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const items = reviews.latest
+    .filter((review) => review.comment)
+    .map((review) => `<li><span class="stars" aria-label="${review.rating} sur 5">${starsText(review.rating)}</span> <b>${escapeHtml(cutText(review.name, 30))}</b><br>${escapeHtml(cutText(review.comment!, 220))}</li>`)
+    .join("");
+  return `<section class="reviews wrap" aria-label="Avis des clients"><p class="score"><span class="stars">${starsText(reviews.average)}</span> <b>${average}/5</b> <span class="muted">· ${reviews.count} avis client${reviews.count > 1 ? "s" : ""}</span></p>${items ? `<ul>${items}</ul>` : ""}</section>`;
 }
 
 export function escapeHtml(value: string): string {
@@ -71,6 +88,9 @@ label{display:grid;gap:4px;font-weight:600;font-size:14px}input,textarea{font:in
 .btn[disabled]{opacity:.55}.error{color:#b42318;font-weight:600;margin:0}.empty{padding:32px 16px;text-align:center}
 .lines{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}.ref{font-family:ui-monospace,monospace;font-weight:700;font-size:18px}
 footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px 16px 140px}
+.reviews{padding:0 16px}.reviews .score{margin:12px 0 0;font-size:15px}.stars{color:#f5a524;letter-spacing:1px}
+.reviews ul{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.reviews li{flex:0 0 min(80%,280px);scroll-snap-align:start;background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:12px;font-size:14px}
 `;
 
 function productCard(product: ShopPageProduct): string {
@@ -126,7 +146,7 @@ ${firstImage ? `<meta property="og:image" content="${escapeHtml(firstImage)}">` 
     : "";
   const header = `<header><div class="wrap"><h1>${escapeHtml(data.shopName)}</h1>
 ${data.description ? `<p class="muted">${escapeHtml(data.description)}</p>` : ""}
-${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p>` : ""}</div></header>`;
+${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p>` : ""}</div></header>${reviewsBlock(data.reviews)}`;
 
   if (!orderable.length) {
     return shell({

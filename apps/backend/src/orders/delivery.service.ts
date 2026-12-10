@@ -5,6 +5,7 @@ import { prisma } from "../database/client.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import { formatWhatsAppNumber, normalizeWhatsAppNumber } from "../shared/phone.js";
 import { getWhatsAppAccountStatus, sendWhatsAppMessageForOrg } from "../whatsapp/whatsapp.registry.js";
+import { REVIEW_REQUEST_LINE } from "../reviews/reviews.service.js";
 import { formatAmount } from "./order-logic.js";
 
 /**
@@ -182,7 +183,7 @@ export async function changeOrderStatus(
 
   let customerNotified = false;
   if (changed && (input.status === "CONFIRMED" || input.status === "SHIPPED" || input.status === "DELIVERED") && found.status !== "DELIVERED") {
-    const settings = await prisma.orderSettings.findUnique({ where: { organizationId }, select: { customerUpdates: true } });
+    const settings = await prisma.orderSettings.findUnique({ where: { organizationId }, select: { customerUpdates: true, reviewRequests: true } });
     if (settings?.customerUpdates !== false) {
       const organization = await prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } });
       let text = buildOrderUpdateText({
@@ -198,7 +199,10 @@ export async function changeOrderStatus(
         const extra = await deliveredExtra(order).catch(() => null);
         if (extra) text += `\n\n${extra}`;
       }
+      const askReview = input.status === "DELIVERED" && settings?.reviewRequests !== false && !found.reviewRequestedAt;
+      if (askReview) text += `\n\n${REVIEW_REQUEST_LINE}`;
       customerNotified = await messageOrderCustomer(order, text, { kind: "order_update", status: input.status, orderId });
+      if (customerNotified && askReview) await prisma.order.update({ where: { id: orderId }, data: { reviewRequestedAt: now } });
     }
   }
   return { order, customerNotified };

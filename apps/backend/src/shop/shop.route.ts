@@ -1,3 +1,4 @@
+import { publicReviews } from "../reviews/reviews.service.js";
 import { randomBytes } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -56,6 +57,7 @@ export async function shopRoute(app: FastifyInstance) {
     if (isRateLimited(`shop-miss:${clientIp(request)}`, MISSES.count)) return tooMany(reply);
     const shop = await loadPublicShop(slug.toLowerCase());
     if (!shop) return notFound(reply, request);
+    const reviews = await publicReviews(shop.settings.organizationId).catch(() => null);
     return sendHtml(reply, 200, (nonce) => renderShopPage({
       shopName: shop.organizationName,
       slug: shop.settings.slug,
@@ -64,6 +66,7 @@ export async function shopRoute(app: FastifyInstance) {
       deliveryInfo: shop.settings.deliveryInfo,
       products: shop.products,
       phone: shop.number.phone,
+      reviews,
     }, nonce));
   });
 

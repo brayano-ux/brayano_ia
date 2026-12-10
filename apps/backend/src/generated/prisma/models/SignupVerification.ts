@@ -40,6 +40,7 @@ export type SignupVerificationMinAggregateOutputType = {
   name: string | null
   companyName: string | null
   whatsappNumber: string | null
+  referralCode: string | null
   passwordHash: string | null
   codeHash: string | null
   expiresAt: Date | null
@@ -56,6 +57,7 @@ export type SignupVerificationMaxAggregateOutputType = {
   name: string | null
   companyName: string | null
   whatsappNumber: string | null
+  referralCode: string | null
   passwordHash: string | null
   codeHash: string | null
   expiresAt: Date | null
@@ -72,6 +74,7 @@ export type SignupVerificationCountAggregateOutputType = {
   name: number
   companyName: number
   whatsappNumber: number
+  referralCode: number
   passwordHash: number
   codeHash: number
   expiresAt: number
@@ -98,6 +101,7 @@ export type SignupVerificationMinAggregateInputType = {
   name?: true
   companyName?: true
   whatsappNumber?: true
+  referralCode?: true
   passwordHash?: true
   codeHash?: true
   expiresAt?: true
@@ -114,6 +118,7 @@ export type SignupVerificationMaxAggregateInputType = {
   name?: true
   companyName?: true
   whatsappNumber?: true
+  referralCode?: true
   passwordHash?: true
   codeHash?: true
   expiresAt?: true
@@ -130,6 +135,7 @@ export type SignupVerificationCountAggregateInputType = {
   name?: true
   companyName?: true
   whatsappNumber?: true
+  referralCode?: true
   passwordHash?: true
   codeHash?: true
   expiresAt?: true
@@ -233,6 +239,7 @@ export type SignupVerificationGroupByOutputType = {
   name: string
   companyName: string
   whatsappNumber: string | null
+  referralCode: string | null
   passwordHash: string
   codeHash: string
   expiresAt: Date
@@ -272,6 +279,7 @@ export type SignupVerificationWhereInput = {
   name?: Prisma.StringFilter<"SignupVerification"> | string
   companyName?: Prisma.StringFilter<"SignupVerification"> | string
   whatsappNumber?: Prisma.StringNullableFilter<"SignupVerification"> | string | null
+  referralCode?: Prisma.StringNullableFilter<"SignupVerification"> | string | null
   passwordHash?: Prisma.StringFilter<"SignupVerification"> | string
   codeHash?: Prisma.StringFilter<"SignupVerification"> | string
   expiresAt?: Prisma.DateTimeFilter<"SignupVerification"> | Date | string
@@ -288,6 +296,7 @@ export type SignupVerificationOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -307,6 +316,7 @@ export type SignupVerificationWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"SignupVerification"> | string
   companyName?: Prisma.StringFilter<"SignupVerification"> | string
   whatsappNumber?: Prisma.StringNullableFilter<"SignupVerification"> | string | null
+  referralCode?: Prisma.StringNullableFilter<"SignupVerification"> | string | null
   passwordHash?: Prisma.StringFilter<"SignupVerification"> | string
   codeHash?: Prisma.StringFilter<"SignupVerification"> | string
   expiresAt?: Prisma.DateTimeFilter<"SignupVerification"> | Date | string
@@ -323,6 +333,7 @@ export type SignupVerificationOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -347,6 +358,7 @@ export type SignupVerificationScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"SignupVerification"> | string
   companyName?: Prisma.StringWithAggregatesFilter<"SignupVerification"> | string
   whatsappNumber?: Prisma.StringNullableWithAggregatesFilter<"SignupVerification"> | string | null
+  referralCode?: Prisma.StringNullableWithAggregatesFilter<"SignupVerification"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"SignupVerification"> | string
   codeHash?: Prisma.StringWithAggregatesFilter<"SignupVerification"> | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"SignupVerification"> | Date | string
@@ -363,6 +375,7 @@ export type SignupVerificationCreateInput = {
   name: string
   companyName: string
   whatsappNumber?: string | null
+  referralCode?: string | null
   passwordHash: string
   codeHash: string
   expiresAt: Date | string
@@ -379,6 +392,7 @@ export type SignupVerificationUncheckedCreateInput = {
   name: string
   companyName: string
   whatsappNumber?: string | null
+  referralCode?: string | null
   passwordHash: string
   codeHash: string
   expiresAt: Date | string
@@ -395,6 +409,7 @@ export type SignupVerificationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +426,7 @@ export type SignupVerificationUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,6 +443,7 @@ export type SignupVerificationCreateManyInput = {
   name: string
   companyName: string
   whatsappNumber?: string | null
+  referralCode?: string | null
   passwordHash: string
   codeHash: string
   expiresAt: Date | string
@@ -443,6 +460,7 @@ export type SignupVerificationUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -459,6 +477,7 @@ export type SignupVerificationUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   codeHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -475,6 +494,7 @@ export type SignupVerificationCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -495,6 +515,7 @@ export type SignupVerificationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -511,6 +532,7 @@ export type SignupVerificationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   whatsappNumber?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   codeHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
@@ -533,6 +555,7 @@ export type SignupVerificationSelect<ExtArgs extends runtime.Types.Extensions.In
   name?: boolean
   companyName?: boolean
   whatsappNumber?: boolean
+  referralCode?: boolean
   passwordHash?: boolean
   codeHash?: boolean
   expiresAt?: boolean
@@ -549,6 +572,7 @@ export type SignupVerificationSelectCreateManyAndReturn<ExtArgs extends runtime.
   name?: boolean
   companyName?: boolean
   whatsappNumber?: boolean
+  referralCode?: boolean
   passwordHash?: boolean
   codeHash?: boolean
   expiresAt?: boolean
@@ -565,6 +589,7 @@ export type SignupVerificationSelectUpdateManyAndReturn<ExtArgs extends runtime.
   name?: boolean
   companyName?: boolean
   whatsappNumber?: boolean
+  referralCode?: boolean
   passwordHash?: boolean
   codeHash?: boolean
   expiresAt?: boolean
@@ -581,6 +606,7 @@ export type SignupVerificationSelectScalar = {
   name?: boolean
   companyName?: boolean
   whatsappNumber?: boolean
+  referralCode?: boolean
   passwordHash?: boolean
   codeHash?: boolean
   expiresAt?: boolean
@@ -591,7 +617,7 @@ export type SignupVerificationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SignupVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "companyName" | "whatsappNumber" | "passwordHash" | "codeHash" | "expiresAt" | "lastSentAt" | "attempts" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["signupVerification"]>
+export type SignupVerificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "companyName" | "whatsappNumber" | "referralCode" | "passwordHash" | "codeHash" | "expiresAt" | "lastSentAt" | "attempts" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["signupVerification"]>
 
 export type $SignupVerificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SignupVerification"
@@ -602,6 +628,10 @@ export type $SignupVerificationPayload<ExtArgs extends runtime.Types.Extensions.
     name: string
     companyName: string
     whatsappNumber: string | null
+    /**
+     * Code de parrainage saisi à l'inscription (appliqué quand l'entreprise est créée).
+     */
+    referralCode: string | null
     passwordHash: string
     codeHash: string
     expiresAt: Date
@@ -1038,6 +1068,7 @@ export interface SignupVerificationFieldRefs {
   readonly name: Prisma.FieldRef<"SignupVerification", 'String'>
   readonly companyName: Prisma.FieldRef<"SignupVerification", 'String'>
   readonly whatsappNumber: Prisma.FieldRef<"SignupVerification", 'String'>
+  readonly referralCode: Prisma.FieldRef<"SignupVerification", 'String'>
   readonly passwordHash: Prisma.FieldRef<"SignupVerification", 'String'>
   readonly codeHash: Prisma.FieldRef<"SignupVerification", 'String'>
   readonly expiresAt: Prisma.FieldRef<"SignupVerification", 'DateTime'>

@@ -1,3 +1,4 @@
+import { findReferrer, normalizeReferralCode } from "../referrals/referrals.service.js";
 import { TRIAL } from "../billing/billing-plans.js";
 import { normalizeWhatsAppNumber } from "../shared/phone.js";
 import type { FastifyInstance } from "fastify";
@@ -28,6 +29,7 @@ const registerSchema = z.object({
     .refine((value) => normalizeWhatsAppNumber(value) !== null, "Numéro WhatsApp invalide : indiquez-le avec l'indicatif du pays (ex. +237 6 90 00 00 00)."),
   email: z.string().email("Adresse email invalide."),
   password: z.string().min(8, "Le mot de passe doit contenir au moins 8 caractères."),
+  referralCode: z.string().trim().max(20).nullish(),
 });
 
 const verifyRegistrationSchema = z.object({
@@ -51,6 +53,7 @@ const googleCredentialSchema = z.object({ credential: z.string().min(20, "Connex
 const googleCompleteSchema = z.object({
   signupToken: z.string().min(20, "Inscription expirée : reconnectez-vous avec Google.").max(4_000),
   companyName: z.string().trim().min(2, "Le nom de l'entreprise est requis.").max(120, "Le nom de l'entreprise est trop long."),
+  referralCode: z.string().trim().max(20).nullish(),
 });
 
 /** Secret de signature du jeton d'inscription Google (le même que celui des liens de médias, obligatoire en production). */
@@ -400,8 +403,9 @@ export async function authRoute(app: FastifyInstance) {
         return { token, organizationId: existing.organizationId, user: { email: pending.email } };
       }
 
+      const referrerId = await findReferrer(parsed.data.referralCode).catch(() => null);
       const created = await prisma.$transaction(async (tx) => {
-        const organization = await tx.organization.create({ data: { name: parsed.data.companyName, freeAiResponsesRemaining: TRIAL.messages } });
+        const organization = await tx.organization.create({ data: { name: parsed.data.companyName, freeAiResponsesRemaining: TRIAL.messages, referredById: referrerId } });
         await tx.user.create({
           data: {
             organizationId: organization.id,
@@ -479,6 +483,7 @@ export async function authRoute(app: FastifyInstance) {
           name,
           companyName,
           whatsappNumber,
+          referralCode: normalizeReferralCode(parsed.data.referralCode),
           passwordHash,
           codeHash: hashToken(code),
           expiresAt: new Date(Date.now() + 10 * 60_000),
@@ -491,6 +496,7 @@ export async function authRoute(app: FastifyInstance) {
           name,
           companyName,
           whatsappNumber,
+          referralCode: normalizeReferralCode(parsed.data.referralCode),
           passwordHash,
           codeHash: hashToken(code),
           expiresAt: new Date(Date.now() + 10 * 60_000),
@@ -541,9 +547,10 @@ export async function authRoute(app: FastifyInstance) {
       return { message: "Code incorrect." };
     }
 
+    const referrerId = await findReferrer(verification.referralCode).catch(() => null);
     try {
       const organization = await prisma.$transaction(async (tx) => {
-        const createdOrganization = await tx.organization.create({ data: { name: verification.companyName, whatsappNumber: verification.whatsappNumber, freeAiResponsesRemaining: TRIAL.messages } });
+        const createdOrganization = await tx.organization.create({ data: { name: verification.companyName, whatsappNumber: verification.whatsappNumber, freeAiResponsesRemaining: TRIAL.messages, referredById: referrerId } });
         const createdUser = await tx.user.create({
           data: {
             organizationId: createdOrganization.id,

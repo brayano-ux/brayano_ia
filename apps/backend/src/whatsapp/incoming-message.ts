@@ -1,3 +1,4 @@
+import { tryRecordReview } from "../reviews/reviews.service.js";
 import { loadLoyaltyPromptSection } from "../loyalty/loyalty.service.js";
 import { getOrCreateAiSettings, resolveResponseDelaySeconds } from "../ai/ai-settings.service.js";
 import { getAiOrchestrator } from "../ai/ai.factory.js";
@@ -339,6 +340,9 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
 
     // Commande envoyée depuis la boutique en ligne (« Commande B-XXXXXX ») : enregistrée telle quelle, sans l'agent.
     if (!message.media && await tryClaimShopOrder({ organizationId, instance, conversation }, message)) return;
+
+    // Réponse à « notez votre commande de 1 à 5 » : avis enregistré et client remercié, sans l'agent.
+    if (!message.media && await tryRecordReview({ organizationId, instance, conversation }, message)) return;
 
     // « STOP » : plus de relances ni de messages groupés pour ce contact (il peut toujours écrire et obtenir une réponse).
     if (!message.media && isOptOutRequest(message.text)) {

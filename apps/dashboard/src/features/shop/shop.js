@@ -79,6 +79,7 @@ export async function loadShop() {
     renderSummary();
     // Des modifications en cours ne sont jamais écrasées par un rechargement de la page.
     if (!hasUnsavedChanges()) fillForm();
+    void loadReviews();
   } catch (error) {
     showToast(error.message, "error");
   }
@@ -141,6 +142,43 @@ async function copyLink() {
     showToast("Lien copié.", "success");
   } catch {
     showToast(url, "info");
+  }
+}
+
+/* ------------------------------------------------------------ avis */
+const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+
+async function loadReviews() {
+  const box = $("#shop-reviews");
+  if (!box) return;
+  try {
+    const { reviews, average, count } = await api(`/organizations/${getState().organizationId}/reviews`);
+    if (!count) {
+      box.innerHTML = `<p class="muted">Aucun avis pour l’instant. Ils arriveront après vos prochaines livraisons.</p>`;
+      return;
+    }
+    box.innerHTML = `
+      <p class="reviews-score"><strong>${String(Math.round(average * 10) / 10).replace(".", ",")}</strong><span class="stars" aria-hidden="true">${stars(Math.round(average))}</span><span class="muted">${count} avis</span></p>
+      <ul class="reviews-list">${reviews.map((review) => `
+        <li class="review-item${review.hidden ? " is-hidden" : ""}">
+          <div class="grow">
+            <p><span class="stars" aria-label="${review.rating} sur 5">${stars(review.rating)}</span> <strong>${escapeHtml(review.customerName || "Client")}</strong> <span class="muted">· ${new Date(review.createdAt).toLocaleDateString("fr-FR")}</span></p>
+            ${review.comment ? `<p class="review-comment">${escapeHtml(review.comment)}</p>` : ""}
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" data-review="${escapeHtml(review.id)}" data-hidden="${review.hidden ? "1" : ""}">${icon(review.hidden ? "eye" : "eye-off", "icon-sm")}${review.hidden ? "Afficher" : "Masquer"}</button>
+        </li>`).join("")}</ul>`;
+    box.querySelectorAll("[data-review]").forEach((button) => {
+      button.onclick = async () => {
+        try {
+          await api(`/organizations/${getState().organizationId}/reviews/${button.dataset.review}`, { method: "PUT", body: JSON.stringify({ hidden: !button.dataset.hidden }) });
+          await loadReviews();
+        } catch (error) {
+          showToast(error.message, "error");
+        }
+      };
+    });
+  } catch {
+    box.innerHTML = `<p class="muted">Avis indisponibles pour le moment.</p>`;
   }
 }
 

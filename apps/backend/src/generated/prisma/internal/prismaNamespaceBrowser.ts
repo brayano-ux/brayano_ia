@@ -85,6 +85,7 @@ export const ModelName = {
   LoyaltySettings: 'LoyaltySettings',
   LoyaltyRedemption: 'LoyaltyRedemption',
   CustomerWinback: 'CustomerWinback',
+  Review: 'Review',
   Courier: 'Courier',
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
@@ -128,7 +129,11 @@ export const OrganizationScalarFieldEnum = {
   suspendedAt: 'suspendedAt',
   whatsappNumber: 'whatsappNumber',
   whatsappReminderCount: 'whatsappReminderCount',
-  whatsappReminderAt: 'whatsappReminderAt'
+  whatsappReminderAt: 'whatsappReminderAt',
+  referralCode: 'referralCode',
+  referredById: 'referredById',
+  referralRewardedAt: 'referralRewardedAt',
+  referralCreditDays: 'referralCreditDays'
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
@@ -313,6 +318,7 @@ export const SignupVerificationScalarFieldEnum = {
   name: 'name',
   companyName: 'companyName',
   whatsappNumber: 'whatsappNumber',
+  referralCode: 'referralCode',
   passwordHash: 'passwordHash',
   codeHash: 'codeHash',
   expiresAt: 'expiresAt',
@@ -613,6 +619,7 @@ export const OrderSettingsScalarFieldEnum = {
   organizationId: 'organizationId',
   enabled: 'enabled',
   customerUpdates: 'customerUpdates',
+  reviewRequests: 'reviewRequests',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -641,6 +648,7 @@ export const OrderScalarFieldEnum = {
   courierId: 'courierId',
   shippedAt: 'shippedAt',
   deliveredAt: 'deliveredAt',
+  reviewRequestedAt: 'reviewRequestedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -684,6 +692,21 @@ export const CustomerWinbackScalarFieldEnum = {
 } as const
 
 export type CustomerWinbackScalarFieldEnum = (typeof CustomerWinbackScalarFieldEnum)[keyof typeof CustomerWinbackScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  orderId: 'orderId',
+  contactJid: 'contactJid',
+  customerName: 'customerName',
+  rating: 'rating',
+  comment: 'comment',
+  hidden: 'hidden',
+  createdAt: 'createdAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
 
 
 export const CourierScalarFieldEnum = {

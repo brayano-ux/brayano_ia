@@ -214,6 +214,11 @@ export type LoyaltyRedemption = Prisma.LoyaltyRedemptionModel
  */
 export type CustomerWinback = Prisma.CustomerWinbackModel
 /**
+ * Model Review
+ * Note laissée par un client après sa livraison (1 à 5), affichée sur la boutique sauf si le commerçant la masque.
+ */
+export type Review = Prisma.ReviewModel
+/**
  * Model Courier
  * Livreur de l'entreprise : on lui confie les commandes « en route ».
  */

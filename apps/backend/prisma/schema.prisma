@@ -32,6 +32,7 @@ model Organization {
   loyaltySettings          LoyaltySettings?
   loyaltyRedemptions       LoyaltyRedemption[]
   customerWinbacks         CustomerWinback[]
+  reviews                  Review[]
   orders                   Order[]
   aiCorrections            AiCorrection[]
   managerNumbers           ManagerNumber[]
@@ -57,6 +58,14 @@ model Organization {
   /// Rappels « connectez votre WhatsApp » envoyés tant que le numéro n'a jamais été relié (voir notifications/whatsapp-connect-reminders.ts).
   whatsappReminderCount    Int                          @default(0) @map("whatsapp_reminder_count")
   whatsappReminderAt       DateTime?                    @map("whatsapp_reminder_at")
+  /// Parrainage : code à partager ; l'entreprise qui l'a fait venir ; mois offert au parrain (une seule fois par filleul).
+  referralCode             String?                      @unique @map("referral_code")
+  referredById             String?                      @map("referred_by_id")
+  referralRewardedAt       DateTime?                    @map("referral_rewarded_at")
+  /// Jours offerts au parrain en attente : ajoutés à son prochain abonnement payé.
+  referralCreditDays       Int                          @default(0) @map("referral_credit_days")
+  referredBy               Organization?                @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals                Organization[]               @relation("Referrals")
 
   @@map("organizations")
 }
@@ -287,6 +296,8 @@ model SignupVerification {
   name           String
   companyName    String    @map("company_name")
   whatsappNumber String?   @map("whatsapp_number")
+  /// Code de parrainage saisi à l'inscription (appliqué quand l'entreprise est créée).
+  referralCode   String?   @map("referral_code")
   passwordHash   String    @map("password_hash")
   codeHash       String    @map("code_hash")
   expiresAt      DateTime  @map("expires_at")
@@ -748,6 +759,8 @@ model OrderSettings {
   enabled         Boolean  @default(false)
   /// Messages WhatsApp automatiques au client : commande confirmée, en route, livrée.
   customerUpdates Boolean  @default(true) @map("customer_updates")
+  /// Après la livraison, le client est invité à noter sa commande de 1 à 5.
+  reviewRequests  Boolean  @default(true) @map("review_requests")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -778,11 +791,13 @@ model Order {
   courierId       String?           @map("courier_id")
   shippedAt       DateTime?         @map("shipped_at")
   deliveredAt     DateTime?         @map("delivered_at")
+  reviewRequestedAt DateTime?       @map("review_requested_at")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   courier      Courier?     @relation(fields: [courierId], references: [id], onDelete: SetNull)
+  review       Review?
 
   @@index([organizationId, createdAt])
   @@index([organizationId, contactJid])
@@ -834,6 +849,25 @@ model CustomerWinback {
   @@index([organizationId, contactJid])
   @@index([organizationId, sentAt])
   @@map("customer_winbacks")
+}
+
+/// Note laissée par un client après sa livraison (1 à 5), affichée sur la boutique sauf si le commerçant la masque.
+model Review {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  orderId        String   @unique @map("order_id")
+  contactJid     String?  @map("contact_jid")
+  customerName   String   @map("customer_name")
+  rating         Int
+  comment        String?
+  hidden         Boolean  @default(false)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@map("reviews")
 }
 
 /// Livreur de l'entreprise : on lui confie les commandes « en route ».

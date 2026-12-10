@@ -29,11 +29,13 @@ export type AggregateOrganization = {
 export type OrganizationAvgAggregateOutputType = {
   freeAiResponsesRemaining: number | null
   whatsappReminderCount: number | null
+  referralCreditDays: number | null
 }
 
 export type OrganizationSumAggregateOutputType = {
   freeAiResponsesRemaining: number | null
   whatsappReminderCount: number | null
+  referralCreditDays: number | null
 }
 
 export type OrganizationMinAggregateOutputType = {
@@ -50,6 +52,10 @@ export type OrganizationMinAggregateOutputType = {
   whatsappNumber: string | null
   whatsappReminderCount: number | null
   whatsappReminderAt: Date | null
+  referralCode: string | null
+  referredById: string | null
+  referralRewardedAt: Date | null
+  referralCreditDays: number | null
 }
 
 export type OrganizationMaxAggregateOutputType = {
@@ -66,6 +72,10 @@ export type OrganizationMaxAggregateOutputType = {
   whatsappNumber: string | null
   whatsappReminderCount: number | null
   whatsappReminderAt: Date | null
+  referralCode: string | null
+  referredById: string | null
+  referralRewardedAt: Date | null
+  referralCreditDays: number | null
 }
 
 export type OrganizationCountAggregateOutputType = {
@@ -82,6 +92,10 @@ export type OrganizationCountAggregateOutputType = {
   whatsappNumber: number
   whatsappReminderCount: number
   whatsappReminderAt: number
+  referralCode: number
+  referredById: number
+  referralRewardedAt: number
+  referralCreditDays: number
   _all: number
 }
 
@@ -89,11 +103,13 @@ export type OrganizationCountAggregateOutputType = {
 export type OrganizationAvgAggregateInputType = {
   freeAiResponsesRemaining?: true
   whatsappReminderCount?: true
+  referralCreditDays?: true
 }
 
 export type OrganizationSumAggregateInputType = {
   freeAiResponsesRemaining?: true
   whatsappReminderCount?: true
+  referralCreditDays?: true
 }
 
 export type OrganizationMinAggregateInputType = {
@@ -110,6 +126,10 @@ export type OrganizationMinAggregateInputType = {
   whatsappNumber?: true
   whatsappReminderCount?: true
   whatsappReminderAt?: true
+  referralCode?: true
+  referredById?: true
+  referralRewardedAt?: true
+  referralCreditDays?: true
 }
 
 export type OrganizationMaxAggregateInputType = {
@@ -126,6 +146,10 @@ export type OrganizationMaxAggregateInputType = {
   whatsappNumber?: true
   whatsappReminderCount?: true
   whatsappReminderAt?: true
+  referralCode?: true
+  referredById?: true
+  referralRewardedAt?: true
+  referralCreditDays?: true
 }
 
 export type OrganizationCountAggregateInputType = {
@@ -142,6 +166,10 @@ export type OrganizationCountAggregateInputType = {
   whatsappNumber?: true
   whatsappReminderCount?: true
   whatsappReminderAt?: true
+  referralCode?: true
+  referredById?: true
+  referralRewardedAt?: true
+  referralCreditDays?: true
   _all?: true
 }
 
@@ -245,6 +273,10 @@ export type OrganizationGroupByOutputType = {
   whatsappNumber: string | null
   whatsappReminderCount: number
   whatsappReminderAt: Date | null
+  referralCode: string | null
+  referredById: string | null
+  referralRewardedAt: Date | null
+  referralCreditDays: number
   _count: OrganizationCountAggregateOutputType | null
   _avg: OrganizationAvgAggregateOutputType | null
   _sum: OrganizationSumAggregateOutputType | null
@@ -284,6 +316,10 @@ export type OrganizationWhereInput = {
   whatsappNumber?: Prisma.StringNullableFilter<"Organization"> | string | null
   whatsappReminderCount?: Prisma.IntFilter<"Organization"> | number
   whatsappReminderAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referralCode?: Prisma.StringNullableFilter<"Organization"> | string | null
+  referredById?: Prisma.StringNullableFilter<"Organization"> | string | null
+  referralRewardedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referralCreditDays?: Prisma.IntFilter<"Organization"> | number
   users?: Prisma.UserListRelationFilter
   whatsappAccounts?: Prisma.WhatsAppAccountListRelationFilter
   contacts?: Prisma.ContactListRelationFilter
@@ -302,6 +338,7 @@ export type OrganizationWhereInput = {
   loyaltySettings?: Prisma.XOR<Prisma.LoyaltySettingsNullableScalarRelationFilter, Prisma.LoyaltySettingsWhereInput> | null
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionListRelationFilter
   customerWinbacks?: Prisma.CustomerWinbackListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   aiCorrections?: Prisma.AiCorrectionListRelationFilter
   managerNumbers?: Prisma.ManagerNumberListRelationFilter
@@ -317,6 +354,8 @@ export type OrganizationWhereInput = {
   broadcasts?: Prisma.BroadcastListRelationFilter
   billingPayments?: Prisma.BillingPaymentListRelationFilter
   billingSubscription?: Prisma.XOR<Prisma.BillingSubscriptionNullableScalarRelationFilter, Prisma.BillingSubscriptionWhereInput> | null
+  referredBy?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  referrals?: Prisma.OrganizationListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -333,6 +372,10 @@ export type OrganizationOrderByWithRelationInput = {
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
   whatsappReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  referredById?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralRewardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
   whatsappAccounts?: Prisma.WhatsAppAccountOrderByRelationAggregateInput
   contacts?: Prisma.ContactOrderByRelationAggregateInput
@@ -351,6 +394,7 @@ export type OrganizationOrderByWithRelationInput = {
   loyaltySettings?: Prisma.LoyaltySettingsOrderByWithRelationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionOrderByRelationAggregateInput
   customerWinbacks?: Prisma.CustomerWinbackOrderByRelationAggregateInput
+  reviews?: Prisma.ReviewOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   aiCorrections?: Prisma.AiCorrectionOrderByRelationAggregateInput
   managerNumbers?: Prisma.ManagerNumberOrderByRelationAggregateInput
@@ -366,10 +410,13 @@ export type OrganizationOrderByWithRelationInput = {
   broadcasts?: Prisma.BroadcastOrderByRelationAggregateInput
   billingPayments?: Prisma.BillingPaymentOrderByRelationAggregateInput
   billingSubscription?: Prisma.BillingSubscriptionOrderByWithRelationInput
+  referredBy?: Prisma.OrganizationOrderByWithRelationInput
+  referrals?: Prisma.OrganizationOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  referralCode?: string
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
@@ -385,6 +432,9 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   whatsappNumber?: Prisma.StringNullableFilter<"Organization"> | string | null
   whatsappReminderCount?: Prisma.IntFilter<"Organization"> | number
   whatsappReminderAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referredById?: Prisma.StringNullableFilter<"Organization"> | string | null
+  referralRewardedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referralCreditDays?: Prisma.IntFilter<"Organization"> | number
   users?: Prisma.UserListRelationFilter
   whatsappAccounts?: Prisma.WhatsAppAccountListRelationFilter
   contacts?: Prisma.ContactListRelationFilter
@@ -403,6 +453,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   loyaltySettings?: Prisma.XOR<Prisma.LoyaltySettingsNullableScalarRelationFilter, Prisma.LoyaltySettingsWhereInput> | null
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionListRelationFilter
   customerWinbacks?: Prisma.CustomerWinbackListRelationFilter
+  reviews?: Prisma.ReviewListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   aiCorrections?: Prisma.AiCorrectionListRelationFilter
   managerNumbers?: Prisma.ManagerNumberListRelationFilter
@@ -418,7 +469,9 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   broadcasts?: Prisma.BroadcastListRelationFilter
   billingPayments?: Prisma.BillingPaymentListRelationFilter
   billingSubscription?: Prisma.XOR<Prisma.BillingSubscriptionNullableScalarRelationFilter, Prisma.BillingSubscriptionWhereInput> | null
-}, "id">
+  referredBy?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  referrals?: Prisma.OrganizationListRelationFilter
+}, "id" | "referralCode">
 
 export type OrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -434,6 +487,10 @@ export type OrganizationOrderByWithAggregationInput = {
   whatsappNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
   whatsappReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  referredById?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralRewardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
   _avg?: Prisma.OrganizationAvgOrderByAggregateInput
   _max?: Prisma.OrganizationMaxOrderByAggregateInput
@@ -458,6 +515,10 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   whatsappNumber?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   whatsappReminderCount?: Prisma.IntWithAggregatesFilter<"Organization"> | number
   whatsappReminderAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Organization"> | Date | string | null
+  referralCode?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  referredById?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  referralRewardedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Organization"> | Date | string | null
+  referralCreditDays?: Prisma.IntWithAggregatesFilter<"Organization"> | number
 }
 
 export type OrganizationCreateInput = {
@@ -474,6 +535,9 @@ export type OrganizationCreateInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -492,6 +556,7 @@ export type OrganizationCreateInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -507,6 +572,8 @@ export type OrganizationCreateInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -523,6 +590,10 @@ export type OrganizationUncheckedCreateInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -541,6 +612,7 @@ export type OrganizationUncheckedCreateInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -556,6 +628,7 @@ export type OrganizationUncheckedCreateInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUpdateInput = {
@@ -572,6 +645,9 @@ export type OrganizationUpdateInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -590,6 +666,7 @@ export type OrganizationUpdateInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -605,6 +682,8 @@ export type OrganizationUpdateInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -621,6 +700,10 @@ export type OrganizationUncheckedUpdateInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -639,6 +722,7 @@ export type OrganizationUncheckedUpdateInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -654,6 +738,7 @@ export type OrganizationUncheckedUpdateInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -670,6 +755,10 @@ export type OrganizationCreateManyInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
 }
 
 export type OrganizationUpdateManyMutationInput = {
@@ -686,6 +775,9 @@ export type OrganizationUpdateManyMutationInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type OrganizationUncheckedUpdateManyInput = {
@@ -702,6 +794,25 @@ export type OrganizationUncheckedUpdateManyInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type OrganizationNullableScalarRelationFilter = {
+  is?: Prisma.OrganizationWhereInput | null
+  isNot?: Prisma.OrganizationWhereInput | null
+}
+
+export type OrganizationListRelationFilter = {
+  every?: Prisma.OrganizationWhereInput
+  some?: Prisma.OrganizationWhereInput
+  none?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type OrganizationCountOrderByAggregateInput = {
@@ -718,11 +829,16 @@ export type OrganizationCountOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
   whatsappReminderAt?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
+  referredById?: Prisma.SortOrder
+  referralRewardedAt?: Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
 }
 
 export type OrganizationAvgOrderByAggregateInput = {
   freeAiResponsesRemaining?: Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
 }
 
 export type OrganizationMaxOrderByAggregateInput = {
@@ -739,6 +855,10 @@ export type OrganizationMaxOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
   whatsappReminderAt?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
+  referredById?: Prisma.SortOrder
+  referralRewardedAt?: Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
 }
 
 export type OrganizationMinOrderByAggregateInput = {
@@ -755,16 +875,41 @@ export type OrganizationMinOrderByAggregateInput = {
   whatsappNumber?: Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
   whatsappReminderAt?: Prisma.SortOrder
+  referralCode?: Prisma.SortOrder
+  referredById?: Prisma.SortOrder
+  referralRewardedAt?: Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
 }
 
 export type OrganizationSumOrderByAggregateInput = {
   freeAiResponsesRemaining?: Prisma.SortOrder
   whatsappReminderCount?: Prisma.SortOrder
+  referralCreditDays?: Prisma.SortOrder
 }
 
 export type OrganizationScalarRelationFilter = {
   is?: Prisma.OrganizationWhereInput
   isNot?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationCreateNestedOneWithoutReferralsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferralsInput, Prisma.OrganizationUncheckedCreateWithoutReferralsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferralsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationCreateNestedManyWithoutReferredByInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput> | Prisma.OrganizationCreateWithoutReferredByInput[] | Prisma.OrganizationUncheckedCreateWithoutReferredByInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferredByInput | Prisma.OrganizationCreateOrConnectWithoutReferredByInput[]
+  createMany?: Prisma.OrganizationCreateManyReferredByInputEnvelope
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+}
+
+export type OrganizationUncheckedCreateNestedManyWithoutReferredByInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput> | Prisma.OrganizationCreateWithoutReferredByInput[] | Prisma.OrganizationUncheckedCreateWithoutReferredByInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferredByInput | Prisma.OrganizationCreateOrConnectWithoutReferredByInput[]
+  createMany?: Prisma.OrganizationCreateManyReferredByInputEnvelope
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -793,6 +938,44 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type OrganizationUpdateOneWithoutReferralsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferralsInput, Prisma.OrganizationUncheckedCreateWithoutReferralsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferralsInput
+  upsert?: Prisma.OrganizationUpsertWithoutReferralsInput
+  disconnect?: Prisma.OrganizationWhereInput | boolean
+  delete?: Prisma.OrganizationWhereInput | boolean
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutReferralsInput, Prisma.OrganizationUpdateWithoutReferralsInput>, Prisma.OrganizationUncheckedUpdateWithoutReferralsInput>
+}
+
+export type OrganizationUpdateManyWithoutReferredByNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput> | Prisma.OrganizationCreateWithoutReferredByInput[] | Prisma.OrganizationUncheckedCreateWithoutReferredByInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferredByInput | Prisma.OrganizationCreateOrConnectWithoutReferredByInput[]
+  upsert?: Prisma.OrganizationUpsertWithWhereUniqueWithoutReferredByInput | Prisma.OrganizationUpsertWithWhereUniqueWithoutReferredByInput[]
+  createMany?: Prisma.OrganizationCreateManyReferredByInputEnvelope
+  set?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  disconnect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  delete?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  update?: Prisma.OrganizationUpdateWithWhereUniqueWithoutReferredByInput | Prisma.OrganizationUpdateWithWhereUniqueWithoutReferredByInput[]
+  updateMany?: Prisma.OrganizationUpdateManyWithWhereWithoutReferredByInput | Prisma.OrganizationUpdateManyWithWhereWithoutReferredByInput[]
+  deleteMany?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+}
+
+export type OrganizationUncheckedUpdateManyWithoutReferredByNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput> | Prisma.OrganizationCreateWithoutReferredByInput[] | Prisma.OrganizationUncheckedCreateWithoutReferredByInput[]
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReferredByInput | Prisma.OrganizationCreateOrConnectWithoutReferredByInput[]
+  upsert?: Prisma.OrganizationUpsertWithWhereUniqueWithoutReferredByInput | Prisma.OrganizationUpsertWithWhereUniqueWithoutReferredByInput[]
+  createMany?: Prisma.OrganizationCreateManyReferredByInputEnvelope
+  set?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  disconnect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  delete?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  connect?: Prisma.OrganizationWhereUniqueInput | Prisma.OrganizationWhereUniqueInput[]
+  update?: Prisma.OrganizationUpdateWithWhereUniqueWithoutReferredByInput | Prisma.OrganizationUpdateWithWhereUniqueWithoutReferredByInput[]
+  updateMany?: Prisma.OrganizationUpdateManyWithWhereWithoutReferredByInput | Prisma.OrganizationUpdateManyWithWhereWithoutReferredByInput[]
+  deleteMany?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
 }
 
 export type OrganizationCreateNestedOneWithoutAiSettingsInput = {
@@ -1117,6 +1300,20 @@ export type OrganizationUpdateOneRequiredWithoutCustomerWinbacksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCustomerWinbacksInput, Prisma.OrganizationUpdateWithoutCustomerWinbacksInput>, Prisma.OrganizationUncheckedUpdateWithoutCustomerWinbacksInput>
 }
 
+export type OrganizationCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReviewsInput, Prisma.OrganizationUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReviewsInput, Prisma.OrganizationUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.OrganizationUpsertWithoutReviewsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutReviewsInput, Prisma.OrganizationUpdateWithoutReviewsInput>, Prisma.OrganizationUncheckedUpdateWithoutReviewsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutCouriersInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCouriersInput, Prisma.OrganizationUncheckedCreateWithoutCouriersInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCouriersInput
@@ -1257,6 +1454,395 @@ export type OrganizationUpdateOneRequiredWithoutCreditSettingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditSettingsInput, Prisma.OrganizationUpdateWithoutCreditSettingsInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditSettingsInput>
 }
 
+export type OrganizationCreateWithoutReferralsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+}
+
+export type OrganizationUncheckedCreateWithoutReferralsInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutReferralsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReferralsInput, Prisma.OrganizationUncheckedCreateWithoutReferralsInput>
+}
+
+export type OrganizationCreateWithoutReferredByInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
+}
+
+export type OrganizationUncheckedCreateWithoutReferredByInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
+}
+
+export type OrganizationCreateOrConnectWithoutReferredByInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput>
+}
+
+export type OrganizationCreateManyReferredByInputEnvelope = {
+  data: Prisma.OrganizationCreateManyReferredByInput | Prisma.OrganizationCreateManyReferredByInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrganizationUpsertWithoutReferralsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutReferralsInput, Prisma.OrganizationUncheckedUpdateWithoutReferralsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReferralsInput, Prisma.OrganizationUncheckedCreateWithoutReferralsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutReferralsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutReferralsInput, Prisma.OrganizationUncheckedUpdateWithoutReferralsInput>
+}
+
+export type OrganizationUpdateWithoutReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUpsertWithWhereUniqueWithoutReferredByInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutReferredByInput, Prisma.OrganizationUncheckedUpdateWithoutReferredByInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReferredByInput, Prisma.OrganizationUncheckedCreateWithoutReferredByInput>
+}
+
+export type OrganizationUpdateWithWhereUniqueWithoutReferredByInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutReferredByInput, Prisma.OrganizationUncheckedUpdateWithoutReferredByInput>
+}
+
+export type OrganizationUpdateManyWithWhereWithoutReferredByInput = {
+  where: Prisma.OrganizationScalarWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateManyMutationInput, Prisma.OrganizationUncheckedUpdateManyWithoutReferredByInput>
+}
+
+export type OrganizationScalarWhereInput = {
+  AND?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+  OR?: Prisma.OrganizationScalarWhereInput[]
+  NOT?: Prisma.OrganizationScalarWhereInput | Prisma.OrganizationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Organization"> | string
+  name?: Prisma.StringFilter<"Organization"> | string
+  createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFilter<"Organization"> | number
+  trialUpgradeEmailSentAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  quotaNoticeAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  platformSuspended?: Prisma.BoolFilter<"Organization"> | boolean
+  suspensionReason?: Prisma.StringNullableFilter<"Organization"> | string | null
+  suspendedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  whatsappNumber?: Prisma.StringNullableFilter<"Organization"> | string | null
+  whatsappReminderCount?: Prisma.IntFilter<"Organization"> | number
+  whatsappReminderAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referralCode?: Prisma.StringNullableFilter<"Organization"> | string | null
+  referredById?: Prisma.StringNullableFilter<"Organization"> | string | null
+  referralRewardedAt?: Prisma.DateTimeNullableFilter<"Organization"> | Date | string | null
+  referralCreditDays?: Prisma.IntFilter<"Organization"> | number
+}
+
 export type OrganizationCreateWithoutAiSettingsInput = {
   id?: string
   name: string
@@ -1271,6 +1857,9 @@ export type OrganizationCreateWithoutAiSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -1288,6 +1877,7 @@ export type OrganizationCreateWithoutAiSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -1303,6 +1893,8 @@ export type OrganizationCreateWithoutAiSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutAiSettingsInput = {
@@ -1319,6 +1911,10 @@ export type OrganizationUncheckedCreateWithoutAiSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1336,6 +1932,7 @@ export type OrganizationUncheckedCreateWithoutAiSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1351,6 +1948,7 @@ export type OrganizationUncheckedCreateWithoutAiSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutAiSettingsInput = {
@@ -1383,6 +1981,9 @@ export type OrganizationUpdateWithoutAiSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -1400,6 +2001,7 @@ export type OrganizationUpdateWithoutAiSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -1415,6 +2017,8 @@ export type OrganizationUpdateWithoutAiSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAiSettingsInput = {
@@ -1431,6 +2035,10 @@ export type OrganizationUncheckedUpdateWithoutAiSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1448,6 +2056,7 @@ export type OrganizationUncheckedUpdateWithoutAiSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1463,6 +2072,7 @@ export type OrganizationUncheckedUpdateWithoutAiSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutProductsInput = {
@@ -1479,6 +2089,9 @@ export type OrganizationCreateWithoutProductsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -1496,6 +2109,7 @@ export type OrganizationCreateWithoutProductsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -1511,6 +2125,8 @@ export type OrganizationCreateWithoutProductsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutProductsInput = {
@@ -1527,6 +2143,10 @@ export type OrganizationUncheckedCreateWithoutProductsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1544,6 +2164,7 @@ export type OrganizationUncheckedCreateWithoutProductsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1559,6 +2180,7 @@ export type OrganizationUncheckedCreateWithoutProductsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutProductsInput = {
@@ -1591,6 +2213,9 @@ export type OrganizationUpdateWithoutProductsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -1608,6 +2233,7 @@ export type OrganizationUpdateWithoutProductsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -1623,6 +2249,8 @@ export type OrganizationUpdateWithoutProductsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProductsInput = {
@@ -1639,6 +2267,10 @@ export type OrganizationUncheckedUpdateWithoutProductsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1656,6 +2288,7 @@ export type OrganizationUncheckedUpdateWithoutProductsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1671,6 +2304,7 @@ export type OrganizationUncheckedUpdateWithoutProductsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutBillingPaymentsInput = {
@@ -1687,6 +2321,9 @@ export type OrganizationCreateWithoutBillingPaymentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -1705,6 +2342,7 @@ export type OrganizationCreateWithoutBillingPaymentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -1719,6 +2357,8 @@ export type OrganizationCreateWithoutBillingPaymentsInput = {
   shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutBillingPaymentsInput = {
@@ -1735,6 +2375,10 @@ export type OrganizationUncheckedCreateWithoutBillingPaymentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1753,6 +2397,7 @@ export type OrganizationUncheckedCreateWithoutBillingPaymentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1767,6 +2412,7 @@ export type OrganizationUncheckedCreateWithoutBillingPaymentsInput = {
   shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutBillingPaymentsInput = {
@@ -1799,6 +2445,9 @@ export type OrganizationUpdateWithoutBillingPaymentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -1817,6 +2466,7 @@ export type OrganizationUpdateWithoutBillingPaymentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -1831,6 +2481,8 @@ export type OrganizationUpdateWithoutBillingPaymentsInput = {
   shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBillingPaymentsInput = {
@@ -1847,6 +2499,10 @@ export type OrganizationUncheckedUpdateWithoutBillingPaymentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1865,6 +2521,7 @@ export type OrganizationUncheckedUpdateWithoutBillingPaymentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1879,6 +2536,7 @@ export type OrganizationUncheckedUpdateWithoutBillingPaymentsInput = {
   shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutBillingSubscriptionInput = {
@@ -1895,6 +2553,9 @@ export type OrganizationCreateWithoutBillingSubscriptionInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -1913,6 +2574,7 @@ export type OrganizationCreateWithoutBillingSubscriptionInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -1927,6 +2589,8 @@ export type OrganizationCreateWithoutBillingSubscriptionInput = {
   shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutBillingSubscriptionInput = {
@@ -1943,6 +2607,10 @@ export type OrganizationUncheckedCreateWithoutBillingSubscriptionInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1961,6 +2629,7 @@ export type OrganizationUncheckedCreateWithoutBillingSubscriptionInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1975,6 +2644,7 @@ export type OrganizationUncheckedCreateWithoutBillingSubscriptionInput = {
   shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutBillingSubscriptionInput = {
@@ -2007,6 +2677,9 @@ export type OrganizationUpdateWithoutBillingSubscriptionInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -2025,6 +2698,7 @@ export type OrganizationUpdateWithoutBillingSubscriptionInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -2039,6 +2713,8 @@ export type OrganizationUpdateWithoutBillingSubscriptionInput = {
   shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBillingSubscriptionInput = {
@@ -2055,6 +2731,10 @@ export type OrganizationUncheckedUpdateWithoutBillingSubscriptionInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2073,6 +2753,7 @@ export type OrganizationUncheckedUpdateWithoutBillingSubscriptionInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2087,6 +2768,7 @@ export type OrganizationUncheckedUpdateWithoutBillingSubscriptionInput = {
   shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutUsersInput = {
@@ -2103,6 +2785,9 @@ export type OrganizationCreateWithoutUsersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
@@ -2120,6 +2805,7 @@ export type OrganizationCreateWithoutUsersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -2135,6 +2821,8 @@ export type OrganizationCreateWithoutUsersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutUsersInput = {
@@ -2151,6 +2839,10 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2168,6 +2860,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2183,6 +2876,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutUsersInput = {
@@ -2215,6 +2909,9 @@ export type OrganizationUpdateWithoutUsersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
@@ -2232,6 +2929,7 @@ export type OrganizationUpdateWithoutUsersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -2247,6 +2945,8 @@ export type OrganizationUpdateWithoutUsersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutUsersInput = {
@@ -2263,6 +2963,10 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2280,6 +2984,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2295,6 +3000,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutWhatsappAccountsInput = {
@@ -2311,6 +3017,9 @@ export type OrganizationCreateWithoutWhatsappAccountsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
@@ -2328,6 +3037,7 @@ export type OrganizationCreateWithoutWhatsappAccountsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -2343,6 +3053,8 @@ export type OrganizationCreateWithoutWhatsappAccountsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutWhatsappAccountsInput = {
@@ -2359,6 +3071,10 @@ export type OrganizationUncheckedCreateWithoutWhatsappAccountsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2376,6 +3092,7 @@ export type OrganizationUncheckedCreateWithoutWhatsappAccountsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2391,6 +3108,7 @@ export type OrganizationUncheckedCreateWithoutWhatsappAccountsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutWhatsappAccountsInput = {
@@ -2423,6 +3141,9 @@ export type OrganizationUpdateWithoutWhatsappAccountsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
@@ -2440,6 +3161,7 @@ export type OrganizationUpdateWithoutWhatsappAccountsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -2455,6 +3177,8 @@ export type OrganizationUpdateWithoutWhatsappAccountsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutWhatsappAccountsInput = {
@@ -2471,6 +3195,10 @@ export type OrganizationUncheckedUpdateWithoutWhatsappAccountsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2488,6 +3216,7 @@ export type OrganizationUncheckedUpdateWithoutWhatsappAccountsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2503,6 +3232,7 @@ export type OrganizationUncheckedUpdateWithoutWhatsappAccountsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutContactsInput = {
@@ -2519,6 +3249,9 @@ export type OrganizationCreateWithoutContactsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
@@ -2536,6 +3269,7 @@ export type OrganizationCreateWithoutContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -2551,6 +3285,8 @@ export type OrganizationCreateWithoutContactsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutContactsInput = {
@@ -2567,6 +3303,10 @@ export type OrganizationUncheckedCreateWithoutContactsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2584,6 +3324,7 @@ export type OrganizationUncheckedCreateWithoutContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2599,6 +3340,7 @@ export type OrganizationUncheckedCreateWithoutContactsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutContactsInput = {
@@ -2631,6 +3373,9 @@ export type OrganizationUpdateWithoutContactsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
@@ -2648,6 +3393,7 @@ export type OrganizationUpdateWithoutContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -2663,6 +3409,8 @@ export type OrganizationUpdateWithoutContactsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutContactsInput = {
@@ -2679,6 +3427,10 @@ export type OrganizationUncheckedUpdateWithoutContactsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2696,6 +3448,7 @@ export type OrganizationUncheckedUpdateWithoutContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2711,6 +3464,7 @@ export type OrganizationUncheckedUpdateWithoutContactsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutIgnoredContactsInput = {
@@ -2727,6 +3481,9 @@ export type OrganizationCreateWithoutIgnoredContactsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -2744,6 +3501,7 @@ export type OrganizationCreateWithoutIgnoredContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -2759,6 +3517,8 @@ export type OrganizationCreateWithoutIgnoredContactsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutIgnoredContactsInput = {
@@ -2775,6 +3535,10 @@ export type OrganizationUncheckedCreateWithoutIgnoredContactsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2792,6 +3556,7 @@ export type OrganizationUncheckedCreateWithoutIgnoredContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2807,6 +3572,7 @@ export type OrganizationUncheckedCreateWithoutIgnoredContactsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutIgnoredContactsInput = {
@@ -2839,6 +3605,9 @@ export type OrganizationUpdateWithoutIgnoredContactsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -2856,6 +3625,7 @@ export type OrganizationUpdateWithoutIgnoredContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -2871,6 +3641,8 @@ export type OrganizationUpdateWithoutIgnoredContactsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutIgnoredContactsInput = {
@@ -2887,6 +3659,10 @@ export type OrganizationUncheckedUpdateWithoutIgnoredContactsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2904,6 +3680,7 @@ export type OrganizationUncheckedUpdateWithoutIgnoredContactsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2919,6 +3696,7 @@ export type OrganizationUncheckedUpdateWithoutIgnoredContactsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutConversationsInput = {
@@ -2935,6 +3713,9 @@ export type OrganizationCreateWithoutConversationsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -2952,6 +3733,7 @@ export type OrganizationCreateWithoutConversationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -2967,6 +3749,8 @@ export type OrganizationCreateWithoutConversationsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutConversationsInput = {
@@ -2983,6 +3767,10 @@ export type OrganizationUncheckedCreateWithoutConversationsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3000,6 +3788,7 @@ export type OrganizationUncheckedCreateWithoutConversationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3015,6 +3804,7 @@ export type OrganizationUncheckedCreateWithoutConversationsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutConversationsInput = {
@@ -3047,6 +3837,9 @@ export type OrganizationUpdateWithoutConversationsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -3064,6 +3857,7 @@ export type OrganizationUpdateWithoutConversationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -3079,6 +3873,8 @@ export type OrganizationUpdateWithoutConversationsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutConversationsInput = {
@@ -3095,6 +3891,10 @@ export type OrganizationUncheckedUpdateWithoutConversationsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3112,6 +3912,7 @@ export type OrganizationUncheckedUpdateWithoutConversationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3127,6 +3928,7 @@ export type OrganizationUncheckedUpdateWithoutConversationsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutShopSettingsInput = {
@@ -3143,6 +3945,9 @@ export type OrganizationCreateWithoutShopSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -3161,6 +3966,7 @@ export type OrganizationCreateWithoutShopSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -3175,6 +3981,8 @@ export type OrganizationCreateWithoutShopSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutShopSettingsInput = {
@@ -3191,6 +3999,10 @@ export type OrganizationUncheckedCreateWithoutShopSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3209,6 +4021,7 @@ export type OrganizationUncheckedCreateWithoutShopSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3223,6 +4036,7 @@ export type OrganizationUncheckedCreateWithoutShopSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutShopSettingsInput = {
@@ -3255,6 +4069,9 @@ export type OrganizationUpdateWithoutShopSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -3273,6 +4090,7 @@ export type OrganizationUpdateWithoutShopSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -3287,6 +4105,8 @@ export type OrganizationUpdateWithoutShopSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutShopSettingsInput = {
@@ -3303,6 +4123,10 @@ export type OrganizationUncheckedUpdateWithoutShopSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3321,6 +4145,7 @@ export type OrganizationUncheckedUpdateWithoutShopSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3335,6 +4160,7 @@ export type OrganizationUncheckedUpdateWithoutShopSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutShopCartsInput = {
@@ -3351,6 +4177,9 @@ export type OrganizationCreateWithoutShopCartsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -3369,6 +4198,7 @@ export type OrganizationCreateWithoutShopCartsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -3383,6 +4213,8 @@ export type OrganizationCreateWithoutShopCartsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutShopCartsInput = {
@@ -3399,6 +4231,10 @@ export type OrganizationUncheckedCreateWithoutShopCartsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3417,6 +4253,7 @@ export type OrganizationUncheckedCreateWithoutShopCartsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3431,6 +4268,7 @@ export type OrganizationUncheckedCreateWithoutShopCartsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutShopCartsInput = {
@@ -3463,6 +4301,9 @@ export type OrganizationUpdateWithoutShopCartsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -3481,6 +4322,7 @@ export type OrganizationUpdateWithoutShopCartsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -3495,6 +4337,8 @@ export type OrganizationUpdateWithoutShopCartsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutShopCartsInput = {
@@ -3511,6 +4355,10 @@ export type OrganizationUncheckedUpdateWithoutShopCartsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3529,6 +4377,7 @@ export type OrganizationUncheckedUpdateWithoutShopCartsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3543,6 +4392,7 @@ export type OrganizationUncheckedUpdateWithoutShopCartsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutVoiceNoteUsageInput = {
@@ -3559,6 +4409,9 @@ export type OrganizationCreateWithoutVoiceNoteUsageInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -3577,6 +4430,7 @@ export type OrganizationCreateWithoutVoiceNoteUsageInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -3591,6 +4445,8 @@ export type OrganizationCreateWithoutVoiceNoteUsageInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutVoiceNoteUsageInput = {
@@ -3607,6 +4463,10 @@ export type OrganizationUncheckedCreateWithoutVoiceNoteUsageInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3625,6 +4485,7 @@ export type OrganizationUncheckedCreateWithoutVoiceNoteUsageInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3639,6 +4500,7 @@ export type OrganizationUncheckedCreateWithoutVoiceNoteUsageInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutVoiceNoteUsageInput = {
@@ -3671,6 +4533,9 @@ export type OrganizationUpdateWithoutVoiceNoteUsageInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -3689,6 +4554,7 @@ export type OrganizationUpdateWithoutVoiceNoteUsageInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -3703,6 +4569,8 @@ export type OrganizationUpdateWithoutVoiceNoteUsageInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutVoiceNoteUsageInput = {
@@ -3719,6 +4587,10 @@ export type OrganizationUncheckedUpdateWithoutVoiceNoteUsageInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3737,6 +4609,7 @@ export type OrganizationUncheckedUpdateWithoutVoiceNoteUsageInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3751,6 +4624,7 @@ export type OrganizationUncheckedUpdateWithoutVoiceNoteUsageInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutLocationsInput = {
@@ -3767,6 +4641,9 @@ export type OrganizationCreateWithoutLocationsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -3784,6 +4661,7 @@ export type OrganizationCreateWithoutLocationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -3799,6 +4677,8 @@ export type OrganizationCreateWithoutLocationsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutLocationsInput = {
@@ -3815,6 +4695,10 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3832,6 +4716,7 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3847,6 +4732,7 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutLocationsInput = {
@@ -3879,6 +4765,9 @@ export type OrganizationUpdateWithoutLocationsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -3896,6 +4785,7 @@ export type OrganizationUpdateWithoutLocationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -3911,6 +4801,8 @@ export type OrganizationUpdateWithoutLocationsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLocationsInput = {
@@ -3927,6 +4819,10 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3944,6 +4840,7 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3959,6 +4856,7 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutResponsibleAgentsInput = {
@@ -3975,6 +4873,9 @@ export type OrganizationCreateWithoutResponsibleAgentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -3992,6 +4893,7 @@ export type OrganizationCreateWithoutResponsibleAgentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -4007,6 +4909,8 @@ export type OrganizationCreateWithoutResponsibleAgentsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutResponsibleAgentsInput = {
@@ -4023,6 +4927,10 @@ export type OrganizationUncheckedCreateWithoutResponsibleAgentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4040,6 +4948,7 @@ export type OrganizationUncheckedCreateWithoutResponsibleAgentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4055,6 +4964,7 @@ export type OrganizationUncheckedCreateWithoutResponsibleAgentsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutResponsibleAgentsInput = {
@@ -4087,6 +4997,9 @@ export type OrganizationUpdateWithoutResponsibleAgentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -4104,6 +5017,7 @@ export type OrganizationUpdateWithoutResponsibleAgentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -4119,6 +5033,8 @@ export type OrganizationUpdateWithoutResponsibleAgentsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutResponsibleAgentsInput = {
@@ -4135,6 +5051,10 @@ export type OrganizationUncheckedUpdateWithoutResponsibleAgentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4152,6 +5072,7 @@ export type OrganizationUncheckedUpdateWithoutResponsibleAgentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4167,6 +5088,7 @@ export type OrganizationUncheckedUpdateWithoutResponsibleAgentsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutRoutingSettingsInput = {
@@ -4183,6 +5105,9 @@ export type OrganizationCreateWithoutRoutingSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -4200,6 +5125,7 @@ export type OrganizationCreateWithoutRoutingSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -4215,6 +5141,8 @@ export type OrganizationCreateWithoutRoutingSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutRoutingSettingsInput = {
@@ -4231,6 +5159,10 @@ export type OrganizationUncheckedCreateWithoutRoutingSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4248,6 +5180,7 @@ export type OrganizationUncheckedCreateWithoutRoutingSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4263,6 +5196,7 @@ export type OrganizationUncheckedCreateWithoutRoutingSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutRoutingSettingsInput = {
@@ -4295,6 +5229,9 @@ export type OrganizationUpdateWithoutRoutingSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -4312,6 +5249,7 @@ export type OrganizationUpdateWithoutRoutingSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -4327,6 +5265,8 @@ export type OrganizationUpdateWithoutRoutingSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRoutingSettingsInput = {
@@ -4343,6 +5283,10 @@ export type OrganizationUncheckedUpdateWithoutRoutingSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4360,6 +5304,7 @@ export type OrganizationUncheckedUpdateWithoutRoutingSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4375,6 +5320,7 @@ export type OrganizationUncheckedUpdateWithoutRoutingSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutProspectLeadsInput = {
@@ -4391,6 +5337,9 @@ export type OrganizationCreateWithoutProspectLeadsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -4408,6 +5357,7 @@ export type OrganizationCreateWithoutProspectLeadsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -4423,6 +5373,8 @@ export type OrganizationCreateWithoutProspectLeadsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutProspectLeadsInput = {
@@ -4439,6 +5391,10 @@ export type OrganizationUncheckedCreateWithoutProspectLeadsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4456,6 +5412,7 @@ export type OrganizationUncheckedCreateWithoutProspectLeadsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4471,6 +5428,7 @@ export type OrganizationUncheckedCreateWithoutProspectLeadsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutProspectLeadsInput = {
@@ -4503,6 +5461,9 @@ export type OrganizationUpdateWithoutProspectLeadsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -4520,6 +5481,7 @@ export type OrganizationUpdateWithoutProspectLeadsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -4535,6 +5497,8 @@ export type OrganizationUpdateWithoutProspectLeadsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProspectLeadsInput = {
@@ -4551,6 +5515,10 @@ export type OrganizationUncheckedUpdateWithoutProspectLeadsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4568,6 +5536,7 @@ export type OrganizationUncheckedUpdateWithoutProspectLeadsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4583,6 +5552,7 @@ export type OrganizationUncheckedUpdateWithoutProspectLeadsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutAppointmentSettingsInput = {
@@ -4599,6 +5569,9 @@ export type OrganizationCreateWithoutAppointmentSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -4616,6 +5589,7 @@ export type OrganizationCreateWithoutAppointmentSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -4631,6 +5605,8 @@ export type OrganizationCreateWithoutAppointmentSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutAppointmentSettingsInput = {
@@ -4647,6 +5623,10 @@ export type OrganizationUncheckedCreateWithoutAppointmentSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4664,6 +5644,7 @@ export type OrganizationUncheckedCreateWithoutAppointmentSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4679,6 +5660,7 @@ export type OrganizationUncheckedCreateWithoutAppointmentSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutAppointmentSettingsInput = {
@@ -4711,6 +5693,9 @@ export type OrganizationUpdateWithoutAppointmentSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -4728,6 +5713,7 @@ export type OrganizationUpdateWithoutAppointmentSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -4743,6 +5729,8 @@ export type OrganizationUpdateWithoutAppointmentSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAppointmentSettingsInput = {
@@ -4759,6 +5747,10 @@ export type OrganizationUncheckedUpdateWithoutAppointmentSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4776,6 +5768,7 @@ export type OrganizationUncheckedUpdateWithoutAppointmentSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4791,6 +5784,7 @@ export type OrganizationUncheckedUpdateWithoutAppointmentSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutAppointmentsInput = {
@@ -4807,6 +5801,9 @@ export type OrganizationCreateWithoutAppointmentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -4824,6 +5821,7 @@ export type OrganizationCreateWithoutAppointmentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -4839,6 +5837,8 @@ export type OrganizationCreateWithoutAppointmentsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
@@ -4855,6 +5855,10 @@ export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4872,6 +5876,7 @@ export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4887,6 +5892,7 @@ export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutAppointmentsInput = {
@@ -4919,6 +5925,9 @@ export type OrganizationUpdateWithoutAppointmentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -4936,6 +5945,7 @@ export type OrganizationUpdateWithoutAppointmentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -4951,6 +5961,8 @@ export type OrganizationUpdateWithoutAppointmentsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
@@ -4967,6 +5979,10 @@ export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4984,6 +6000,7 @@ export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4999,6 +6016,7 @@ export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutOrderSettingsInput = {
@@ -5015,6 +6033,9 @@ export type OrganizationCreateWithoutOrderSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -5032,6 +6053,7 @@ export type OrganizationCreateWithoutOrderSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -5047,6 +6069,8 @@ export type OrganizationCreateWithoutOrderSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutOrderSettingsInput = {
@@ -5063,6 +6087,10 @@ export type OrganizationUncheckedCreateWithoutOrderSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5080,6 +6108,7 @@ export type OrganizationUncheckedCreateWithoutOrderSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5095,6 +6124,7 @@ export type OrganizationUncheckedCreateWithoutOrderSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutOrderSettingsInput = {
@@ -5127,6 +6157,9 @@ export type OrganizationUpdateWithoutOrderSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -5144,6 +6177,7 @@ export type OrganizationUpdateWithoutOrderSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -5159,6 +6193,8 @@ export type OrganizationUpdateWithoutOrderSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOrderSettingsInput = {
@@ -5175,6 +6211,10 @@ export type OrganizationUncheckedUpdateWithoutOrderSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5192,6 +6232,7 @@ export type OrganizationUncheckedUpdateWithoutOrderSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5207,6 +6248,7 @@ export type OrganizationUncheckedUpdateWithoutOrderSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutOrdersInput = {
@@ -5223,6 +6265,9 @@ export type OrganizationCreateWithoutOrdersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -5241,6 +6286,7 @@ export type OrganizationCreateWithoutOrdersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
@@ -5255,6 +6301,8 @@ export type OrganizationCreateWithoutOrdersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutOrdersInput = {
@@ -5271,6 +6319,10 @@ export type OrganizationUncheckedCreateWithoutOrdersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5289,6 +6341,7 @@ export type OrganizationUncheckedCreateWithoutOrdersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5303,6 +6356,7 @@ export type OrganizationUncheckedCreateWithoutOrdersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutOrdersInput = {
@@ -5335,6 +6389,9 @@ export type OrganizationUpdateWithoutOrdersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -5353,6 +6410,7 @@ export type OrganizationUpdateWithoutOrdersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
@@ -5367,6 +6425,8 @@ export type OrganizationUpdateWithoutOrdersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOrdersInput = {
@@ -5383,6 +6443,10 @@ export type OrganizationUncheckedUpdateWithoutOrdersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5401,6 +6465,7 @@ export type OrganizationUncheckedUpdateWithoutOrdersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5415,6 +6480,7 @@ export type OrganizationUncheckedUpdateWithoutOrdersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutLoyaltySettingsInput = {
@@ -5431,6 +6497,9 @@ export type OrganizationCreateWithoutLoyaltySettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -5448,6 +6517,7 @@ export type OrganizationCreateWithoutLoyaltySettingsInput = {
   couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -5463,6 +6533,8 @@ export type OrganizationCreateWithoutLoyaltySettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutLoyaltySettingsInput = {
@@ -5479,6 +6551,10 @@ export type OrganizationUncheckedCreateWithoutLoyaltySettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5496,6 +6572,7 @@ export type OrganizationUncheckedCreateWithoutLoyaltySettingsInput = {
   couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5511,6 +6588,7 @@ export type OrganizationUncheckedCreateWithoutLoyaltySettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutLoyaltySettingsInput = {
@@ -5543,6 +6621,9 @@ export type OrganizationUpdateWithoutLoyaltySettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -5560,6 +6641,7 @@ export type OrganizationUpdateWithoutLoyaltySettingsInput = {
   couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -5575,6 +6657,8 @@ export type OrganizationUpdateWithoutLoyaltySettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLoyaltySettingsInput = {
@@ -5591,6 +6675,10 @@ export type OrganizationUncheckedUpdateWithoutLoyaltySettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5608,6 +6696,7 @@ export type OrganizationUncheckedUpdateWithoutLoyaltySettingsInput = {
   couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5623,6 +6712,7 @@ export type OrganizationUncheckedUpdateWithoutLoyaltySettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutLoyaltyRedemptionsInput = {
@@ -5639,6 +6729,9 @@ export type OrganizationCreateWithoutLoyaltyRedemptionsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -5656,6 +6749,7 @@ export type OrganizationCreateWithoutLoyaltyRedemptionsInput = {
   couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -5671,6 +6765,8 @@ export type OrganizationCreateWithoutLoyaltyRedemptionsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutLoyaltyRedemptionsInput = {
@@ -5687,6 +6783,10 @@ export type OrganizationUncheckedCreateWithoutLoyaltyRedemptionsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5704,6 +6804,7 @@ export type OrganizationUncheckedCreateWithoutLoyaltyRedemptionsInput = {
   couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5719,6 +6820,7 @@ export type OrganizationUncheckedCreateWithoutLoyaltyRedemptionsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutLoyaltyRedemptionsInput = {
@@ -5751,6 +6853,9 @@ export type OrganizationUpdateWithoutLoyaltyRedemptionsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -5768,6 +6873,7 @@ export type OrganizationUpdateWithoutLoyaltyRedemptionsInput = {
   couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -5783,6 +6889,8 @@ export type OrganizationUpdateWithoutLoyaltyRedemptionsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
@@ -5799,6 +6907,10 @@ export type OrganizationUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5816,6 +6928,7 @@ export type OrganizationUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
   couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5831,6 +6944,7 @@ export type OrganizationUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerWinbacksInput = {
@@ -5847,6 +6961,9 @@ export type OrganizationCreateWithoutCustomerWinbacksInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -5864,6 +6981,7 @@ export type OrganizationCreateWithoutCustomerWinbacksInput = {
   couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -5879,6 +6997,8 @@ export type OrganizationCreateWithoutCustomerWinbacksInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerWinbacksInput = {
@@ -5895,6 +7015,10 @@ export type OrganizationUncheckedCreateWithoutCustomerWinbacksInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5912,6 +7036,7 @@ export type OrganizationUncheckedCreateWithoutCustomerWinbacksInput = {
   couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5927,6 +7052,7 @@ export type OrganizationUncheckedCreateWithoutCustomerWinbacksInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerWinbacksInput = {
@@ -5959,6 +7085,9 @@ export type OrganizationUpdateWithoutCustomerWinbacksInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -5976,6 +7105,7 @@ export type OrganizationUpdateWithoutCustomerWinbacksInput = {
   couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -5991,6 +7121,8 @@ export type OrganizationUpdateWithoutCustomerWinbacksInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerWinbacksInput = {
@@ -6007,6 +7139,10 @@ export type OrganizationUncheckedUpdateWithoutCustomerWinbacksInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6024,6 +7160,7 @@ export type OrganizationUncheckedUpdateWithoutCustomerWinbacksInput = {
   couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6039,9 +7176,10 @@ export type OrganizationUncheckedUpdateWithoutCustomerWinbacksInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
-export type OrganizationCreateWithoutCouriersInput = {
+export type OrganizationCreateWithoutReviewsInput = {
   id?: string
   name: string
   createdAt?: Date | string
@@ -6055,6 +7193,9 @@ export type OrganizationCreateWithoutCouriersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -6069,6 +7210,7 @@ export type OrganizationCreateWithoutCouriersInput = {
   appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
   orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
@@ -6087,9 +7229,11 @@ export type OrganizationCreateWithoutCouriersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
-export type OrganizationUncheckedCreateWithoutCouriersInput = {
+export type OrganizationUncheckedCreateWithoutReviewsInput = {
   id?: string
   name: string
   createdAt?: Date | string
@@ -6103,6 +7247,10 @@ export type OrganizationUncheckedCreateWithoutCouriersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6117,6 +7265,7 @@ export type OrganizationUncheckedCreateWithoutCouriersInput = {
   appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
   orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  couriers?: Prisma.CourierUncheckedCreateNestedManyWithoutOrganizationInput
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6135,6 +7284,239 @@ export type OrganizationUncheckedCreateWithoutCouriersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
+}
+
+export type OrganizationCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReviewsInput, Prisma.OrganizationUncheckedCreateWithoutReviewsInput>
+}
+
+export type OrganizationUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutReviewsInput, Prisma.OrganizationUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutReviewsInput, Prisma.OrganizationUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutReviewsInput, Prisma.OrganizationUncheckedUpdateWithoutReviewsInput>
+}
+
+export type OrganizationUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
+}
+
+export type OrganizationCreateWithoutCouriersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsCreateNestedOneWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
+}
+
+export type OrganizationUncheckedCreateWithoutCouriersInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedCreateNestedManyWithoutOrganizationInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOrganizationInput
+  aiSettings?: Prisma.AiSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedCreateNestedManyWithoutOrganizationInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  orderSettings?: Prisma.OrderSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
+  agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  creditEntries?: Prisma.CreditEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  creditReminders?: Prisma.CreditReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  creditSettings?: Prisma.CreditSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedCreateNestedManyWithoutOrganizationInput
+  shopSettings?: Prisma.ShopSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
+  broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
+  billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCouriersInput = {
@@ -6167,6 +7549,9 @@ export type OrganizationUpdateWithoutCouriersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -6184,6 +7569,7 @@ export type OrganizationUpdateWithoutCouriersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -6199,6 +7585,8 @@ export type OrganizationUpdateWithoutCouriersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCouriersInput = {
@@ -6215,6 +7603,10 @@ export type OrganizationUncheckedUpdateWithoutCouriersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6232,6 +7624,7 @@ export type OrganizationUncheckedUpdateWithoutCouriersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6247,6 +7640,7 @@ export type OrganizationUncheckedUpdateWithoutCouriersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutAiCorrectionsInput = {
@@ -6263,6 +7657,9 @@ export type OrganizationCreateWithoutAiCorrectionsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -6281,6 +7678,7 @@ export type OrganizationCreateWithoutAiCorrectionsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
@@ -6295,6 +7693,8 @@ export type OrganizationCreateWithoutAiCorrectionsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutAiCorrectionsInput = {
@@ -6311,6 +7711,10 @@ export type OrganizationUncheckedCreateWithoutAiCorrectionsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6329,6 +7733,7 @@ export type OrganizationUncheckedCreateWithoutAiCorrectionsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6343,6 +7748,7 @@ export type OrganizationUncheckedCreateWithoutAiCorrectionsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutAiCorrectionsInput = {
@@ -6375,6 +7781,9 @@ export type OrganizationUpdateWithoutAiCorrectionsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -6393,6 +7802,7 @@ export type OrganizationUpdateWithoutAiCorrectionsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
@@ -6407,6 +7817,8 @@ export type OrganizationUpdateWithoutAiCorrectionsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAiCorrectionsInput = {
@@ -6423,6 +7835,10 @@ export type OrganizationUncheckedUpdateWithoutAiCorrectionsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6441,6 +7857,7 @@ export type OrganizationUncheckedUpdateWithoutAiCorrectionsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6455,6 +7872,7 @@ export type OrganizationUncheckedUpdateWithoutAiCorrectionsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutBroadcastsInput = {
@@ -6471,6 +7889,9 @@ export type OrganizationCreateWithoutBroadcastsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -6489,6 +7910,7 @@ export type OrganizationCreateWithoutBroadcastsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -6503,6 +7925,8 @@ export type OrganizationCreateWithoutBroadcastsInput = {
   shopCarts?: Prisma.ShopCartCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutBroadcastsInput = {
@@ -6519,6 +7943,10 @@ export type OrganizationUncheckedCreateWithoutBroadcastsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6537,6 +7965,7 @@ export type OrganizationUncheckedCreateWithoutBroadcastsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6551,6 +7980,7 @@ export type OrganizationUncheckedCreateWithoutBroadcastsInput = {
   shopCarts?: Prisma.ShopCartUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutBroadcastsInput = {
@@ -6583,6 +8013,9 @@ export type OrganizationUpdateWithoutBroadcastsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -6601,6 +8034,7 @@ export type OrganizationUpdateWithoutBroadcastsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -6615,6 +8049,8 @@ export type OrganizationUpdateWithoutBroadcastsInput = {
   shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBroadcastsInput = {
@@ -6631,6 +8067,10 @@ export type OrganizationUncheckedUpdateWithoutBroadcastsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6649,6 +8089,7 @@ export type OrganizationUncheckedUpdateWithoutBroadcastsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6663,6 +8104,7 @@ export type OrganizationUncheckedUpdateWithoutBroadcastsInput = {
   shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutManagerNumbersInput = {
@@ -6679,6 +8121,9 @@ export type OrganizationCreateWithoutManagerNumbersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -6697,6 +8142,7 @@ export type OrganizationCreateWithoutManagerNumbersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeCreateNestedManyWithoutOrganizationInput
@@ -6711,6 +8157,8 @@ export type OrganizationCreateWithoutManagerNumbersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutManagerNumbersInput = {
@@ -6727,6 +8175,10 @@ export type OrganizationUncheckedCreateWithoutManagerNumbersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6745,6 +8197,7 @@ export type OrganizationUncheckedCreateWithoutManagerNumbersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   agentNotices?: Prisma.AgentNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6759,6 +8212,7 @@ export type OrganizationUncheckedCreateWithoutManagerNumbersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutManagerNumbersInput = {
@@ -6791,6 +8245,9 @@ export type OrganizationUpdateWithoutManagerNumbersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -6809,6 +8266,7 @@ export type OrganizationUpdateWithoutManagerNumbersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
@@ -6823,6 +8281,8 @@ export type OrganizationUpdateWithoutManagerNumbersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutManagerNumbersInput = {
@@ -6839,6 +8299,10 @@ export type OrganizationUncheckedUpdateWithoutManagerNumbersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6857,6 +8321,7 @@ export type OrganizationUncheckedUpdateWithoutManagerNumbersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6871,6 +8336,7 @@ export type OrganizationUncheckedUpdateWithoutManagerNumbersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutAgentNoticesInput = {
@@ -6887,6 +8353,9 @@ export type OrganizationCreateWithoutAgentNoticesInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -6905,6 +8374,7 @@ export type OrganizationCreateWithoutAgentNoticesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -6919,6 +8389,8 @@ export type OrganizationCreateWithoutAgentNoticesInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutAgentNoticesInput = {
@@ -6935,6 +8407,10 @@ export type OrganizationUncheckedCreateWithoutAgentNoticesInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6953,6 +8429,7 @@ export type OrganizationUncheckedCreateWithoutAgentNoticesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6967,6 +8444,7 @@ export type OrganizationUncheckedCreateWithoutAgentNoticesInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutAgentNoticesInput = {
@@ -6999,6 +8477,9 @@ export type OrganizationUpdateWithoutAgentNoticesInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -7017,6 +8498,7 @@ export type OrganizationUpdateWithoutAgentNoticesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -7031,6 +8513,8 @@ export type OrganizationUpdateWithoutAgentNoticesInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAgentNoticesInput = {
@@ -7047,6 +8531,10 @@ export type OrganizationUncheckedUpdateWithoutAgentNoticesInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7065,6 +8553,7 @@ export type OrganizationUncheckedUpdateWithoutAgentNoticesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7079,6 +8568,7 @@ export type OrganizationUncheckedUpdateWithoutAgentNoticesInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutOwnerControlInput = {
@@ -7095,6 +8585,9 @@ export type OrganizationCreateWithoutOwnerControlInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -7113,6 +8606,7 @@ export type OrganizationCreateWithoutOwnerControlInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -7127,6 +8621,8 @@ export type OrganizationCreateWithoutOwnerControlInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutOwnerControlInput = {
@@ -7143,6 +8639,10 @@ export type OrganizationUncheckedCreateWithoutOwnerControlInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7161,6 +8661,7 @@ export type OrganizationUncheckedCreateWithoutOwnerControlInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7175,6 +8676,7 @@ export type OrganizationUncheckedCreateWithoutOwnerControlInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutOwnerControlInput = {
@@ -7207,6 +8709,9 @@ export type OrganizationUpdateWithoutOwnerControlInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -7225,6 +8730,7 @@ export type OrganizationUpdateWithoutOwnerControlInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -7239,6 +8745,8 @@ export type OrganizationUpdateWithoutOwnerControlInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOwnerControlInput = {
@@ -7255,6 +8763,10 @@ export type OrganizationUncheckedUpdateWithoutOwnerControlInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7273,6 +8785,7 @@ export type OrganizationUncheckedUpdateWithoutOwnerControlInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7287,6 +8800,7 @@ export type OrganizationUncheckedUpdateWithoutOwnerControlInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutCreditCustomersInput = {
@@ -7303,6 +8817,9 @@ export type OrganizationCreateWithoutCreditCustomersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -7321,6 +8838,7 @@ export type OrganizationCreateWithoutCreditCustomersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -7335,6 +8853,8 @@ export type OrganizationCreateWithoutCreditCustomersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutCreditCustomersInput = {
@@ -7351,6 +8871,10 @@ export type OrganizationUncheckedCreateWithoutCreditCustomersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7369,6 +8893,7 @@ export type OrganizationUncheckedCreateWithoutCreditCustomersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7383,6 +8908,7 @@ export type OrganizationUncheckedCreateWithoutCreditCustomersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCreditCustomersInput = {
@@ -7415,6 +8941,9 @@ export type OrganizationUpdateWithoutCreditCustomersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -7433,6 +8962,7 @@ export type OrganizationUpdateWithoutCreditCustomersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -7447,6 +8977,8 @@ export type OrganizationUpdateWithoutCreditCustomersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCreditCustomersInput = {
@@ -7463,6 +8995,10 @@ export type OrganizationUncheckedUpdateWithoutCreditCustomersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7481,6 +9017,7 @@ export type OrganizationUncheckedUpdateWithoutCreditCustomersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7495,6 +9032,7 @@ export type OrganizationUncheckedUpdateWithoutCreditCustomersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutCreditEntriesInput = {
@@ -7511,6 +9049,9 @@ export type OrganizationCreateWithoutCreditEntriesInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -7529,6 +9070,7 @@ export type OrganizationCreateWithoutCreditEntriesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -7543,6 +9085,8 @@ export type OrganizationCreateWithoutCreditEntriesInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutCreditEntriesInput = {
@@ -7559,6 +9103,10 @@ export type OrganizationUncheckedCreateWithoutCreditEntriesInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7577,6 +9125,7 @@ export type OrganizationUncheckedCreateWithoutCreditEntriesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7591,6 +9140,7 @@ export type OrganizationUncheckedCreateWithoutCreditEntriesInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCreditEntriesInput = {
@@ -7623,6 +9173,9 @@ export type OrganizationUpdateWithoutCreditEntriesInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -7641,6 +9194,7 @@ export type OrganizationUpdateWithoutCreditEntriesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -7655,6 +9209,8 @@ export type OrganizationUpdateWithoutCreditEntriesInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCreditEntriesInput = {
@@ -7671,6 +9227,10 @@ export type OrganizationUncheckedUpdateWithoutCreditEntriesInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7689,6 +9249,7 @@ export type OrganizationUncheckedUpdateWithoutCreditEntriesInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7703,6 +9264,7 @@ export type OrganizationUncheckedUpdateWithoutCreditEntriesInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutCreditRemindersInput = {
@@ -7719,6 +9281,9 @@ export type OrganizationCreateWithoutCreditRemindersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -7737,6 +9302,7 @@ export type OrganizationCreateWithoutCreditRemindersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -7751,6 +9317,8 @@ export type OrganizationCreateWithoutCreditRemindersInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutCreditRemindersInput = {
@@ -7767,6 +9335,10 @@ export type OrganizationUncheckedCreateWithoutCreditRemindersInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7785,6 +9357,7 @@ export type OrganizationUncheckedCreateWithoutCreditRemindersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7799,6 +9372,7 @@ export type OrganizationUncheckedCreateWithoutCreditRemindersInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCreditRemindersInput = {
@@ -7831,6 +9405,9 @@ export type OrganizationUpdateWithoutCreditRemindersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -7849,6 +9426,7 @@ export type OrganizationUpdateWithoutCreditRemindersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -7863,6 +9441,8 @@ export type OrganizationUpdateWithoutCreditRemindersInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCreditRemindersInput = {
@@ -7879,6 +9459,10 @@ export type OrganizationUncheckedUpdateWithoutCreditRemindersInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7897,6 +9481,7 @@ export type OrganizationUncheckedUpdateWithoutCreditRemindersInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7911,6 +9496,7 @@ export type OrganizationUncheckedUpdateWithoutCreditRemindersInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationCreateWithoutCreditSettingsInput = {
@@ -7927,6 +9513,9 @@ export type OrganizationCreateWithoutCreditSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
@@ -7945,6 +9534,7 @@ export type OrganizationCreateWithoutCreditSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberCreateNestedManyWithoutOrganizationInput
@@ -7959,6 +9549,8 @@ export type OrganizationCreateWithoutCreditSettingsInput = {
   broadcasts?: Prisma.BroadcastCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionCreateNestedOneWithoutOrganizationInput
+  referredBy?: Prisma.OrganizationCreateNestedOneWithoutReferralsInput
+  referrals?: Prisma.OrganizationCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationUncheckedCreateWithoutCreditSettingsInput = {
@@ -7975,6 +9567,10 @@ export type OrganizationUncheckedCreateWithoutCreditSettingsInput = {
   whatsappNumber?: string | null
   whatsappReminderCount?: number
   whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referredById?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedCreateNestedManyWithoutOrganizationInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7993,6 +9589,7 @@ export type OrganizationUncheckedCreateWithoutCreditSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedCreateNestedOneWithoutOrganizationInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutOrganizationInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedCreateNestedManyWithoutOrganizationInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutOrganizationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOrganizationInput
   aiCorrections?: Prisma.AiCorrectionUncheckedCreateNestedManyWithoutOrganizationInput
   managerNumbers?: Prisma.ManagerNumberUncheckedCreateNestedManyWithoutOrganizationInput
@@ -8007,6 +9604,7 @@ export type OrganizationUncheckedCreateWithoutCreditSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedCreateNestedManyWithoutOrganizationInput
   billingPayments?: Prisma.BillingPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  referrals?: Prisma.OrganizationUncheckedCreateNestedManyWithoutReferredByInput
 }
 
 export type OrganizationCreateOrConnectWithoutCreditSettingsInput = {
@@ -8039,6 +9637,9 @@ export type OrganizationUpdateWithoutCreditSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
@@ -8057,6 +9658,7 @@ export type OrganizationUpdateWithoutCreditSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
@@ -8071,6 +9673,8 @@ export type OrganizationUpdateWithoutCreditSettingsInput = {
   broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referredBy?: Prisma.OrganizationUpdateOneWithoutReferralsNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCreditSettingsInput = {
@@ -8087,6 +9691,10 @@ export type OrganizationUncheckedUpdateWithoutCreditSettingsInput = {
   whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -8105,6 +9713,7 @@ export type OrganizationUncheckedUpdateWithoutCreditSettingsInput = {
   loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
   customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
   aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
   managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -8119,6 +9728,153 @@ export type OrganizationUncheckedUpdateWithoutCreditSettingsInput = {
   broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
   billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
+}
+
+export type OrganizationCreateManyReferredByInput = {
+  id?: string
+  name: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  freeAiResponsesRemaining?: number
+  trialUpgradeEmailSentAt?: Date | string | null
+  quotaNoticeAt?: Date | string | null
+  platformSuspended?: boolean
+  suspensionReason?: string | null
+  suspendedAt?: Date | string | null
+  whatsappNumber?: string | null
+  whatsappReminderCount?: number
+  whatsappReminderAt?: Date | string | null
+  referralCode?: string | null
+  referralRewardedAt?: Date | string | null
+  referralCreditDays?: number
+}
+
+export type OrganizationUpdateWithoutReferredByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUpdateManyWithoutReferredByNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutReferredByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  whatsappAccounts?: Prisma.WhatsAppAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  ignoredContacts?: Prisma.IgnoredContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiSettings?: Prisma.AiSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  responsibleAgents?: Prisma.ResponsibleUncheckedUpdateManyWithoutOrganizationNestedInput
+  routingSettings?: Prisma.OrganizationRoutingSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointmentSettings?: Prisma.AppointmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  orderSettings?: Prisma.OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  couriers?: Prisma.CourierUncheckedUpdateManyWithoutOrganizationNestedInput
+  loyaltySettings?: Prisma.LoyaltySettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerWinbacks?: Prisma.CustomerWinbackUncheckedUpdateManyWithoutOrganizationNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutOrganizationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  aiCorrections?: Prisma.AiCorrectionUncheckedUpdateManyWithoutOrganizationNestedInput
+  managerNumbers?: Prisma.ManagerNumberUncheckedUpdateManyWithoutOrganizationNestedInput
+  agentNotices?: Prisma.AgentNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  ownerControl?: Prisma.OwnerControlSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  creditCustomers?: Prisma.CreditCustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditEntries?: Prisma.CreditEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditReminders?: Prisma.CreditReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditSettings?: Prisma.CreditSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  voiceNoteUsage?: Prisma.VoiceNoteUsageUncheckedUpdateManyWithoutOrganizationNestedInput
+  shopSettings?: Prisma.ShopSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  shopCarts?: Prisma.ShopCartUncheckedUpdateManyWithoutOrganizationNestedInput
+  broadcasts?: Prisma.BroadcastUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingPayments?: Prisma.BillingPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  billingSubscription?: Prisma.BillingSubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  referrals?: Prisma.OrganizationUncheckedUpdateManyWithoutReferredByNestedInput
+}
+
+export type OrganizationUncheckedUpdateManyWithoutReferredByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  freeAiResponsesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  trialUpgradeEmailSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotaNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  platformSuspended?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  suspensionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappReminderCount?: Prisma.IntFieldUpdateOperationsInput | number
+  whatsappReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralRewardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  referralCreditDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -8140,6 +9896,7 @@ export type OrganizationCountOutputType = {
   couriers: number
   loyaltyRedemptions: number
   customerWinbacks: number
+  reviews: number
   orders: number
   aiCorrections: number
   managerNumbers: number
@@ -8151,6 +9908,7 @@ export type OrganizationCountOutputType = {
   shopCarts: number
   broadcasts: number
   billingPayments: number
+  referrals: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8167,6 +9925,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   couriers?: boolean | OrganizationCountOutputTypeCountCouriersArgs
   loyaltyRedemptions?: boolean | OrganizationCountOutputTypeCountLoyaltyRedemptionsArgs
   customerWinbacks?: boolean | OrganizationCountOutputTypeCountCustomerWinbacksArgs
+  reviews?: boolean | OrganizationCountOutputTypeCountReviewsArgs
   orders?: boolean | OrganizationCountOutputTypeCountOrdersArgs
   aiCorrections?: boolean | OrganizationCountOutputTypeCountAiCorrectionsArgs
   managerNumbers?: boolean | OrganizationCountOutputTypeCountManagerNumbersArgs
@@ -8178,6 +9937,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   shopCarts?: boolean | OrganizationCountOutputTypeCountShopCartsArgs
   broadcasts?: boolean | OrganizationCountOutputTypeCountBroadcastsArgs
   billingPayments?: boolean | OrganizationCountOutputTypeCountBillingPaymentsArgs
+  referrals?: boolean | OrganizationCountOutputTypeCountReferralsArgs
 }
 
 /**
@@ -8284,6 +10044,13 @@ export type OrganizationCountOutputTypeCountCustomerWinbacksArgs<ExtArgs extends
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReviewWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderWhereInput
 }
@@ -8358,6 +10125,13 @@ export type OrganizationCountOutputTypeCountBillingPaymentsArgs<ExtArgs extends 
   where?: Prisma.BillingPaymentWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -8373,6 +10147,10 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   whatsappNumber?: boolean
   whatsappReminderCount?: boolean
   whatsappReminderAt?: boolean
+  referralCode?: boolean
+  referredById?: boolean
+  referralRewardedAt?: boolean
+  referralCreditDays?: boolean
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   whatsappAccounts?: boolean | Prisma.Organization$whatsappAccountsArgs<ExtArgs>
   contacts?: boolean | Prisma.Organization$contactsArgs<ExtArgs>
@@ -8391,6 +10169,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   loyaltySettings?: boolean | Prisma.Organization$loyaltySettingsArgs<ExtArgs>
   loyaltyRedemptions?: boolean | Prisma.Organization$loyaltyRedemptionsArgs<ExtArgs>
   customerWinbacks?: boolean | Prisma.Organization$customerWinbacksArgs<ExtArgs>
+  reviews?: boolean | Prisma.Organization$reviewsArgs<ExtArgs>
   orders?: boolean | Prisma.Organization$ordersArgs<ExtArgs>
   aiCorrections?: boolean | Prisma.Organization$aiCorrectionsArgs<ExtArgs>
   managerNumbers?: boolean | Prisma.Organization$managerNumbersArgs<ExtArgs>
@@ -8406,6 +10185,8 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   broadcasts?: boolean | Prisma.Organization$broadcastsArgs<ExtArgs>
   billingPayments?: boolean | Prisma.Organization$billingPaymentsArgs<ExtArgs>
   billingSubscription?: boolean | Prisma.Organization$billingSubscriptionArgs<ExtArgs>
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
+  referrals?: boolean | Prisma.Organization$referralsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -8423,6 +10204,11 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   whatsappNumber?: boolean
   whatsappReminderCount?: boolean
   whatsappReminderAt?: boolean
+  referralCode?: boolean
+  referredById?: boolean
+  referralRewardedAt?: boolean
+  referralCreditDays?: boolean
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -8439,6 +10225,11 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   whatsappNumber?: boolean
   whatsappReminderCount?: boolean
   whatsappReminderAt?: boolean
+  referralCode?: boolean
+  referredById?: boolean
+  referralRewardedAt?: boolean
+  referralCreditDays?: boolean
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
 export type OrganizationSelectScalar = {
@@ -8455,9 +10246,13 @@ export type OrganizationSelectScalar = {
   whatsappNumber?: boolean
   whatsappReminderCount?: boolean
   whatsappReminderAt?: boolean
+  referralCode?: boolean
+  referredById?: boolean
+  referralRewardedAt?: boolean
+  referralCreditDays?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "freeAiResponsesRemaining" | "trialUpgradeEmailSentAt" | "quotaNoticeAt" | "platformSuspended" | "suspensionReason" | "suspendedAt" | "whatsappNumber" | "whatsappReminderCount" | "whatsappReminderAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "freeAiResponsesRemaining" | "trialUpgradeEmailSentAt" | "quotaNoticeAt" | "platformSuspended" | "suspensionReason" | "suspendedAt" | "whatsappNumber" | "whatsappReminderCount" | "whatsappReminderAt" | "referralCode" | "referredById" | "referralRewardedAt" | "referralCreditDays", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   whatsappAccounts?: boolean | Prisma.Organization$whatsappAccountsArgs<ExtArgs>
@@ -8477,6 +10272,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   loyaltySettings?: boolean | Prisma.Organization$loyaltySettingsArgs<ExtArgs>
   loyaltyRedemptions?: boolean | Prisma.Organization$loyaltyRedemptionsArgs<ExtArgs>
   customerWinbacks?: boolean | Prisma.Organization$customerWinbacksArgs<ExtArgs>
+  reviews?: boolean | Prisma.Organization$reviewsArgs<ExtArgs>
   orders?: boolean | Prisma.Organization$ordersArgs<ExtArgs>
   aiCorrections?: boolean | Prisma.Organization$aiCorrectionsArgs<ExtArgs>
   managerNumbers?: boolean | Prisma.Organization$managerNumbersArgs<ExtArgs>
@@ -8492,10 +10288,16 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   broadcasts?: boolean | Prisma.Organization$broadcastsArgs<ExtArgs>
   billingPayments?: boolean | Prisma.Organization$billingPaymentsArgs<ExtArgs>
   billingSubscription?: boolean | Prisma.Organization$billingSubscriptionArgs<ExtArgs>
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
+  referrals?: boolean | Prisma.Organization$referralsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
+}
+export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  referredBy?: boolean | Prisma.Organization$referredByArgs<ExtArgs>
+}
 
 export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Organization"
@@ -8518,6 +10320,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     loyaltySettings: Prisma.$LoyaltySettingsPayload<ExtArgs> | null
     loyaltyRedemptions: Prisma.$LoyaltyRedemptionPayload<ExtArgs>[]
     customerWinbacks: Prisma.$CustomerWinbackPayload<ExtArgs>[]
+    reviews: Prisma.$ReviewPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     aiCorrections: Prisma.$AiCorrectionPayload<ExtArgs>[]
     managerNumbers: Prisma.$ManagerNumberPayload<ExtArgs>[]
@@ -8533,6 +10336,8 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     broadcasts: Prisma.$BroadcastPayload<ExtArgs>[]
     billingPayments: Prisma.$BillingPaymentPayload<ExtArgs>[]
     billingSubscription: Prisma.$BillingSubscriptionPayload<ExtArgs> | null
+    referredBy: Prisma.$OrganizationPayload<ExtArgs> | null
+    referrals: Prisma.$OrganizationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -8551,6 +10356,16 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
      */
     whatsappReminderCount: number
     whatsappReminderAt: Date | null
+    /**
+     * Parrainage : code à partager ; l'entreprise qui l'a fait venir ; mois offert au parrain (une seule fois par filleul).
+     */
+    referralCode: string | null
+    referredById: string | null
+    referralRewardedAt: Date | null
+    /**
+     * Jours offerts au parrain en attente : ajoutés à son prochain abonnement payé.
+     */
+    referralCreditDays: number
   }, ExtArgs["result"]["organization"]>
   composites: {}
 }
@@ -8963,6 +10778,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   loyaltySettings<T extends Prisma.Organization$loyaltySettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$loyaltySettingsArgs<ExtArgs>>): Prisma.Prisma__LoyaltySettingsClient<runtime.Types.Result.GetResult<Prisma.$LoyaltySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   loyaltyRedemptions<T extends Prisma.Organization$loyaltyRedemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$loyaltyRedemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoyaltyRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customerWinbacks<T extends Prisma.Organization$customerWinbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$customerWinbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerWinbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Organization$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.Organization$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiCorrections<T extends Prisma.Organization$aiCorrectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$aiCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   managerNumbers<T extends Prisma.Organization$managerNumbersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$managerNumbersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ManagerNumberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8978,6 +10794,8 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   broadcasts<T extends Prisma.Organization$broadcastsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$broadcastsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BroadcastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingPayments<T extends Prisma.Organization$billingPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$billingPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingSubscription<T extends Prisma.Organization$billingSubscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$billingSubscriptionArgs<ExtArgs>>): Prisma.Prisma__BillingSubscriptionClient<runtime.Types.Result.GetResult<Prisma.$BillingSubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  referredBy<T extends Prisma.Organization$referredByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$referredByArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  referrals<T extends Prisma.Organization$referralsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$referralsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9020,6 +10838,10 @@ export interface OrganizationFieldRefs {
   readonly whatsappNumber: Prisma.FieldRef<"Organization", 'String'>
   readonly whatsappReminderCount: Prisma.FieldRef<"Organization", 'Int'>
   readonly whatsappReminderAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly referralCode: Prisma.FieldRef<"Organization", 'String'>
+  readonly referredById: Prisma.FieldRef<"Organization", 'String'>
+  readonly referralRewardedAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly referralCreditDays: Prisma.FieldRef<"Organization", 'Int'>
 }
     
 
@@ -9274,6 +11096,10 @@ export type OrganizationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.OrganizationCreateManyInput | Prisma.OrganizationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -9344,6 +11170,10 @@ export type OrganizationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many Organizations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -9820,6 +11650,30 @@ export type Organization$customerWinbacksArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
+ * Organization.reviews
+ */
+export type Organization$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
+  orderBy?: Prisma.ReviewOrderByWithRelationInput | Prisma.ReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
  * Organization.orders
  */
 export type Organization$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10157,6 +12011,49 @@ export type Organization$billingSubscriptionArgs<ExtArgs extends runtime.Types.E
    */
   include?: Prisma.BillingSubscriptionInclude<ExtArgs> | null
   where?: Prisma.BillingSubscriptionWhereInput
+}
+
+/**
+ * Organization.referredBy
+ */
+export type Organization$referredByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationWhereInput
+}
+
+/**
+ * Organization.referrals
+ */
+export type Organization$referralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationWhereInput
+  orderBy?: Prisma.OrganizationOrderByWithRelationInput | Prisma.OrganizationOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationScalarFieldEnum | Prisma.OrganizationScalarFieldEnum[]
 }
 
 /**

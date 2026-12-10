@@ -51,6 +51,14 @@ function render(orderSettings, loyalty) {
         </div>
         <label class="switch"><input id="orders-updates" type="checkbox" ${orderSettings.customerUpdates !== false ? "checked" : ""} aria-label="Messages automatiques au client" /><span class="switch-track" aria-hidden="true"></span></label>
       </div>
+      <div class="setting-row">
+        <span class="icon-tile" aria-hidden="true">${icon("star")}</span>
+        <div class="setting-text">
+          <p class="setting-title">Demander un avis après la livraison</p>
+          <p class="setting-desc">Le message « livrée » invite le client à noter sa commande de 1 à 5. Les avis s’affichent sur votre boutique.</p>
+        </div>
+        <label class="switch"><input id="orders-reviews" type="checkbox" ${orderSettings.reviewRequests !== false ? "checked" : ""} aria-label="Demander un avis après la livraison" /><span class="switch-track" aria-hidden="true"></span></label>
+      </div>
     </section>
 
     <section class="card card-pad stack">
@@ -99,6 +107,16 @@ function wire() {
     try {
       await api(`${org()}/orders/settings`, { method: "PUT", body: JSON.stringify({ customerUpdates: input.checked }) });
       showToast(input.checked ? "Vos clients seront prévenus à chaque étape." : "Messages automatiques coupés.", "success");
+    } catch (error) {
+      input.checked = !input.checked;
+      showToast(error.message || "Impossible d’enregistrer le réglage.", "error");
+    }
+  };
+  $("#orders-reviews").onchange = async (event) => {
+    const input = event.currentTarget;
+    try {
+      await api(`${org()}/orders/settings`, { method: "PUT", body: JSON.stringify({ reviewRequests: input.checked }) });
+      showToast(input.checked ? "L’agent demandera une note après chaque livraison." : "Demande d’avis coupée.", "success");
     } catch (error) {
       input.checked = !input.checked;
       showToast(error.message || "Impossible d’enregistrer le réglage.", "error");

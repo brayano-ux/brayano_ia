@@ -12,7 +12,7 @@ export async function ordersRoute(app: FastifyInstance) {
 
   app.put("/organizations/:orgId/orders/settings", async (request) => {
     const { orgId } = request.params as { orgId: string };
-    const parsed = z.object({ enabled: z.boolean().optional(), customerUpdates: z.boolean().optional() }).safeParse(request.body);
+    const parsed = z.object({ enabled: z.boolean().optional(), customerUpdates: z.boolean().optional(), reviewRequests: z.boolean().optional() }).safeParse(request.body);
     if (!parsed.success) throw new ValidationError("Réglage invalide.");
     return { settings: await updateOrderSettings(orgId, parsed.data) };
   });
