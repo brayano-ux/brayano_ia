@@ -87,6 +87,8 @@ export interface AgentSettingsForPrompt {
   creditSection?: string | null;
   /** Lien de la boutique en ligne, quand elle est ouverte (voir shop/shop.service.ts). */
   shopSection?: string | null;
+  /** Carte de fidélité de ce client et offre de retour (voir loyalty/loyalty.service.ts). */
+  loyaltySection?: string | null;
   /** La réponse porte sur plusieurs messages envoyés d'affilée (voir whatsapp/message-grouping.ts). */
   groupedMessagesSection?: string | null;
   /** Le message d'accueil de l'entreprise vient d'être envoyé juste avant cette réponse. */
@@ -197,7 +199,7 @@ lorsque les informations disponibles le permettent.
 INFORMATIONS SUR L'ENTREPRISE
 
 ${settings.businessInfo ?? "Aucune information supplémentaire fournie."}
-${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}${settings.creditSection ? `\n${settings.creditSection}\n` : ""}${settings.shopSection ? `\n${settings.shopSection}\n` : ""}
+${settings.noticesSection ? `\n${settings.noticesSection}\n` : ""}${settings.creditSection ? `\n${settings.creditSection}\n` : ""}${settings.shopSection ? `\n${settings.shopSection}\n` : ""}${settings.loyaltySection ? `\n${settings.loyaltySection}\n` : ""}
 CATALOGUE DES PRODUITS ACTIFS
 
 ${productCatalog.length ? JSON.stringify(productCatalog) : "Aucun produit actif n’est configuré."}

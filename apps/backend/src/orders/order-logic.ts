@@ -82,7 +82,7 @@ export function parsePrice(value: string | null | undefined): number | null {
 
 export interface ContactOrder {
   id: string;
-  status: "NEW" | "CONFIRMED" | "DELIVERED" | "CANCELLED";
+  status: "NEW" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
   createdAt: Date;
 }
 

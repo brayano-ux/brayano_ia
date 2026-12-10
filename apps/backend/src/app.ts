@@ -15,6 +15,7 @@ import { ignoredContactsRoute } from "./contacts/ignored-contacts.route.js";
 import { ownerControlRoute } from "./owner-control/owner-control.route.js";
 import { creditsRoute } from "./credits/credits.route.js";
 import { shopRoute } from "./shop/shop.route.js";
+import { loyaltyRoute } from "./loyalty/loyalty.route.js";
 import { aiSettingsRoute } from "./routes/ai-settings.route.js";
 import { aiTestRoute } from "./routes/ai-test.route.js";
 import { authRoute, requireAuth } from "./routes/auth.route.js";
@@ -189,6 +190,7 @@ export async function buildServer(options: { restoreConnections?: boolean } = {}
   await app.register(ownerControlRoute);
   await app.register(creditsRoute);
   await app.register(shopRoute);
+  await app.register(loyaltyRoute);
   await app.register(billingRoute);
   await app.register(chariowWebhookRoute);
   await app.register(routingRoute);

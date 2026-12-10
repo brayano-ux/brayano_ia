@@ -6,6 +6,7 @@
       <p class="page-subtitle">Quand un client confirme sa commande sur WhatsApp, l’agent l’enregistre ici avec le produit, la quantité et l’adresse. Vous recevez aussi un email.</p>
     </div>
     <div class="page-actions admin-only">
+      <button type="button" id="orders-settings-toggle" class="btn btn-secondary" aria-expanded="false" aria-controls="orders-settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg>Livraison et fidélité</button>
       <label class="switch switch-success feature-switch" title="L’agent ne propose que les produits actifs de votre catalogue. Désactivé, il ne prend plus de commande.">
         <input id="orders-enabled" type="checkbox" />
         <span class="switch-track" aria-hidden="true"></span>
@@ -13,6 +14,8 @@
       </label>
     </div>
   </header>
+
+  <div id="orders-settings" class="orders-settings stack-lg hidden admin-only"></div>
 
   <div id="orders-summary" class="summary-strip"></div>
 
@@ -22,6 +25,7 @@
       <button type="button" class="chip orders-filter" data-filter="NEW">Nouvelles<span class="chip-count"></span></button>
       <button type="button" class="chip orders-filter" data-filter="UNPAID">À encaisser<span class="chip-count"></span></button>
       <button type="button" class="chip orders-filter" data-filter="CONFIRMED">Confirmées<span class="chip-count"></span></button>
+      <button type="button" class="chip orders-filter" data-filter="SHIPPED">En route<span class="chip-count"></span></button>
       <button type="button" class="chip orders-filter" data-filter="DELIVERED">Livrées<span class="chip-count"></span></button>
       <button type="button" class="chip orders-filter" data-filter="CANCELLED">Annulées<span class="chip-count"></span></button>
     </div>

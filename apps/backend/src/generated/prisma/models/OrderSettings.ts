@@ -28,6 +28,7 @@ export type OrderSettingsMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
   enabled: boolean | null
+  customerUpdates: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +37,7 @@ export type OrderSettingsMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
   enabled: boolean | null
+  customerUpdates: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +46,7 @@ export type OrderSettingsCountAggregateOutputType = {
   id: number
   organizationId: number
   enabled: number
+  customerUpdates: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +57,7 @@ export type OrderSettingsMinAggregateInputType = {
   id?: true
   organizationId?: true
   enabled?: true
+  customerUpdates?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +66,7 @@ export type OrderSettingsMaxAggregateInputType = {
   id?: true
   organizationId?: true
   enabled?: true
+  customerUpdates?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +75,7 @@ export type OrderSettingsCountAggregateInputType = {
   id?: true
   organizationId?: true
   enabled?: true
+  customerUpdates?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +157,7 @@ export type OrderSettingsGroupByOutputType = {
   id: string
   organizationId: string
   enabled: boolean
+  customerUpdates: boolean
   createdAt: Date
   updatedAt: Date
   _count: OrderSettingsCountAggregateOutputType | null
@@ -180,6 +187,7 @@ export type OrderSettingsWhereInput = {
   id?: Prisma.StringFilter<"OrderSettings"> | string
   organizationId?: Prisma.StringFilter<"OrderSettings"> | string
   enabled?: Prisma.BoolFilter<"OrderSettings"> | boolean
+  customerUpdates?: Prisma.BoolFilter<"OrderSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"OrderSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OrderSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -189,6 +197,7 @@ export type OrderSettingsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
+  customerUpdates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -201,6 +210,7 @@ export type OrderSettingsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.OrderSettingsWhereInput[]
   NOT?: Prisma.OrderSettingsWhereInput | Prisma.OrderSettingsWhereInput[]
   enabled?: Prisma.BoolFilter<"OrderSettings"> | boolean
+  customerUpdates?: Prisma.BoolFilter<"OrderSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"OrderSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OrderSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -210,6 +220,7 @@ export type OrderSettingsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
+  customerUpdates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderSettingsCountOrderByAggregateInput
@@ -224,6 +235,7 @@ export type OrderSettingsScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"OrderSettings"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"OrderSettings"> | string
   enabled?: Prisma.BoolWithAggregatesFilter<"OrderSettings"> | boolean
+  customerUpdates?: Prisma.BoolWithAggregatesFilter<"OrderSettings"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OrderSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OrderSettings"> | Date | string
 }
@@ -231,6 +243,7 @@ export type OrderSettingsScalarWhereWithAggregatesInput = {
 export type OrderSettingsCreateInput = {
   id?: string
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrderSettingsInput
@@ -240,6 +253,7 @@ export type OrderSettingsUncheckedCreateInput = {
   id?: string
   organizationId: string
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -247,6 +261,7 @@ export type OrderSettingsUncheckedCreateInput = {
 export type OrderSettingsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrderSettingsNestedInput
@@ -256,6 +271,7 @@ export type OrderSettingsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -264,6 +280,7 @@ export type OrderSettingsCreateManyInput = {
   id?: string
   organizationId: string
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -271,6 +288,7 @@ export type OrderSettingsCreateManyInput = {
 export type OrderSettingsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -279,6 +297,7 @@ export type OrderSettingsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -292,6 +311,7 @@ export type OrderSettingsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
+  customerUpdates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -300,6 +320,7 @@ export type OrderSettingsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
+  customerUpdates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -308,6 +329,7 @@ export type OrderSettingsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
+  customerUpdates?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -347,6 +369,7 @@ export type OrderSettingsUncheckedUpdateOneWithoutOrganizationNestedInput = {
 export type OrderSettingsCreateWithoutOrganizationInput = {
   id?: string
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -354,6 +377,7 @@ export type OrderSettingsCreateWithoutOrganizationInput = {
 export type OrderSettingsUncheckedCreateWithoutOrganizationInput = {
   id?: string
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -377,6 +401,7 @@ export type OrderSettingsUpdateToOneWithWhereWithoutOrganizationInput = {
 export type OrderSettingsUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -384,6 +409,7 @@ export type OrderSettingsUpdateWithoutOrganizationInput = {
 export type OrderSettingsUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customerUpdates?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -394,6 +420,7 @@ export type OrderSettingsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   organizationId?: boolean
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -403,6 +430,7 @@ export type OrderSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   organizationId?: boolean
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -412,6 +440,7 @@ export type OrderSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   organizationId?: boolean
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -421,11 +450,12 @@ export type OrderSettingsSelectScalar = {
   id?: boolean
   organizationId?: boolean
   enabled?: boolean
+  customerUpdates?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "enabled" | "createdAt" | "updatedAt", ExtArgs["result"]["orderSettings"]>
+export type OrderSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "enabled" | "customerUpdates" | "createdAt" | "updatedAt", ExtArgs["result"]["orderSettings"]>
 export type OrderSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -445,6 +475,10 @@ export type $OrderSettingsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     organizationId: string
     enabled: boolean
+    /**
+     * Messages WhatsApp automatiques au client : commande confirmée, en route, livrée.
+     */
+    customerUpdates: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["orderSettings"]>
@@ -874,6 +908,7 @@ export interface OrderSettingsFieldRefs {
   readonly id: Prisma.FieldRef<"OrderSettings", 'String'>
   readonly organizationId: Prisma.FieldRef<"OrderSettings", 'String'>
   readonly enabled: Prisma.FieldRef<"OrderSettings", 'Boolean'>
+  readonly customerUpdates: Prisma.FieldRef<"OrderSettings", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"OrderSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"OrderSettings", 'DateTime'>
 }

@@ -1,3 +1,4 @@
+import { loadLoyaltyPromptSection } from "../loyalty/loyalty.service.js";
 import { getOrCreateAiSettings, resolveResponseDelaySeconds } from "../ai/ai-settings.service.js";
 import { getAiOrchestrator } from "../ai/ai.factory.js";
 import { buildBusinessHoursPrompt } from "../ai/business-hours.js";
@@ -553,6 +554,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       noticesSection,
       shopSection: await loadShopPromptSection(organizationId).catch(() => null),
       creditSection: buildCreditPromptSection(credit),
+      loyaltySection: await loadLoyaltyPromptSection(organizationId, message.fromJid).catch(() => null),
       welcomeSent,
       topicGateSection: topicGateActive ? buildTopicGateSection(settings.topicGateTopic!.trim()) : null,
       negotiationSection: settings.negotiationEnabled ? buildNegotiationSection() : null,

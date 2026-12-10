@@ -82,6 +82,10 @@ export const ModelName = {
   Appointment: 'Appointment',
   OrderSettings: 'OrderSettings',
   Order: 'Order',
+  LoyaltySettings: 'LoyaltySettings',
+  LoyaltyRedemption: 'LoyaltyRedemption',
+  CustomerWinback: 'CustomerWinback',
+  Courier: 'Courier',
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
   BroadcastRecipient: 'BroadcastRecipient',
@@ -608,6 +612,7 @@ export const OrderSettingsScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
   enabled: 'enabled',
+  customerUpdates: 'customerUpdates',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -633,11 +638,65 @@ export const OrderScalarFieldEnum = {
   paidAt: 'paidAt',
   source: 'source',
   shopRef: 'shopRef',
+  courierId: 'courierId',
+  shippedAt: 'shippedAt',
+  deliveredAt: 'deliveredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const LoyaltySettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  purchasesNeeded: 'purchasesNeeded',
+  reward: 'reward',
+  winbackEnabled: 'winbackEnabled',
+  winbackDays: 'winbackDays',
+  winbackOffer: 'winbackOffer',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoyaltySettingsScalarFieldEnum = (typeof LoyaltySettingsScalarFieldEnum)[keyof typeof LoyaltySettingsScalarFieldEnum]
+
+
+export const LoyaltyRedemptionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type LoyaltyRedemptionScalarFieldEnum = (typeof LoyaltyRedemptionScalarFieldEnum)[keyof typeof LoyaltyRedemptionScalarFieldEnum]
+
+
+export const CustomerWinbackScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  offer: 'offer',
+  sentAt: 'sentAt'
+} as const
+
+export type CustomerWinbackScalarFieldEnum = (typeof CustomerWinbackScalarFieldEnum)[keyof typeof CustomerWinbackScalarFieldEnum]
+
+
+export const CourierScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  phone: 'phone',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourierScalarFieldEnum = (typeof CourierScalarFieldEnum)[keyof typeof CourierScalarFieldEnum]
 
 
 export const AiCorrectionScalarFieldEnum = {

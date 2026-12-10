@@ -160,6 +160,7 @@ export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 export const OrderStatus = {
   NEW: 'NEW',
   CONFIRMED: 'CONFIRMED',
+  SHIPPED: 'SHIPPED',
   DELIVERED: 'DELIVERED',
   CANCELLED: 'CANCELLED'
 } as const

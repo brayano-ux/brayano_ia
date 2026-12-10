@@ -7,6 +7,7 @@ import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
 import { runDailyReports } from "../owner-control/daily-report.job.js";
 import { runCreditReminders } from "../credits/credit-reminders.job.js";
+import { runWinbacks } from "../loyalty/winback.job.js";
 import { runAppointmentReminders } from "../appointments/appointment-reminders.job.js";
 import { runWhatsAppConnectReminders } from "../notifications/whatsapp-connect-reminders.js";
 
@@ -46,6 +47,13 @@ async function tick() {
       return 0;
     });
     if (appointmentReminders) console.log(`📅 ${appointmentReminders} rappel(s) de rendez-vous envoyé(s).`);
+
+    // Un message aux clients partis depuis longtemps (si le commerçant l'a activé).
+    const winbacks = await runWinbacks(whatsappBroadcastDeps).catch((error) => {
+      console.error("❌ Relances des clients inactifs impossibles :", error);
+      return 0;
+    });
+    if (winbacks) console.log(`💌 ${winbacks} client(s) inactif(s) relancé(s).`);
 
     // Bilan du soir sur WhatsApp, à l'heure choisie par chaque entreprise.
     const reports = await runDailyReports(whatsappBroadcastDeps).catch((error) => {

@@ -28,6 +28,10 @@ model Organization {
   appointmentSettings      AppointmentSettings?
   appointments             Appointment[]
   orderSettings            OrderSettings?
+  couriers                 Courier[]
+  loyaltySettings          LoyaltySettings?
+  loyaltyRedemptions       LoyaltyRedemption[]
+  customerWinbacks         CustomerWinback[]
   orders                   Order[]
   aiCorrections            AiCorrection[]
   managerNumbers           ManagerNumber[]
@@ -732,14 +736,18 @@ enum PaymentStatus {
 enum OrderStatus {
   NEW
   CONFIRMED
+  /// En route : confiée à un livreur.
+  SHIPPED
   DELIVERED
   CANCELLED
 }
 
 model OrderSettings {
-  id             String   @id @default(uuid())
-  organizationId String   @unique @map("organization_id")
-  enabled        Boolean  @default(false)
+  id              String   @id @default(uuid())
+  organizationId  String   @unique @map("organization_id")
+  enabled         Boolean  @default(false)
+  /// Messages WhatsApp automatiques au client : commande confirmée, en route, livrée.
+  customerUpdates Boolean  @default(true) @map("customer_updates")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -767,14 +775,82 @@ model Order {
   source          AppointmentSource @default(AI)
   /// Référence du panier de la boutique en ligne (« B-7K2M9Q ») quand la commande vient de la boutique.
   shopRef         String?           @map("shop_ref")
+  courierId       String?           @map("courier_id")
+  shippedAt       DateTime?         @map("shipped_at")
+  deliveredAt     DateTime?         @map("delivered_at")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  courier      Courier?     @relation(fields: [courierId], references: [id], onDelete: SetNull)
 
   @@index([organizationId, createdAt])
   @@index([organizationId, contactJid])
   @@map("orders")
+}
+
+/// Carte de fidélité (« 5 achats = 1 offert ») et relance des clients partis depuis longtemps.
+model LoyaltySettings {
+  id              String   @id @default(uuid())
+  organizationId  String   @unique @map("organization_id")
+  enabled         Boolean  @default(false)
+  purchasesNeeded Int      @default(5) @map("purchases_needed")
+  reward          String   @default("1 article offert")
+  winbackEnabled  Boolean  @default(false) @map("winback_enabled")
+  winbackDays     Int      @default(30) @map("winback_days")
+  winbackOffer    String?  @map("winback_offer")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("loyalty_settings")
+}
+
+/// Cadeau de fidélité utilisé par un client (le propriétaire l'a appliqué à une commande).
+model LoyaltyRedemption {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  contactJid     String   @map("contact_jid")
+  orderId        String?  @map("order_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, contactJid])
+  @@map("loyalty_redemptions")
+}
+
+/// Message « ça fait longtemps » envoyé à un client inactif (un seul par période d'inactivité).
+model CustomerWinback {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  contactJid     String   @map("contact_jid")
+  offer          String?
+  sentAt         DateTime @default(now()) @map("sent_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, contactJid])
+  @@index([organizationId, sentAt])
+  @@map("customer_winbacks")
+}
+
+/// Livreur de l'entreprise : on lui confie les commandes « en route ».
+model Courier {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  name           String
+  phone          String?
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  orders       Order[]
+
+  @@index([organizationId])
+  @@map("couriers")
 }
 
 /// Correction du propriétaire : « dans ce cas, réponds comme ça ». Injectée dans le prompt de CETTE entreprise seulement.

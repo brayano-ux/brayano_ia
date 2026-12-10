@@ -428,6 +428,10 @@ export const ModelName = {
   Appointment: 'Appointment',
   OrderSettings: 'OrderSettings',
   Order: 'Order',
+  LoyaltySettings: 'LoyaltySettings',
+  LoyaltyRedemption: 'LoyaltyRedemption',
+  CustomerWinback: 'CustomerWinback',
+  Courier: 'Courier',
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
   BroadcastRecipient: 'BroadcastRecipient',
@@ -454,7 +458,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "shopSettings" | "shopCart" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
+    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "shopSettings" | "shopCart" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "loyaltySettings" | "loyaltyRedemption" | "customerWinback" | "courier" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2752,6 +2756,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LoyaltySettings: {
+      payload: Prisma.$LoyaltySettingsPayload<ExtArgs>
+      fields: Prisma.LoyaltySettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoyaltySettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoyaltySettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.LoyaltySettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoyaltySettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        findMany: {
+          args: Prisma.LoyaltySettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>[]
+        }
+        create: {
+          args: Prisma.LoyaltySettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        createMany: {
+          args: Prisma.LoyaltySettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LoyaltySettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.LoyaltySettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        update: {
+          args: Prisma.LoyaltySettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.LoyaltySettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoyaltySettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LoyaltySettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.LoyaltySettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltySettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.LoyaltySettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLoyaltySettings>
+        }
+        groupBy: {
+          args: Prisma.LoyaltySettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoyaltySettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoyaltySettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoyaltySettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    LoyaltyRedemption: {
+      payload: Prisma.$LoyaltyRedemptionPayload<ExtArgs>
+      fields: Prisma.LoyaltyRedemptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoyaltyRedemptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoyaltyRedemptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        findFirst: {
+          args: Prisma.LoyaltyRedemptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoyaltyRedemptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        findMany: {
+          args: Prisma.LoyaltyRedemptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>[]
+        }
+        create: {
+          args: Prisma.LoyaltyRedemptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        createMany: {
+          args: Prisma.LoyaltyRedemptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LoyaltyRedemptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>[]
+        }
+        delete: {
+          args: Prisma.LoyaltyRedemptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        update: {
+          args: Prisma.LoyaltyRedemptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.LoyaltyRedemptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoyaltyRedemptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LoyaltyRedemptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.LoyaltyRedemptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoyaltyRedemptionPayload>
+        }
+        aggregate: {
+          args: Prisma.LoyaltyRedemptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLoyaltyRedemption>
+        }
+        groupBy: {
+          args: Prisma.LoyaltyRedemptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoyaltyRedemptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoyaltyRedemptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoyaltyRedemptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerWinback: {
+      payload: Prisma.$CustomerWinbackPayload<ExtArgs>
+      fields: Prisma.CustomerWinbackFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerWinbackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerWinbackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerWinbackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerWinbackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerWinbackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerWinbackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerWinbackCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerWinbackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerWinbackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        update: {
+          args: Prisma.CustomerWinbackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerWinbackDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerWinbackUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerWinbackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerWinbackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerWinbackPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerWinbackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerWinback>
+        }
+        groupBy: {
+          args: Prisma.CustomerWinbackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerWinbackGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerWinbackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerWinbackCountAggregateOutputType> | number
+        }
+      }
+    }
+    Courier: {
+      payload: Prisma.$CourierPayload<ExtArgs>
+      fields: Prisma.CourierFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CourierFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CourierFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        findFirst: {
+          args: Prisma.CourierFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CourierFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        findMany: {
+          args: Prisma.CourierFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>[]
+        }
+        create: {
+          args: Prisma.CourierCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        createMany: {
+          args: Prisma.CourierCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CourierCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>[]
+        }
+        delete: {
+          args: Prisma.CourierDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        update: {
+          args: Prisma.CourierUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        deleteMany: {
+          args: Prisma.CourierDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CourierUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CourierUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>[]
+        }
+        upsert: {
+          args: Prisma.CourierUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourierPayload>
+        }
+        aggregate: {
+          args: Prisma.CourierAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCourier>
+        }
+        groupBy: {
+          args: Prisma.CourierGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourierGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CourierCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourierCountAggregateOutputType> | number
+        }
+      }
+    }
     AiCorrection: {
       payload: Prisma.$AiCorrectionPayload<ExtArgs>
       fields: Prisma.AiCorrectionFieldRefs
@@ -4102,6 +4402,7 @@ export const OrderSettingsScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
   enabled: 'enabled',
+  customerUpdates: 'customerUpdates',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4127,11 +4428,65 @@ export const OrderScalarFieldEnum = {
   paidAt: 'paidAt',
   source: 'source',
   shopRef: 'shopRef',
+  courierId: 'courierId',
+  shippedAt: 'shippedAt',
+  deliveredAt: 'deliveredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const LoyaltySettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  purchasesNeeded: 'purchasesNeeded',
+  reward: 'reward',
+  winbackEnabled: 'winbackEnabled',
+  winbackDays: 'winbackDays',
+  winbackOffer: 'winbackOffer',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoyaltySettingsScalarFieldEnum = (typeof LoyaltySettingsScalarFieldEnum)[keyof typeof LoyaltySettingsScalarFieldEnum]
+
+
+export const LoyaltyRedemptionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type LoyaltyRedemptionScalarFieldEnum = (typeof LoyaltyRedemptionScalarFieldEnum)[keyof typeof LoyaltyRedemptionScalarFieldEnum]
+
+
+export const CustomerWinbackScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  offer: 'offer',
+  sentAt: 'sentAt'
+} as const
+
+export type CustomerWinbackScalarFieldEnum = (typeof CustomerWinbackScalarFieldEnum)[keyof typeof CustomerWinbackScalarFieldEnum]
+
+
+export const CourierScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  phone: 'phone',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourierScalarFieldEnum = (typeof CourierScalarFieldEnum)[keyof typeof CourierScalarFieldEnum]
 
 
 export const AiCorrectionScalarFieldEnum = {
@@ -4912,6 +5267,10 @@ export type GlobalOmitConfig = {
   appointment?: Prisma.AppointmentOmit
   orderSettings?: Prisma.OrderSettingsOmit
   order?: Prisma.OrderOmit
+  loyaltySettings?: Prisma.LoyaltySettingsOmit
+  loyaltyRedemption?: Prisma.LoyaltyRedemptionOmit
+  customerWinback?: Prisma.CustomerWinbackOmit
+  courier?: Prisma.CourierOmit
   aiCorrection?: Prisma.AiCorrectionOmit
   broadcast?: Prisma.BroadcastOmit
   broadcastRecipient?: Prisma.BroadcastRecipientOmit

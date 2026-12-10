@@ -45,6 +45,21 @@
 .order-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: 10px var(--space-4) 10px var(--space-3); border-top: 1px solid var(--border-soft); }
 .order-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-left: auto; }
 
+/* Livraison et fidélité */
+.ship-form { grid-template-columns: minmax(0, 1fr) auto; }
+.ship-form .new-courier { grid-column: 1 / -1; }
+.payment-line.loyalty-line { background: var(--primary-soft); color: var(--text); }
+.payment-line.loyalty-line .icon { color: var(--primary); }
+.order-loyalty { color: var(--text-3); }
+.orders-settings { margin-bottom: var(--space-5); }
+.courier-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.courier-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.courier-list li:last-child { border-bottom: 0; }
+.courier-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.courier-name small { color: var(--text-3); }
+.inline-form { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.inline-form input { flex: 1 1 180px; min-width: 0; }
+
 @media (max-width: 1023px) {
   /* Sur téléphone, le résumé défile horizontalement : il ne repousse pas la liste des commandes. */
   .summary-strip { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); scroll-padding-inline: var(--space-4); }
@@ -58,7 +73,7 @@
   .order-total { min-width: 0; margin-left: 48px; text-align: left; order: 5; flex-basis: calc(100% - 48px); }
   .order-card-body { grid-template-columns: minmax(0, 1fr); padding: 0 var(--space-4) var(--space-3); }
   .payment-line, .payment-form { padding-inline: var(--space-4); }
-  .payment-form { grid-template-columns: minmax(0, 1fr); }
+  .payment-form, .ship-form { grid-template-columns: minmax(0, 1fr); }
   .payment-form-actions > * { flex: 1 1 0; }
   .order-card-foot { padding: 8px var(--space-3); }
   .order-actions { width: 100%; }

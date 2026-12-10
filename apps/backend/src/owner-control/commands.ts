@@ -11,6 +11,7 @@ import {
   CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
 } from "./credit-commands.js";
 import { APPOINTMENT_ACTION_TYPES, type AppointmentAction, appointmentActionSchemas, appointmentPrompt, executeAppointmentAction } from "./appointment-commands.js";
+import { DELIVERY_ACTION_TYPES, DELIVERY_PROMPT, type DeliveryAction, deliveryActionSchemas, executeDeliveryAction } from "./delivery-commands.js";
 import { addNotice, clearNotices, formatDay, isValidDay, listActiveNotices, localToday, removeNotice } from "./notices.js";
 import { buildReportText, collectReport, questionsOf, readReportQuestions, rememberReportQuestions } from "./report.js";
 
@@ -43,6 +44,7 @@ const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("help") }),
   ...creditActionSchemas,
   ...appointmentActionSchemas,
+  ...deliveryActionSchemas,
 ]);
 export type OwnerAction = z.infer<typeof actionSchema>;
 
@@ -79,7 +81,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 📢 « promo -20 % sur tout ce weekend » · « on est fermé lundi »
 🗑️ « retire la promo » · « quelles annonces sont en cours ? »
 📊 « combien j'ai vendu aujourd'hui ? » · « bilan de la semaine »
-🛍️ « commandes à traiter »
+🛍️ « commandes à traiter » · « la commande de Paul part avec Jean » · « Paul est livré »
 ⏸️ « mets l'agent en pause » · « reprends »
 🧠 « si on te demande la livraison à Kribi, dis 2 000 F »
 📒 « Paul doit 12 000 » · « Paul a payé 5 000 » · « qui me doit ? »
@@ -119,6 +121,7 @@ ACTIONS POSSIBLES
 - {"type":"help"} : le propriétaire demande ce qu'il peut faire.
 ${CREDIT_PROMPT}
 ${appointmentPrompt(context.today)}
+${DELIVERY_PROMPT}
 
 ARTICLES (utilise uniquement ces identifiants)
 ${products.length ? JSON.stringify(products) : "Aucun article."}
@@ -181,6 +184,9 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       { organizationId, key: scope.key, now, actor: { source: "WHATSAPP", number: scope.senderNumber, name: null } },
       action as CreditAction,
     );
+  }
+  if (DELIVERY_ACTION_TYPES.has(action.type)) {
+    return executeDeliveryAction({ organizationId, now }, action as DeliveryAction);
   }
   if (APPOINTMENT_ACTION_TYPES.has(action.type)) {
     return executeAppointmentAction({ organizationId, now }, action as AppointmentAction);

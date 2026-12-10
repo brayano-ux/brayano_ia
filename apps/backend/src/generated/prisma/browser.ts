@@ -175,6 +175,26 @@ export type OrderSettings = Prisma.OrderSettingsModel
  */
 export type Order = Prisma.OrderModel
 /**
+ * Model LoyaltySettings
+ * Carte de fidélité (« 5 achats = 1 offert ») et relance des clients partis depuis longtemps.
+ */
+export type LoyaltySettings = Prisma.LoyaltySettingsModel
+/**
+ * Model LoyaltyRedemption
+ * Cadeau de fidélité utilisé par un client (le propriétaire l'a appliqué à une commande).
+ */
+export type LoyaltyRedemption = Prisma.LoyaltyRedemptionModel
+/**
+ * Model CustomerWinback
+ * Message « ça fait longtemps » envoyé à un client inactif (un seul par période d'inactivité).
+ */
+export type CustomerWinback = Prisma.CustomerWinbackModel
+/**
+ * Model Courier
+ * Livreur de l'entreprise : on lui confie les commandes « en route ».
+ */
+export type Courier = Prisma.CourierModel
+/**
  * Model AiCorrection
  * Correction du propriétaire : « dans ce cas, réponds comme ça ». Injectée dans le prompt de CETTE entreprise seulement.
  */

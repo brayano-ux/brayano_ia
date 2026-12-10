@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { prisma } from "../database/client.js";
 import { NotFoundError } from "../shared/errors.js";
+import { loyaltyStatuses } from "../loyalty/loyalty.service.js";
+import { changeOrderStatus, type OrderStatusValue } from "./delivery.service.js";
 import { setPaymentCheckPending } from "../conversations/conversations.service.js";
 import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
@@ -18,6 +20,7 @@ import {
 const STATUS_LABEL: Record<ContactOrder["status"], string> = {
   NEW: "Nouvelle (pas encore confirmée par l'entreprise)",
   CONFIRMED: "Confirmée par l'entreprise",
+  SHIPPED: "En route : confiée au livreur",
   DELIVERED: "Livrée",
   CANCELLED: "Annulée",
 };
@@ -35,12 +38,18 @@ export async function getOrderSettings(organizationId: string) {
   return prisma.orderSettings.upsert({ where: { organizationId }, update: {}, create: { organizationId } });
 }
 
-export async function updateOrderSettings(organizationId: string, input: { enabled: boolean }) {
+export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined }) {
   await getOrderSettings(organizationId);
-  return prisma.orderSettings.update({ where: { organizationId }, data: { enabled: input.enabled } });
+  return prisma.orderSettings.update({
+    where: { organizationId },
+    data: {
+      ...(input.enabled !== undefined ? { enabled: input.enabled } : {}),
+      ...(input.customerUpdates !== undefined ? { customerUpdates: input.customerUpdates } : {}),
+    },
+  });
 }
 
-export const orderStatusSchema = z.enum(["NEW", "CONFIRMED", "DELIVERED", "CANCELLED"]);
+export { orderStatusSchema } from "./delivery.service.js";
 
 export const paymentStatusSchema = z.enum(["UNPAID", "PAID"]);
 export const PAYMENT_METHODS = ["Orange Money", "MTN MoMo", "Espèces", "Virement", "Autre"] as const;
@@ -58,6 +67,7 @@ export async function listOrders(organizationId: string, filters: { status?: str
     },
     orderBy: { createdAt: "desc" },
     take: 300,
+    include: { courier: { select: { id: true, name: true, phone: true } } },
   });
   const conversationIds = [...new Set(orders.filter((order) => order.paymentStatus === "UNPAID" && order.conversationId).map((order) => order.conversationId!))];
   const flagged = conversationIds.length
@@ -65,8 +75,10 @@ export async function listOrders(organizationId: string, filters: { status?: str
         (await prisma.conversation.findMany({ where: { id: { in: conversationIds }, organizationId, paymentCheckPending: true }, select: { id: true } })).map((conversation) => conversation.id),
       )
     : new Set<string>();
+  const loyalty = await loyaltyStatuses(organizationId, orders.map((order) => order.contactJid ?? "")).catch(() => new Map());
   return orders.map((order) => ({
     ...order,
+    loyalty: order.contactJid ? loyalty.get(order.contactJid) ?? null : null,
     proofReceived: order.paymentStatus === "UNPAID" && order.status !== "CANCELLED" && Boolean(order.conversationId && flagged.has(order.conversationId)),
   }));
 }
@@ -109,10 +121,8 @@ export async function getContactOrderState(organizationId: string, contactJid: s
   return { hasRecentOrder: recent > 0, hasOpenNewOrder: openNew > 0 };
 }
 
-export async function updateOrderStatus(organizationId: string, orderId: string, status: z.infer<typeof orderStatusSchema>) {
-  const found = await prisma.order.findFirst({ where: { id: orderId, organizationId } });
-  if (!found) throw new NotFoundError("Commande introuvable.");
-  return prisma.order.update({ where: { id: orderId }, data: { status } });
+export async function updateOrderStatus(organizationId: string, orderId: string, status: OrderStatusValue, courierId?: string | null) {
+  return changeOrderStatus(organizationId, orderId, { status, courierId });
 }
 
 /** Section de prompt : présente seulement si les commandes sont activées ET le catalogue non vide. */
