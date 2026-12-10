@@ -691,6 +691,7 @@ model AppointmentSettings {
   workingHours     Json     @map("working_hours")
   closedDates      Json?    @map("closed_dates")
   serviceLabel     String?  @map("service_label")
+  remindersEnabled Boolean  @default(true) @map("reminders_enabled")
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 
@@ -712,6 +713,7 @@ model Appointment {
   endsAt         DateTime          @map("ends_at")
   status         AppointmentStatus @default(BOOKED)
   source         AppointmentSource @default(AI)
+  reminderSentAt DateTime?         @map("reminder_sent_at")
   createdAt      DateTime          @default(now()) @map("created_at")
   updatedAt      DateTime          @updatedAt @map("updated_at")
 

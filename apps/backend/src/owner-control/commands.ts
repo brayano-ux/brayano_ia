@@ -10,6 +10,7 @@ import { selectCatalogForPrompt } from "../products/catalog-search.js";
 import {
   CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
 } from "./credit-commands.js";
+import { APPOINTMENT_ACTION_TYPES, type AppointmentAction, appointmentActionSchemas, appointmentPrompt, executeAppointmentAction } from "./appointment-commands.js";
 import { addNotice, clearNotices, formatDay, isValidDay, listActiveNotices, localToday, removeNotice } from "./notices.js";
 import { buildReportText, collectReport, questionsOf, readReportQuestions, rememberReportQuestions } from "./report.js";
 
@@ -41,6 +42,7 @@ const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("teach"), questionNumber: z.number().int().positive().nullish(), question: z.string().trim().max(300).nullish(), answer: z.string().trim().min(1).max(1000) }),
   z.object({ type: z.literal("help") }),
   ...creditActionSchemas,
+  ...appointmentActionSchemas,
 ]);
 export type OwnerAction = z.infer<typeof actionSchema>;
 
@@ -81,6 +83,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 ⏸️ « mets l'agent en pause » · « reprends »
 🧠 « si on te demande la livraison à Kribi, dis 2 000 F »
 📒 « Paul doit 12 000 » · « Paul a payé 5 000 » · « qui me doit ? »
+📅 « mets Paul jeudi à 10 h » · « mes rendez-vous de demain » · « annule le rendez-vous de Awa »
 
 Chaque soir, je vous envoie aussi le bilan de la journée.`;
 
@@ -115,6 +118,7 @@ ACTIONS POSSIBLES
 - {"type":"teach","questionNumber":2,"question":null,"answer":"…"} : apprendre une réponse à l'agent. "questionNumber" = numéro d'une question sans réponse du dernier bilan (le propriétaire écrit « pour la 2, … ») ; sinon mets "question" = la question des clients concernée, avec les mots du propriétaire, et questionNumber null.
 - {"type":"help"} : le propriétaire demande ce qu'il peut faire.
 ${CREDIT_PROMPT}
+${appointmentPrompt(context.today)}
 
 ARTICLES (utilise uniquement ces identifiants)
 ${products.length ? JSON.stringify(products) : "Aucun article."}
@@ -177,6 +181,9 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       { organizationId, key: scope.key, now, actor: { source: "WHATSAPP", number: scope.senderNumber, name: null } },
       action as CreditAction,
     );
+  }
+  if (APPOINTMENT_ACTION_TYPES.has(action.type)) {
+    return executeAppointmentAction({ organizationId, now }, action as AppointmentAction);
   }
   const product = "productId" in action ? context.products.find((entry) => entry.id === action.productId) : undefined;
   switch (action.type) {

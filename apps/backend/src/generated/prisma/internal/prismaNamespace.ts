@@ -4069,6 +4069,7 @@ export const AppointmentSettingsScalarFieldEnum = {
   workingHours: 'workingHours',
   closedDates: 'closedDates',
   serviceLabel: 'serviceLabel',
+  remindersEnabled: 'remindersEnabled',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4089,6 +4090,7 @@ export const AppointmentScalarFieldEnum = {
   endsAt: 'endsAt',
   status: 'status',
   source: 'source',
+  reminderSentAt: 'reminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

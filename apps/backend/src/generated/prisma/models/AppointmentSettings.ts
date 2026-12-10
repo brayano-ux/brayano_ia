@@ -53,6 +53,7 @@ export type AppointmentSettingsMinAggregateOutputType = {
   minNoticeMinutes: number | null
   horizonDays: number | null
   serviceLabel: string | null
+  remindersEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +69,7 @@ export type AppointmentSettingsMaxAggregateOutputType = {
   minNoticeMinutes: number | null
   horizonDays: number | null
   serviceLabel: string | null
+  remindersEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -85,6 +87,7 @@ export type AppointmentSettingsCountAggregateOutputType = {
   workingHours: number
   closedDates: number
   serviceLabel: number
+  remindersEnabled: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -118,6 +121,7 @@ export type AppointmentSettingsMinAggregateInputType = {
   minNoticeMinutes?: true
   horizonDays?: true
   serviceLabel?: true
+  remindersEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -133,6 +137,7 @@ export type AppointmentSettingsMaxAggregateInputType = {
   minNoticeMinutes?: true
   horizonDays?: true
   serviceLabel?: true
+  remindersEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -150,6 +155,7 @@ export type AppointmentSettingsCountAggregateInputType = {
   workingHours?: true
   closedDates?: true
   serviceLabel?: true
+  remindersEnabled?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -254,6 +260,7 @@ export type AppointmentSettingsGroupByOutputType = {
   workingHours: runtime.JsonValue
   closedDates: runtime.JsonValue | null
   serviceLabel: string | null
+  remindersEnabled: boolean
   createdAt: Date
   updatedAt: Date
   _count: AppointmentSettingsCountAggregateOutputType | null
@@ -294,6 +301,7 @@ export type AppointmentSettingsWhereInput = {
   workingHours?: Prisma.JsonFilter<"AppointmentSettings">
   closedDates?: Prisma.JsonNullableFilter<"AppointmentSettings">
   serviceLabel?: Prisma.StringNullableFilter<"AppointmentSettings"> | string | null
+  remindersEnabled?: Prisma.BoolFilter<"AppointmentSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AppointmentSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AppointmentSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -312,6 +320,7 @@ export type AppointmentSettingsOrderByWithRelationInput = {
   workingHours?: Prisma.SortOrder
   closedDates?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -333,6 +342,7 @@ export type AppointmentSettingsWhereUniqueInput = Prisma.AtLeast<{
   workingHours?: Prisma.JsonFilter<"AppointmentSettings">
   closedDates?: Prisma.JsonNullableFilter<"AppointmentSettings">
   serviceLabel?: Prisma.StringNullableFilter<"AppointmentSettings"> | string | null
+  remindersEnabled?: Prisma.BoolFilter<"AppointmentSettings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AppointmentSettings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AppointmentSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -351,6 +361,7 @@ export type AppointmentSettingsOrderByWithAggregationInput = {
   workingHours?: Prisma.SortOrder
   closedDates?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AppointmentSettingsCountOrderByAggregateInput
@@ -376,6 +387,7 @@ export type AppointmentSettingsScalarWhereWithAggregatesInput = {
   workingHours?: Prisma.JsonWithAggregatesFilter<"AppointmentSettings">
   closedDates?: Prisma.JsonNullableWithAggregatesFilter<"AppointmentSettings">
   serviceLabel?: Prisma.StringNullableWithAggregatesFilter<"AppointmentSettings"> | string | null
+  remindersEnabled?: Prisma.BoolWithAggregatesFilter<"AppointmentSettings"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AppointmentSettings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AppointmentSettings"> | Date | string
 }
@@ -392,6 +404,7 @@ export type AppointmentSettingsCreateInput = {
   workingHours: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: string | null
+  remindersEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentSettingsInput
@@ -410,6 +423,7 @@ export type AppointmentSettingsUncheckedCreateInput = {
   workingHours: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: string | null
+  remindersEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -426,6 +440,7 @@ export type AppointmentSettingsUpdateInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentSettingsNestedInput
@@ -444,6 +459,7 @@ export type AppointmentSettingsUncheckedUpdateInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -461,6 +477,7 @@ export type AppointmentSettingsCreateManyInput = {
   workingHours: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: string | null
+  remindersEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -477,6 +494,7 @@ export type AppointmentSettingsUpdateManyMutationInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -494,6 +512,7 @@ export type AppointmentSettingsUncheckedUpdateManyInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -516,6 +535,7 @@ export type AppointmentSettingsCountOrderByAggregateInput = {
   workingHours?: Prisma.SortOrder
   closedDates?: Prisma.SortOrder
   serviceLabel?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -539,6 +559,7 @@ export type AppointmentSettingsMaxOrderByAggregateInput = {
   minNoticeMinutes?: Prisma.SortOrder
   horizonDays?: Prisma.SortOrder
   serviceLabel?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -554,6 +575,7 @@ export type AppointmentSettingsMinOrderByAggregateInput = {
   minNoticeMinutes?: Prisma.SortOrder
   horizonDays?: Prisma.SortOrder
   serviceLabel?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -610,6 +632,7 @@ export type AppointmentSettingsCreateWithoutOrganizationInput = {
   workingHours: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: string | null
+  remindersEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -626,6 +649,7 @@ export type AppointmentSettingsUncheckedCreateWithoutOrganizationInput = {
   workingHours: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: string | null
+  remindersEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -658,6 +682,7 @@ export type AppointmentSettingsUpdateWithoutOrganizationInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -674,6 +699,7 @@ export type AppointmentSettingsUncheckedUpdateWithoutOrganizationInput = {
   workingHours?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   closedDates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   serviceLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -693,6 +719,7 @@ export type AppointmentSettingsSelect<ExtArgs extends runtime.Types.Extensions.I
   workingHours?: boolean
   closedDates?: boolean
   serviceLabel?: boolean
+  remindersEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -711,6 +738,7 @@ export type AppointmentSettingsSelectCreateManyAndReturn<ExtArgs extends runtime
   workingHours?: boolean
   closedDates?: boolean
   serviceLabel?: boolean
+  remindersEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -729,6 +757,7 @@ export type AppointmentSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime
   workingHours?: boolean
   closedDates?: boolean
   serviceLabel?: boolean
+  remindersEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -747,11 +776,12 @@ export type AppointmentSettingsSelectScalar = {
   workingHours?: boolean
   closedDates?: boolean
   serviceLabel?: boolean
+  remindersEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AppointmentSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "enabled" | "timezone" | "slotMinutes" | "bufferMinutes" | "capacity" | "minNoticeMinutes" | "horizonDays" | "workingHours" | "closedDates" | "serviceLabel" | "createdAt" | "updatedAt", ExtArgs["result"]["appointmentSettings"]>
+export type AppointmentSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "enabled" | "timezone" | "slotMinutes" | "bufferMinutes" | "capacity" | "minNoticeMinutes" | "horizonDays" | "workingHours" | "closedDates" | "serviceLabel" | "remindersEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["appointmentSettings"]>
 export type AppointmentSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -780,6 +810,7 @@ export type $AppointmentSettingsPayload<ExtArgs extends runtime.Types.Extensions
     workingHours: runtime.JsonValue
     closedDates: runtime.JsonValue | null
     serviceLabel: string | null
+    remindersEnabled: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["appointmentSettings"]>
@@ -1218,6 +1249,7 @@ export interface AppointmentSettingsFieldRefs {
   readonly workingHours: Prisma.FieldRef<"AppointmentSettings", 'Json'>
   readonly closedDates: Prisma.FieldRef<"AppointmentSettings", 'Json'>
   readonly serviceLabel: Prisma.FieldRef<"AppointmentSettings", 'String'>
+  readonly remindersEnabled: Prisma.FieldRef<"AppointmentSettings", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"AppointmentSettings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AppointmentSettings", 'DateTime'>
 }

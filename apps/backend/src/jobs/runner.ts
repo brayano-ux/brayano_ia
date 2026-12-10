@@ -7,6 +7,7 @@ import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
 import { runDailyReports } from "../owner-control/daily-report.job.js";
 import { runCreditReminders } from "../credits/credit-reminders.job.js";
+import { runAppointmentReminders } from "../appointments/appointment-reminders.job.js";
 import { runWhatsAppConnectReminders } from "../notifications/whatsapp-connect-reminders.js";
 
 const TICK_MS = 5 * 60_000;
@@ -38,6 +39,13 @@ async function tick() {
       return null;
     });
     if (credits?.sent) console.log(`💰 ${credits.sent} rappel(s) de crédit envoyé(s).`);
+
+    // Rappel au client la veille de son rendez-vous.
+    const appointmentReminders = await runAppointmentReminders(whatsappBroadcastDeps).catch((error) => {
+      console.error("❌ Rappels de rendez-vous impossibles :", error);
+      return 0;
+    });
+    if (appointmentReminders) console.log(`📅 ${appointmentReminders} rappel(s) de rendez-vous envoyé(s).`);
 
     // Bilan du soir sur WhatsApp, à l'heure choisie par chaque entreprise.
     const reports = await runDailyReports(whatsappBroadcastDeps).catch((error) => {
