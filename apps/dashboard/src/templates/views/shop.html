@@ -1,0 +1,55 @@
+<!-- VUE : BOUTIQUE — la boutique en ligne publique : lien à partager, réglages, commandes reçues par ce canal. -->
+<section id="shop-view" class="view hidden">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Boutique en ligne</h1>
+      <p class="page-subtitle">Un lien à partager sur votre statut WhatsApp et sur Facebook. Vos clients choisissent leurs articles, puis WhatsApp s’ouvre avec la commande déjà écrite : elle arrive dans la conversation et dans « Commandes ».</p>
+    </div>
+  </header>
+
+  <div id="shop-summary" class="summary-strip"></div>
+
+  <section class="card card-pad shop-link-card">
+    <div class="setting-row">
+      <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-store"/></svg></span>
+      <div class="setting-text">
+        <p class="setting-title">Boutique ouverte</p>
+        <p class="setting-desc" id="shop-state">Fermée : le lien affiche « Boutique introuvable ».</p>
+      </div>
+      <label class="switch switch-success"><input id="shop-enabled" type="checkbox" aria-label="Ouvrir la boutique en ligne" /><span class="switch-track" aria-hidden="true"></span></label>
+    </div>
+    <div class="shop-link">
+      <a id="shop-url" class="shop-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <div class="shop-link-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="shop-copy"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>Copier le lien</button>
+        <a class="btn btn-secondary btn-sm" id="shop-share-wa" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>Partager sur WhatsApp</a>
+        <a class="btn btn-secondary btn-sm" id="shop-share-fb" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>Facebook</a>
+      </div>
+    </div>
+    <p id="shop-number-warning" class="tip tip-warning hidden"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg><span id="shop-number-text"></span></p>
+  </section>
+
+  <form id="shop-form" class="card card-pad form-grid">
+    <h2 class="card-title">Présentation</h2>
+    <label class="field">
+      <span class="field-label">Adresse de la boutique</span>
+      <span class="input-prefix"><span id="shop-base" class="input-prefix-text"></span><input id="shop-slug" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="boutique-awa" /></span>
+      <small class="field-help">Lettres minuscules sans accent, chiffres et tirets. Changer l’adresse rend l’ancien lien inutilisable.</small>
+    </label>
+    <label class="field">
+      <span class="field-label">Phrase d’accueil <span class="optional">facultatif</span></span>
+      <input id="shop-description" type="text" maxlength="300" placeholder="Ex. Robes wax et sacs, livrés partout à Douala" />
+    </label>
+    <label class="field">
+      <span class="field-label">Livraison <span class="optional">facultatif</span></span>
+      <input id="shop-delivery" type="text" maxlength="300" placeholder="Ex. Livraison à Douala : 1 000 FCFA, paiement à la réception" />
+    </label>
+    <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Les articles affichés sont ceux de la page « Produits » (photo, prix, rupture de stock). Le prix d’une commande est toujours revérifié par le serveur.</span></p>
+    <div class="form-actions"><button type="submit" class="btn btn-primary" id="shop-save">Enregistrer</button></div>
+  </form>
+
+  <section class="card card-pad stack" aria-labelledby="reviews-title">
+    <div class="pane-head"><h2 id="reviews-title">Avis clients</h2><p>Après chaque livraison, l’agent demande une note de 1 à 5. Les avis visibles s’affichent en haut de votre boutique.</p></div>
+    <div id="shop-reviews"></div>
+  </section>
+</section>

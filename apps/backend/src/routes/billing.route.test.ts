@@ -21,6 +21,8 @@ vi.mock("../database/client.js", () => ({
     billingSubscription: { upsert: vi.fn(async () => ({})), count: vi.fn(async () => 0) },
     $transaction: vi.fn(async (callback) => callback({
       billingPayment: { updateMany: transactionMock.paymentUpdateMany },
+      // Pas de parrainage dans ces tests : aucun jour offert, aucun parrain.
+      organization: { findUnique: vi.fn(async () => null), updateMany: vi.fn(async () => ({ count: 0 })) },
       billingSubscription: {
         findUnique: transactionMock.subscriptionFindUnique,
         upsert: transactionMock.subscriptionUpsert,

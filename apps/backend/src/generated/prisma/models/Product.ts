@@ -33,6 +33,7 @@ export type ProductMinAggregateOutputType = {
   price: string | null
   imageUrl: string | null
   active: boolean | null
+  outOfStock: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type ProductMaxAggregateOutputType = {
   price: string | null
   imageUrl: string | null
   active: boolean | null
+  outOfStock: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +61,7 @@ export type ProductCountAggregateOutputType = {
   price: number
   imageUrl: number
   active: number
+  outOfStock: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +77,7 @@ export type ProductMinAggregateInputType = {
   price?: true
   imageUrl?: true
   active?: true
+  outOfStock?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +91,7 @@ export type ProductMaxAggregateInputType = {
   price?: true
   imageUrl?: true
   active?: true
+  outOfStock?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type ProductCountAggregateInputType = {
   price?: true
   imageUrl?: true
   active?: true
+  outOfStock?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +192,7 @@ export type ProductGroupByOutputType = {
   price: string | null
   imageUrl: string | null
   active: boolean
+  outOfStock: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProductCountAggregateOutputType | null
@@ -220,6 +227,7 @@ export type ProductWhereInput = {
   price?: Prisma.StringNullableFilter<"Product"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
   active?: Prisma.BoolFilter<"Product"> | boolean
+  outOfStock?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -235,6 +243,7 @@ export type ProductOrderByWithRelationInput = {
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
+  outOfStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -253,6 +262,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   price?: Prisma.StringNullableFilter<"Product"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
   active?: Prisma.BoolFilter<"Product"> | boolean
+  outOfStock?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -268,6 +278,7 @@ export type ProductOrderByWithAggregationInput = {
   price?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
+  outOfStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
@@ -287,6 +298,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   price?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   active?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  outOfStock?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
 }
@@ -299,6 +311,7 @@ export type ProductCreateInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
@@ -314,6 +327,7 @@ export type ProductUncheckedCreateInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ProductImageUncheckedCreateNestedOneWithoutProductInput
@@ -327,6 +341,7 @@ export type ProductUpdateInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
@@ -342,6 +357,7 @@ export type ProductUncheckedUpdateInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ProductImageUncheckedUpdateOneWithoutProductNestedInput
@@ -356,6 +372,7 @@ export type ProductCreateManyInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -368,6 +385,7 @@ export type ProductUpdateManyMutationInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -381,6 +399,7 @@ export type ProductUncheckedUpdateManyInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -404,6 +423,7 @@ export type ProductCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  outOfStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +437,7 @@ export type ProductMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  outOfStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -430,6 +451,7 @@ export type ProductMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  outOfStock?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -503,6 +525,7 @@ export type ProductCreateWithoutOrganizationInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ProductImageCreateNestedOneWithoutProductInput
@@ -516,6 +539,7 @@ export type ProductUncheckedCreateWithoutOrganizationInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   image?: Prisma.ProductImageUncheckedCreateNestedOneWithoutProductInput
@@ -559,6 +583,7 @@ export type ProductScalarWhereInput = {
   price?: Prisma.StringNullableFilter<"Product"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
   active?: Prisma.BoolFilter<"Product"> | boolean
+  outOfStock?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
 }
@@ -571,6 +596,7 @@ export type ProductCreateWithoutImageInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutProductsInput
@@ -585,6 +611,7 @@ export type ProductUncheckedCreateWithoutImageInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -613,6 +640,7 @@ export type ProductUpdateWithoutImageInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutProductsNestedInput
@@ -627,6 +655,7 @@ export type ProductUncheckedUpdateWithoutImageInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -639,6 +668,7 @@ export type ProductCreateManyOrganizationInput = {
   price?: string | null
   imageUrl?: string | null
   active?: boolean
+  outOfStock?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -651,6 +681,7 @@ export type ProductUpdateWithoutOrganizationInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ProductImageUpdateOneWithoutProductNestedInput
@@ -664,6 +695,7 @@ export type ProductUncheckedUpdateWithoutOrganizationInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   image?: Prisma.ProductImageUncheckedUpdateOneWithoutProductNestedInput
@@ -677,6 +709,7 @@ export type ProductUncheckedUpdateManyWithoutOrganizationInput = {
   price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  outOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -692,6 +725,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   price?: boolean
   imageUrl?: boolean
   active?: boolean
+  outOfStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -707,6 +741,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   price?: boolean
   imageUrl?: boolean
   active?: boolean
+  outOfStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -721,6 +756,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   price?: boolean
   imageUrl?: boolean
   active?: boolean
+  outOfStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -735,11 +771,12 @@ export type ProductSelectScalar = {
   price?: boolean
   imageUrl?: boolean
   active?: boolean
+  outOfStock?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "category" | "price" | "imageUrl" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "category" | "price" | "imageUrl" | "active" | "outOfStock" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   image?: boolean | Prisma.Product$imageArgs<ExtArgs>
@@ -766,6 +803,10 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     price: string | null
     imageUrl: string | null
     active: boolean
+    /**
+     * En rupture : l'agent connaît l'article mais dit qu'il n'est pas disponible et ne le vend pas.
+     */
+    outOfStock: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["product"]>
@@ -1201,6 +1242,7 @@ export interface ProductFieldRefs {
   readonly price: Prisma.FieldRef<"Product", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Product", 'String'>
   readonly active: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly outOfStock: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
 }

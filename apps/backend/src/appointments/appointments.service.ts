@@ -46,6 +46,7 @@ export const appointmentSettingsInputSchema = z.object({
   workingHours: workingHoursSchema.optional(),
   closedDates: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).max(400).optional(),
   serviceLabel: z.string().trim().max(160).nullable().optional(),
+  remindersEnabled: z.boolean().optional(),
 });
 
 export type AppointmentSettingsInput = z.infer<typeof appointmentSettingsInputSchema>;
@@ -177,14 +178,14 @@ export async function createManualAppointment(
 type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
 
 /** Verrou par entreprise : deux réservations simultanées ne peuvent pas prendre le même créneau. */
-async function runInAgendaTransaction<T>(organizationId: string, work: (tx: Tx) => Promise<T>): Promise<T> {
+export async function runInAgendaTransaction<T>(organizationId: string, work: (tx: Tx) => Promise<T>): Promise<T> {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`agenda:${organizationId}`}))`;
     return work(tx);
   });
 }
 
-async function loadBusy(tx: Tx, organizationId: string, localDate: string) {
+export async function loadBusy(tx: Tx, organizationId: string, localDate: string) {
   const center = new Date(`${localDate}T12:00:00Z`);
   const rows = await tx.appointment.findMany({
     where: {
@@ -362,7 +363,7 @@ export async function applyAiBooking(
       } else if (result.kind === "reschedule") {
         await tx.appointment.update({
           where: { id: result.appointmentId },
-          data: { startsAt: result.startsAt, endsAt: result.endsAt, ...(result.service ? { service: result.service } : {}) },
+          data: { startsAt: result.startsAt, endsAt: result.endsAt, reminderSentAt: null, ...(result.service ? { service: result.service } : {}) },
         });
       } else if (result.kind === "cancel") {
         await tx.appointment.update({ where: { id: result.appointmentId }, data: { status: "CANCELLED" } });

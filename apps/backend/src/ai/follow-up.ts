@@ -32,7 +32,7 @@ export function isDueForFollowUp(candidate: FollowUpCandidate, rules: FollowUpRu
   if (lastMessage.direction !== "OUTBOUND" || lastMessage.author !== "AI") return false;
 
   const meta = (lastMessage.aiMeta ?? {}) as { kind?: string; intent?: string; nextAction?: string };
-  if (meta.kind === "welcome" || meta.kind === "opt_out" || meta.kind === "broadcast") return false;
+  if (meta.kind === "welcome" || meta.kind === "opt_out" || meta.kind === "broadcast" || meta.kind === "credit_reminder" || meta.kind === "appointment_reminder" || meta.kind === "winback" || meta.kind === "order_update" || meta.kind === "review_thanks") return false;
   if (meta.nextAction === "stop" || (meta.intent && QUIET_INTENTS.has(meta.intent))) return false;
 
   const elapsedMs = now.getTime() - lastMessage.createdAt.getTime();

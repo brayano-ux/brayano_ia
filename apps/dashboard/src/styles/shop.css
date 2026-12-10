@@ -1,0 +1,22 @@
+/* Boutique en ligne : lien public et réglages. */
+.shop-link-card { display: grid; gap: var(--space-3); }
+.shop-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3); border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface-2); }
+.shop-url { font-weight: 600; word-break: break-all; }
+.shop-link-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.input-prefix { display: flex; align-items: stretch; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+.input-prefix-text { display: flex; align-items: center; padding: 0 var(--space-2); background: var(--surface-2); color: var(--text-muted); font-size: var(--text-sm); white-space: nowrap; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.input-prefix input { border: 0; border-radius: 0; flex: 1; min-width: 0; }
+.tip-warning { color: var(--warning-text, var(--text)); }
+#shop-form .card-title { margin: 0; }
+
+/* Avis clients */
+.reviews-score { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.reviews-score strong { font-size: 1.75rem; line-height: 1; }
+.stars { color: #e5a00d; letter-spacing: 1px; }
+.reviews-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.review-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border-soft); }
+.review-item p { margin: 0; }
+.review-item.is-hidden { opacity: .55; }
+.review-comment { margin-top: 4px !important; color: var(--muted); }
+.referral-card { display: grid; gap: 14px; }
+.referral-card .setting-title { font-size: 1rem; margin: 0; }

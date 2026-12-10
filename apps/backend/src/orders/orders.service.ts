@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { prisma } from "../database/client.js";
 import { NotFoundError } from "../shared/errors.js";
+import { loyaltyStatuses } from "../loyalty/loyalty.service.js";
+import { changeOrderStatus, type OrderStatusValue } from "./delivery.service.js";
 import { setPaymentCheckPending } from "../conversations/conversations.service.js";
 import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
@@ -18,6 +20,7 @@ import {
 const STATUS_LABEL: Record<ContactOrder["status"], string> = {
   NEW: "Nouvelle (pas encore confirmée par l'entreprise)",
   CONFIRMED: "Confirmée par l'entreprise",
+  SHIPPED: "En route : confiée au livreur",
   DELIVERED: "Livrée",
   CANCELLED: "Annulée",
 };
@@ -35,12 +38,19 @@ export async function getOrderSettings(organizationId: string) {
   return prisma.orderSettings.upsert({ where: { organizationId }, update: {}, create: { organizationId } });
 }
 
-export async function updateOrderSettings(organizationId: string, input: { enabled: boolean }) {
+export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined; reviewRequests?: boolean | undefined }) {
   await getOrderSettings(organizationId);
-  return prisma.orderSettings.update({ where: { organizationId }, data: { enabled: input.enabled } });
+  return prisma.orderSettings.update({
+    where: { organizationId },
+    data: {
+      ...(input.enabled !== undefined ? { enabled: input.enabled } : {}),
+      ...(input.customerUpdates !== undefined ? { customerUpdates: input.customerUpdates } : {}),
+      ...(input.reviewRequests !== undefined ? { reviewRequests: input.reviewRequests } : {}),
+    },
+  });
 }
 
-export const orderStatusSchema = z.enum(["NEW", "CONFIRMED", "DELIVERED", "CANCELLED"]);
+export { orderStatusSchema } from "./delivery.service.js";
 
 export const paymentStatusSchema = z.enum(["UNPAID", "PAID"]);
 export const PAYMENT_METHODS = ["Orange Money", "MTN MoMo", "Espèces", "Virement", "Autre"] as const;
@@ -58,6 +68,7 @@ export async function listOrders(organizationId: string, filters: { status?: str
     },
     orderBy: { createdAt: "desc" },
     take: 300,
+    include: { courier: { select: { id: true, name: true, phone: true } } },
   });
   const conversationIds = [...new Set(orders.filter((order) => order.paymentStatus === "UNPAID" && order.conversationId).map((order) => order.conversationId!))];
   const flagged = conversationIds.length
@@ -65,8 +76,10 @@ export async function listOrders(organizationId: string, filters: { status?: str
         (await prisma.conversation.findMany({ where: { id: { in: conversationIds }, organizationId, paymentCheckPending: true }, select: { id: true } })).map((conversation) => conversation.id),
       )
     : new Set<string>();
+  const loyalty = await loyaltyStatuses(organizationId, orders.map((order) => order.contactJid ?? "")).catch(() => new Map());
   return orders.map((order) => ({
     ...order,
+    loyalty: order.contactJid ? loyalty.get(order.contactJid) ?? null : null,
     proofReceived: order.paymentStatus === "UNPAID" && order.status !== "CANCELLED" && Boolean(order.conversationId && flagged.has(order.conversationId)),
   }));
 }
@@ -109,10 +122,8 @@ export async function getContactOrderState(organizationId: string, contactJid: s
   return { hasRecentOrder: recent > 0, hasOpenNewOrder: openNew > 0 };
 }
 
-export async function updateOrderStatus(organizationId: string, orderId: string, status: z.infer<typeof orderStatusSchema>) {
-  const found = await prisma.order.findFirst({ where: { id: orderId, organizationId } });
-  if (!found) throw new NotFoundError("Commande introuvable.");
-  return prisma.order.update({ where: { id: orderId }, data: { status } });
+export async function updateOrderStatus(organizationId: string, orderId: string, status: OrderStatusValue, courierId?: string | null) {
+  return changeOrderStatus(organizationId, orderId, { status, courierId });
 }
 
 /** Section de prompt : présente seulement si les commandes sont activées ET le catalogue non vide. */
@@ -181,7 +192,8 @@ export async function previewAiOrder(
     const decision = decideOrderCancellation(simulatedLatest ? [{ id: "simulated", status: "NEW", createdAt: new Date() }] : []);
     return { decision, outcome: { ...describeOrderOutcome(decision), kind: decision.kind }, order: null as null | { items: Array<{ quantity: number; name: string }>; total: number | null; address: string } };
   }
-  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true } });
+  // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
+  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true } });
   const decision = decideOrder({ request, catalog, fallbackName: "Client test", fallbackPhone: null });
   return {
     decision,
@@ -200,9 +212,10 @@ export async function applyAiOrder(
     if (request.action === "cancel") {
       return await applyOrderCancellation(context);
     }
+    // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
     const catalog = await prisma.product.findMany({
       where: { organizationId: context.organizationId, active: true },
-      select: { id: true, name: true, price: true },
+      select: { id: true, name: true, price: true, outOfStock: true },
     });
     const decision = decideOrder({
       request,
@@ -242,22 +255,13 @@ export async function applyAiOrder(
       },
     });
 
-    void notifyOrganizationAdmins(context.organizationId, (organizationName) =>
-      buildOrderEmail({
-        organizationName,
-        prospect: { name: decision.customerName, phone: decision.phone ?? context.contactPhone },
-        items: decision.items,
-        totalLabel: decision.total !== null ? formatAmount(decision.total) : null,
-        address: decision.address,
-        notes: decision.notes,
-      }),
-    );
-    const orderTotal = decision.total !== null ? ` · ${formatAmount(decision.total)}` : "";
-    void notifyOrganizationPush(context.organizationId, {
-      category: "orders",
-      title: `🛍️ Nouvelle commande de ${customerLabel(decision.customerName, decision.phone ?? context.contactPhone)}`,
-      body: `${decision.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
-      url: "#/commandes",
+    notifyNewOrder(context.organizationId, {
+      customerName: decision.customerName,
+      phone: decision.phone ?? context.contactPhone ?? null,
+      items: decision.items,
+      total: decision.total,
+      address: decision.address,
+      notes: decision.notes,
       tag: `order-${context.conversationId}`,
     });
     return { ...describeOrderOutcome(decision), kind: "create" };
@@ -265,6 +269,38 @@ export async function applyAiOrder(
     console.error(`❌ [orders:${context.organizationId}] Échec de l'enregistrement de la commande :`, error);
     return null;
   }
+}
+
+/** Prévient le propriétaire d'une nouvelle commande (email et notification sur le téléphone). Ne lève jamais. */
+export function notifyNewOrder(organizationId: string, order: {
+  customerName: string;
+  phone: string | null;
+  items: Array<{ quantity: number; name: string; unitPrice: string | null }>;
+  total: number | null;
+  address: string;
+  notes: string | null;
+  tag: string;
+  /** « depuis la boutique en ligne » : précisé dans le titre de la notification. */
+  origin?: string | undefined;
+}): void {
+  void notifyOrganizationAdmins(organizationId, (organizationName) =>
+    buildOrderEmail({
+      organizationName,
+      prospect: { name: order.customerName, phone: order.phone },
+      items: order.items,
+      totalLabel: order.total !== null ? formatAmount(order.total) : null,
+      address: order.address,
+      notes: order.notes,
+    }),
+  );
+  const orderTotal = order.total !== null ? ` · ${formatAmount(order.total)}` : "";
+  void notifyOrganizationPush(organizationId, {
+    category: "orders",
+    title: `🛍️ Nouvelle commande${order.origin ? ` ${order.origin}` : ""} de ${customerLabel(order.customerName, order.phone)}`,
+    body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
+    url: "#/commandes",
+    tag: order.tag,
+  });
 }
 
 async function applyOrderCancellation(context: OrderContext): Promise<ActionOutcome> {

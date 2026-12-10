@@ -39,6 +39,8 @@ export interface AiSettingsInput {
   shopLatitude?: number | null | undefined;
   shopLongitude?: number | null | undefined;
   shopLocationLabel?: string | null | undefined;
+  voiceReplyMode?: "off" | "mirror" | "always" | undefined;
+  voiceGender?: "female" | "male" | undefined;
 }
 
 export function resolveResponseDelaySeconds(value: unknown): ResponseDelaySeconds {
@@ -110,6 +112,8 @@ export async function updateAiSettings(organizationId: string, input: AiSettings
     ...(input.shopLatitude !== undefined ? { shopLatitude: input.shopLatitude } : {}),
     ...(input.shopLongitude !== undefined ? { shopLongitude: input.shopLongitude } : {}),
     ...(input.shopLocationLabel !== undefined ? { shopLocationLabel: input.shopLocationLabel?.trim() || null } : {}),
+    ...(input.voiceReplyMode !== undefined ? { voiceReplyMode: input.voiceReplyMode } : {}),
+    ...(input.voiceGender !== undefined ? { voiceGender: input.voiceGender } : {}),
   };
 
   return prisma.aiSettings.upsert({

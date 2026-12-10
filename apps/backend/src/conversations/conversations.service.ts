@@ -132,6 +132,7 @@ export async function recordOutboundMessage(input: RecordOutboundMessageInput) {
       type: "TEXT",
       content: input.text,
       ...(input.aiMeta ? { aiMeta: input.aiMeta } : {}),
+      ...(input.createdAt ? { createdAt: input.createdAt } : {}),
     },
   });
 }
@@ -243,9 +244,8 @@ export async function listProspectsForExport(organizationId: string) {
   });
 }
 
-export function shouldReactivateAiAfterHandoff(lastHandoffAt: Date | string): boolean {
+export function shouldReactivateAiAfterHandoff(lastHandoffAt: Date | string, now: Date = new Date()): boolean {
   const handoffAt = new Date(lastHandoffAt);
-  const now = new Date();
   const twentyFourHoursMs = 24 * 60 * 60 * 1000;
 
   return now.getTime() - handoffAt.getTime() >= twentyFourHoursMs;

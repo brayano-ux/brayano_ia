@@ -48,6 +48,16 @@ describe("decideOrder", () => {
     expect(decision.kind).toBe("unknown_product");
   });
 
+  it("refuses an out-of-stock product with a clear message, before asking for the address", () => {
+    const stocked = catalog.map((product) => (product.id === A ? { ...product, outOfStock: true } : product));
+    const decision = decideOrder({ ...base, catalog: stocked, request: { action: "create", items: [{ productId: A, quantity: 1 }, { productId: B, quantity: 1 }], customerName: "Awa" } });
+    expect(decision).toEqual({ kind: "out_of_stock", names: [catalog.find((product) => product.id === A)!.name] });
+    const outcome = describeOrderOutcome(decision);
+    expect(outcome.appendToReply).toBeNull();
+    expect(outcome.replaceReply).toContain("n'est plus disponible");
+    expect(outcome.replaceReply).toContain(catalog.find((product) => product.id === A)!.name);
+  });
+
   it("asks for the missing address or name instead of saving an incomplete order", () => {
     expect(decideOrder({ ...base, request: { action: "create", items: [{ productId: A, quantity: 1 }], customerName: "Awa" } })).toEqual({ kind: "missing", fields: ["address"] });
     expect(decideOrder({ ...base, request: { action: "create", items: [{ productId: A, quantity: 1 }], address: "Akwa" } })).toEqual({ kind: "missing", fields: ["customerName"] });

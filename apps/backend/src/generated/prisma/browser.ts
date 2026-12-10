@@ -110,6 +110,21 @@ export type IgnoredContact = Prisma.IgnoredContactModel
  */
 export type Conversation = Prisma.ConversationModel
 /**
+ * Model ShopSettings
+ * Boutique en ligne publique (« /boutique/<slug> ») : le catalogue à partager sur le statut WhatsApp et Facebook.
+ */
+export type ShopSettings = Prisma.ShopSettingsModel
+/**
+ * Model ShopCart
+ * Panier préparé sur la boutique : devient une commande quand le client envoie sa référence sur WhatsApp.
+ */
+export type ShopCart = Prisma.ShopCartModel
+/**
+ * Model VoiceNoteUsage
+ * Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
+ */
+export type VoiceNoteUsage = Prisma.VoiceNoteUsageModel
+/**
  * Model AiRun
  * 
  */
@@ -160,6 +175,31 @@ export type OrderSettings = Prisma.OrderSettingsModel
  */
 export type Order = Prisma.OrderModel
 /**
+ * Model LoyaltySettings
+ * Carte de fidélité (« 5 achats = 1 offert ») et relance des clients partis depuis longtemps.
+ */
+export type LoyaltySettings = Prisma.LoyaltySettingsModel
+/**
+ * Model LoyaltyRedemption
+ * Cadeau de fidélité utilisé par un client (le propriétaire l'a appliqué à une commande).
+ */
+export type LoyaltyRedemption = Prisma.LoyaltyRedemptionModel
+/**
+ * Model CustomerWinback
+ * Message « ça fait longtemps » envoyé à un client inactif (un seul par période d'inactivité).
+ */
+export type CustomerWinback = Prisma.CustomerWinbackModel
+/**
+ * Model Review
+ * Note laissée par un client après sa livraison (1 à 5), affichée sur la boutique sauf si le commerçant la masque.
+ */
+export type Review = Prisma.ReviewModel
+/**
+ * Model Courier
+ * Livreur de l'entreprise : on lui confie les commandes « en route ».
+ */
+export type Courier = Prisma.CourierModel
+/**
  * Model AiCorrection
  * Correction du propriétaire : « dans ce cas, réponds comme ça ». Injectée dans le prompt de CETTE entreprise seulement.
  */
@@ -181,3 +221,39 @@ export type BroadcastRecipient = Prisma.BroadcastRecipientModel
  * de visiteurs distincts dans la même journée ; elle change chaque jour et ne permet pas de retrouver qui que ce soit.
  */
 export type LandingPageView = Prisma.LandingPageViewModel
+/**
+ * Model ManagerNumber
+ * Numéro personnel autorisé à piloter l'agent par WhatsApp (« rupture robe rouge », « combien j'ai vendu ? »)
+ * et à recevoir le bilan du soir. Ses messages ne sont jamais traités comme ceux d'un client.
+ */
+export type ManagerNumber = Prisma.ManagerNumberModel
+/**
+ * Model AgentNotice
+ * Annonce du moment donnée par le propriétaire (promotion, fermeture exceptionnelle…), connue de l'agent jusqu'à sa fin.
+ */
+export type AgentNotice = Prisma.AgentNoticeModel
+/**
+ * Model OwnerControlSettings
+ * Pilotage de l'agent par WhatsApp et bilan du soir.
+ */
+export type OwnerControlSettings = Prisma.OwnerControlSettingsModel
+/**
+ * Model CreditCustomer
+ * Cahier de crédit : un client qui achète à crédit (« Paul doit 12 000 »).
+ */
+export type CreditCustomer = Prisma.CreditCustomerModel
+/**
+ * Model CreditEntry
+ * Ligne du cahier (jamais modifiée : une erreur est annulée, pas effacée).
+ */
+export type CreditEntry = Prisma.CreditEntryModel
+/**
+ * Model CreditReminder
+ * Rappel de paiement envoyé (automatique ou à la main depuis le téléphone du propriétaire).
+ */
+export type CreditReminder = Prisma.CreditReminderModel
+/**
+ * Model CreditSettings
+ * 
+ */
+export type CreditSettings = Prisma.CreditSettingsModel

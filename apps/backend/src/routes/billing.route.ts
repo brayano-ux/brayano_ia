@@ -1,3 +1,4 @@
+import { rewardReferrer, takeReferralCreditDays } from "../referrals/referrals.service.js";
 import type { FastifyInstance } from "fastify";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -68,7 +69,8 @@ async function reconcilePayment(payment: {
       const startsFrom = isEarlyRenewal
         ? currentSubscription.expiresAt
         : now;
-      const expiresAt = new Date(startsFrom.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const creditDays = await takeReferralCreditDays(transactionClient, payment.organizationId);
+      const expiresAt = new Date(startsFrom.getTime() + (30 + creditDays) * 24 * 60 * 60 * 1000);
       await transactionClient.billingSubscription.upsert({
         where: { organizationId: payment.organizationId },
         create: {
@@ -91,6 +93,8 @@ async function reconcilePayment(payment: {
           expiringNoticeSentAt: null,
         },
       });
+      // Premier abonnement payé d'une entreprise parrainée : un mois offert à son parrain.
+      await rewardReferrer(transactionClient, payment.organizationId, now);
     });
     if (paidWhileCustom) notifyCustomPlanPayment(payment.organizationId, plan.name);
     return "SUCCESS" as const;

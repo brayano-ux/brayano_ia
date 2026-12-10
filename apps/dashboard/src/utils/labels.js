@@ -57,6 +57,7 @@ const ACTION_RESULTS = {
     nothing_to_cancel: "Aucune commande à annuler",
     missing: "Information manquante pour la commande (adresse ou nom)",
     unknown_product: "Produit absent du catalogue",
+    out_of_stock: "Article en rupture de stock",
   },
 };
 
@@ -126,7 +127,7 @@ export const LEAD_FIELD_LABELS = {
   urgency: "Urgence",
 };
 
-export const ORDER_STATUS_LABELS = { NEW: "Nouvelle", CONFIRMED: "Confirmée", DELIVERED: "Livrée", CANCELLED: "Annulée" };
-export const ORDER_STATUS_TONES = { NEW: "info", CONFIRMED: "warning", DELIVERED: "success", CANCELLED: "neutral" };
+export const ORDER_STATUS_LABELS = { NEW: "Nouvelle", CONFIRMED: "Confirmée", SHIPPED: "En route", DELIVERED: "Livrée", CANCELLED: "Annulée" };
+export const ORDER_STATUS_TONES = { NEW: "info", CONFIRMED: "warning", SHIPPED: "info", DELIVERED: "success", CANCELLED: "neutral" };
 export const APPOINTMENT_STATUS_LABELS = { BOOKED: "Confirmé", CANCELLED: "Annulé", DONE: "Terminé", NO_SHOW: "Absent" };
 export const APPOINTMENT_STATUS_TONES = { BOOKED: "info", CANCELLED: "neutral", DONE: "success", NO_SHOW: "warning" };

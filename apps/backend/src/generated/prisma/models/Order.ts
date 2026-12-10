@@ -50,6 +50,11 @@ export type OrderMinAggregateOutputType = {
   paymentNote: string | null
   paidAt: Date | null
   source: $Enums.AppointmentSource | null
+  shopRef: string | null
+  courierId: string | null
+  shippedAt: Date | null
+  deliveredAt: Date | null
+  reviewRequestedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -70,6 +75,11 @@ export type OrderMaxAggregateOutputType = {
   paymentNote: string | null
   paidAt: Date | null
   source: $Enums.AppointmentSource | null
+  shopRef: string | null
+  courierId: string | null
+  shippedAt: Date | null
+  deliveredAt: Date | null
+  reviewRequestedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -91,6 +101,11 @@ export type OrderCountAggregateOutputType = {
   paymentNote: number
   paidAt: number
   source: number
+  shopRef: number
+  courierId: number
+  shippedAt: number
+  deliveredAt: number
+  reviewRequestedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -121,6 +136,11 @@ export type OrderMinAggregateInputType = {
   paymentNote?: true
   paidAt?: true
   source?: true
+  shopRef?: true
+  courierId?: true
+  shippedAt?: true
+  deliveredAt?: true
+  reviewRequestedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -141,6 +161,11 @@ export type OrderMaxAggregateInputType = {
   paymentNote?: true
   paidAt?: true
   source?: true
+  shopRef?: true
+  courierId?: true
+  shippedAt?: true
+  deliveredAt?: true
+  reviewRequestedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -162,6 +187,11 @@ export type OrderCountAggregateInputType = {
   paymentNote?: true
   paidAt?: true
   source?: true
+  shopRef?: true
+  courierId?: true
+  shippedAt?: true
+  deliveredAt?: true
+  reviewRequestedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -270,6 +300,11 @@ export type OrderGroupByOutputType = {
   paymentNote: string | null
   paidAt: Date | null
   source: $Enums.AppointmentSource
+  shopRef: string | null
+  courierId: string | null
+  shippedAt: Date | null
+  deliveredAt: Date | null
+  reviewRequestedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -314,9 +349,16 @@ export type OrderWhereInput = {
   paymentNote?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   source?: Prisma.EnumAppointmentSourceFilter<"Order"> | $Enums.AppointmentSource
+  shopRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  courierId?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  courier?: Prisma.XOR<Prisma.CourierNullableScalarRelationFilter, Prisma.CourierWhereInput> | null
+  review?: Prisma.XOR<Prisma.ReviewNullableScalarRelationFilter, Prisma.ReviewWhereInput> | null
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -336,9 +378,16 @@ export type OrderOrderByWithRelationInput = {
   paymentNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
+  shopRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  courierId?: Prisma.SortOrderInput | Prisma.SortOrder
+  shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
+  courier?: Prisma.CourierOrderByWithRelationInput
+  review?: Prisma.ReviewOrderByWithRelationInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -361,9 +410,16 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   paymentNote?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   source?: Prisma.EnumAppointmentSourceFilter<"Order"> | $Enums.AppointmentSource
+  shopRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  courierId?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  courier?: Prisma.XOR<Prisma.CourierNullableScalarRelationFilter, Prisma.CourierWhereInput> | null
+  review?: Prisma.XOR<Prisma.ReviewNullableScalarRelationFilter, Prisma.ReviewWhereInput> | null
 }, "id">
 
 export type OrderOrderByWithAggregationInput = {
@@ -383,6 +439,11 @@ export type OrderOrderByWithAggregationInput = {
   paymentNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
+  shopRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  courierId?: Prisma.SortOrderInput | Prisma.SortOrder
+  shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -412,6 +473,11 @@ export type OrderScalarWhereWithAggregatesInput = {
   paymentNote?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   source?: Prisma.EnumAppointmentSourceWithAggregatesFilter<"Order"> | $Enums.AppointmentSource
+  shopRef?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  courierId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  shippedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  deliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  reviewRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -432,9 +498,15 @@ export type OrderCreateInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
+  courier?: Prisma.CourierCreateNestedOneWithoutOrdersInput
+  review?: Prisma.ReviewCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -454,8 +526,14 @@ export type OrderUncheckedCreateInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  courierId?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -474,9 +552,15 @@ export type OrderUpdateInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
+  courier?: Prisma.CourierUpdateOneWithoutOrdersNestedInput
+  review?: Prisma.ReviewUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -496,8 +580,14 @@ export type OrderUncheckedUpdateInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -517,6 +607,11 @@ export type OrderCreateManyInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  courierId?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -537,6 +632,10 @@ export type OrderUpdateManyMutationInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -558,6 +657,11 @@ export type OrderUncheckedUpdateManyInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -589,6 +693,11 @@ export type OrderCountOrderByAggregateInput = {
   paymentNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  shopRef?: Prisma.SortOrder
+  courierId?: Prisma.SortOrder
+  shippedAt?: Prisma.SortOrder
+  deliveredAt?: Prisma.SortOrder
+  reviewRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -613,6 +722,11 @@ export type OrderMaxOrderByAggregateInput = {
   paymentNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  shopRef?: Prisma.SortOrder
+  courierId?: Prisma.SortOrder
+  shippedAt?: Prisma.SortOrder
+  deliveredAt?: Prisma.SortOrder
+  reviewRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -633,12 +747,22 @@ export type OrderMinOrderByAggregateInput = {
   paymentNote?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  shopRef?: Prisma.SortOrder
+  courierId?: Prisma.SortOrder
+  shippedAt?: Prisma.SortOrder
+  deliveredAt?: Prisma.SortOrder
+  reviewRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type OrderSumOrderByAggregateInput = {
   total?: Prisma.SortOrder
+}
+
+export type OrderScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput
+  isNot?: Prisma.OrderWhereInput
 }
 
 export type OrderCreateNestedManyWithoutOrganizationInput = {
@@ -691,6 +815,62 @@ export type EnumPaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.PaymentStatus
 }
 
+export type OrderCreateNestedOneWithoutReviewInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutReviewInput, Prisma.OrderUncheckedCreateWithoutReviewInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutReviewInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutReviewNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutReviewInput, Prisma.OrderUncheckedCreateWithoutReviewInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutReviewInput
+  upsert?: Prisma.OrderUpsertWithoutReviewInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutReviewInput, Prisma.OrderUpdateWithoutReviewInput>, Prisma.OrderUncheckedUpdateWithoutReviewInput>
+}
+
+export type OrderCreateNestedManyWithoutCourierInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput> | Prisma.OrderCreateWithoutCourierInput[] | Prisma.OrderUncheckedCreateWithoutCourierInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCourierInput | Prisma.OrderCreateOrConnectWithoutCourierInput[]
+  createMany?: Prisma.OrderCreateManyCourierInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutCourierInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput> | Prisma.OrderCreateWithoutCourierInput[] | Prisma.OrderUncheckedCreateWithoutCourierInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCourierInput | Prisma.OrderCreateOrConnectWithoutCourierInput[]
+  createMany?: Prisma.OrderCreateManyCourierInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutCourierNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput> | Prisma.OrderCreateWithoutCourierInput[] | Prisma.OrderUncheckedCreateWithoutCourierInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCourierInput | Prisma.OrderCreateOrConnectWithoutCourierInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutCourierInput | Prisma.OrderUpsertWithWhereUniqueWithoutCourierInput[]
+  createMany?: Prisma.OrderCreateManyCourierInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutCourierInput | Prisma.OrderUpdateWithWhereUniqueWithoutCourierInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutCourierInput | Prisma.OrderUpdateManyWithWhereWithoutCourierInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutCourierNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput> | Prisma.OrderCreateWithoutCourierInput[] | Prisma.OrderUncheckedCreateWithoutCourierInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCourierInput | Prisma.OrderCreateOrConnectWithoutCourierInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutCourierInput | Prisma.OrderUpsertWithWhereUniqueWithoutCourierInput[]
+  createMany?: Prisma.OrderCreateManyCourierInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutCourierInput | Prisma.OrderUpdateWithWhereUniqueWithoutCourierInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutCourierInput | Prisma.OrderUpdateManyWithWhereWithoutCourierInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
 export type OrderCreateWithoutOrganizationInput = {
   id?: string
   conversationId?: string | null
@@ -707,8 +887,14 @@ export type OrderCreateWithoutOrganizationInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  courier?: Prisma.CourierCreateNestedOneWithoutOrdersInput
+  review?: Prisma.ReviewCreateNestedOneWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutOrganizationInput = {
@@ -727,8 +913,14 @@ export type OrderUncheckedCreateWithoutOrganizationInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  courierId?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutOrganizationInput = {
@@ -777,8 +969,211 @@ export type OrderScalarWhereInput = {
   paymentNote?: Prisma.StringNullableFilter<"Order"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   source?: Prisma.EnumAppointmentSourceFilter<"Order"> | $Enums.AppointmentSource
+  shopRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  courierId?: Prisma.StringNullableFilter<"Order"> | string | null
+  shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+}
+
+export type OrderCreateWithoutReviewInput = {
+  id?: string
+  conversationId?: string | null
+  contactJid?: string | null
+  customerName: string
+  customerPhone?: string | null
+  deliveryAddress: string
+  notes?: string | null
+  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: number | null
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: string | null
+  paymentNote?: string | null
+  paidAt?: Date | string | null
+  source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
+  courier?: Prisma.CourierCreateNestedOneWithoutOrdersInput
+}
+
+export type OrderUncheckedCreateWithoutReviewInput = {
+  id?: string
+  organizationId: string
+  conversationId?: string | null
+  contactJid?: string | null
+  customerName: string
+  customerPhone?: string | null
+  deliveryAddress: string
+  notes?: string | null
+  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: number | null
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: string | null
+  paymentNote?: string | null
+  paidAt?: Date | string | null
+  source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  courierId?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrderCreateOrConnectWithoutReviewInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutReviewInput, Prisma.OrderUncheckedCreateWithoutReviewInput>
+}
+
+export type OrderUpsertWithoutReviewInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutReviewInput, Prisma.OrderUncheckedUpdateWithoutReviewInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutReviewInput, Prisma.OrderUncheckedCreateWithoutReviewInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutReviewInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutReviewInput, Prisma.OrderUncheckedUpdateWithoutReviewInput>
+}
+
+export type OrderUpdateWithoutReviewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
+  courier?: Prisma.CourierUpdateOneWithoutOrdersNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutReviewInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderCreateWithoutCourierInput = {
+  id?: string
+  conversationId?: string | null
+  contactJid?: string | null
+  customerName: string
+  customerPhone?: string | null
+  deliveryAddress: string
+  notes?: string | null
+  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: number | null
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: string | null
+  paymentNote?: string | null
+  paidAt?: Date | string | null
+  source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
+  review?: Prisma.ReviewCreateNestedOneWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutCourierInput = {
+  id?: string
+  organizationId: string
+  conversationId?: string | null
+  contactJid?: string | null
+  customerName: string
+  customerPhone?: string | null
+  deliveryAddress: string
+  notes?: string | null
+  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: number | null
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: string | null
+  paymentNote?: string | null
+  paidAt?: Date | string | null
+  source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutCourierInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput>
+}
+
+export type OrderCreateManyCourierInputEnvelope = {
+  data: Prisma.OrderCreateManyCourierInput | Prisma.OrderCreateManyCourierInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutCourierInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutCourierInput, Prisma.OrderUncheckedUpdateWithoutCourierInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCourierInput, Prisma.OrderUncheckedCreateWithoutCourierInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutCourierInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutCourierInput, Prisma.OrderUncheckedUpdateWithoutCourierInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutCourierInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutCourierInput>
 }
 
 export type OrderCreateManyOrganizationInput = {
@@ -797,6 +1192,11 @@ export type OrderCreateManyOrganizationInput = {
   paymentNote?: string | null
   paidAt?: Date | string | null
   source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  courierId?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -817,8 +1217,14 @@ export type OrderUpdateWithoutOrganizationInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courier?: Prisma.CourierUpdateOneWithoutOrdersNestedInput
+  review?: Prisma.ReviewUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutOrganizationInput = {
@@ -837,8 +1243,14 @@ export type OrderUncheckedUpdateWithoutOrganizationInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutOrganizationInput = {
@@ -857,6 +1269,113 @@ export type OrderUncheckedUpdateManyWithoutOrganizationInput = {
   paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderCreateManyCourierInput = {
+  id?: string
+  organizationId: string
+  conversationId?: string | null
+  contactJid?: string | null
+  customerName: string
+  customerPhone?: string | null
+  deliveryAddress: string
+  notes?: string | null
+  items: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: number | null
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  paymentMethod?: string | null
+  paymentNote?: string | null
+  paidAt?: Date | string | null
+  source?: $Enums.AppointmentSource
+  shopRef?: string | null
+  shippedAt?: Date | string | null
+  deliveredAt?: Date | string | null
+  reviewRequestedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrderUpdateWithoutCourierInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
+  review?: Prisma.ReviewUpdateOneWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutCourierInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutCourierInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  items?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  total?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
+  shopRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -880,9 +1399,16 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   paymentNote?: boolean
   paidAt?: boolean
   source?: boolean
+  shopRef?: boolean
+  courierId?: boolean
+  shippedAt?: boolean
+  deliveredAt?: boolean
+  reviewRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
+  review?: boolean | Prisma.Order$reviewArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -902,9 +1428,15 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   paymentNote?: boolean
   paidAt?: boolean
   source?: boolean
+  shopRef?: boolean
+  courierId?: boolean
+  shippedAt?: boolean
+  deliveredAt?: boolean
+  reviewRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -924,9 +1456,15 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   paymentNote?: boolean
   paidAt?: boolean
   source?: boolean
+  shopRef?: boolean
+  courierId?: boolean
+  shippedAt?: boolean
+  deliveredAt?: boolean
+  reviewRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectScalar = {
@@ -946,25 +1484,36 @@ export type OrderSelectScalar = {
   paymentNote?: boolean
   paidAt?: boolean
   source?: boolean
+  shopRef?: boolean
+  courierId?: boolean
+  shippedAt?: boolean
+  deliveredAt?: boolean
+  reviewRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactJid" | "customerName" | "customerPhone" | "deliveryAddress" | "notes" | "items" | "total" | "status" | "paymentStatus" | "paymentMethod" | "paymentNote" | "paidAt" | "source" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactJid" | "customerName" | "customerPhone" | "deliveryAddress" | "notes" | "items" | "total" | "status" | "paymentStatus" | "paymentMethod" | "paymentNote" | "paidAt" | "source" | "shopRef" | "courierId" | "shippedAt" | "deliveredAt" | "reviewRequestedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
+  review?: boolean | Prisma.Order$reviewArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
 }
 export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
 }
 
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
+    courier: Prisma.$CourierPayload<ExtArgs> | null
+    review: Prisma.$ReviewPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -983,6 +1532,14 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     paymentNote: string | null
     paidAt: Date | null
     source: $Enums.AppointmentSource
+    /**
+     * Référence du panier de la boutique en ligne (« B-7K2M9Q ») quand la commande vient de la boutique.
+     */
+    shopRef: string | null
+    courierId: string | null
+    shippedAt: Date | null
+    deliveredAt: Date | null
+    reviewRequestedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -1380,6 +1937,8 @@ readonly fields: OrderFieldRefs;
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  courier<T extends Prisma.Order$courierArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$courierArgs<ExtArgs>>): Prisma.Prisma__CourierClient<runtime.Types.Result.GetResult<Prisma.$CourierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  review<T extends Prisma.Order$reviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$reviewArgs<ExtArgs>>): Prisma.Prisma__ReviewClient<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1425,6 +1984,11 @@ export interface OrderFieldRefs {
   readonly paymentNote: Prisma.FieldRef<"Order", 'String'>
   readonly paidAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly source: Prisma.FieldRef<"Order", 'AppointmentSource'>
+  readonly shopRef: Prisma.FieldRef<"Order", 'String'>
+  readonly courierId: Prisma.FieldRef<"Order", 'String'>
+  readonly shippedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly deliveredAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly reviewRequestedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
@@ -1825,6 +2389,44 @@ export type OrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Orders to delete.
    */
   limit?: number
+}
+
+/**
+ * Order.courier
+ */
+export type Order$courierArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Courier
+   */
+  select?: Prisma.CourierSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Courier
+   */
+  omit?: Prisma.CourierOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourierInclude<ExtArgs> | null
+  where?: Prisma.CourierWhereInput
+}
+
+/**
+ * Order.review
+ */
+export type Order$reviewArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Review
+   */
+  select?: Prisma.ReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Review
+   */
+  omit?: Prisma.ReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReviewInclude<ExtArgs> | null
+  where?: Prisma.ReviewWhereInput
 }
 
 /**

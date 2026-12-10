@@ -19,10 +19,13 @@ import { initHelp } from "./features/help/help.js";
 import { handleChariowReturn, initBilling, loadBilling, refreshBillingBanner } from "./features/billing/billing.js";
 import { initTeamSettings, loadTeam } from "./features/settings/team-settings.js";
 import { initIgnoredContacts, loadIgnoredContacts } from "./features/settings/ignored-contacts.js";
+import { initOwnerControl, loadOwnerControl } from "./features/settings/owner-control.js";
 import { initSettingsTabs } from "./features/settings/settings-tabs.js";
 import { checkFirstLoginPersona, initPersonaPicker } from "./features/persona/persona.js";
 import { applyPlatformAdmin, applyRole, isAgentRole, isViewForbidden, loadRole } from "./features/navigation/roles.js";
 import { initClients, loadClients } from "./features/clients/clients.js";
+import { initCredits, loadCredits } from "./features/credits/credits.js";
+import { initShop, loadShop } from "./features/shop/shop.js";
 import { initKeyboardAwareness } from "./ui/keyboard.js";
 import { initInstallApp } from "./features/install/install.js";
 import { initPush, loadPush } from "./features/notifications/push.js";
@@ -91,9 +94,12 @@ const viewLoaders = {
     loadRoutingConfig();
     loadTeam();
     loadIgnoredContacts();
+    loadOwnerControl();
   },
   whatsapp: loadWhatsApp,
   clients: loadClients,
+  credits: loadCredits,
+  shop: loadShop,
 };
 
 /** Nom affiché : celui du compte s'il est connu, sinon déduit de l'adresse email. */
@@ -180,11 +186,13 @@ function initAccountMenu() {
 /** Pages et actions proposées par la recherche rapide (Ctrl/⌘ + K). */
 function initPalette() {
   const allowed = (view) => !isViewForbidden(view);
-  const icons = { overview: "home", inbox: "chats", orders: "bag", appointments: "calendar", products: "package", agent: "sparkles", broadcasts: "megaphone", whatsapp: "whatsapp", billing: "card", settings: "settings", clients: "briefcase" };
+  const icons = { overview: "home", inbox: "chats", orders: "bag", appointments: "calendar", products: "package", agent: "sparkles", broadcasts: "megaphone", whatsapp: "whatsapp", billing: "card", settings: "settings", clients: "briefcase", credits: "book", shop: "store" };
   const keywords = {
     overview: "tableau de bord statistiques chiffres vue d'ensemble",
     inbox: "messages clients discussions boîte de réception prospects",
     orders: "ventes paiements livraisons",
+    shop: "boutique en ligne lien catalogue partager statut facebook vitrine",
+    credits: "cahier de crédit dettes ardoise doit rappels relances impayés",
     appointments: "agenda réservations créneaux",
     products: "catalogue articles photos prix",
     agent: "assistant intelligence artificielle réglages instructions horaires relances négociation",
@@ -258,12 +266,15 @@ function bootstrap() {
   initBroadcasts();
   initBilling();
   initClients();
+  initCredits();
+  initShop();
   initKeyboardAwareness();
   initInstallApp();
   initPush();
   initHelp();
   initTeamSettings();
   initIgnoredContacts();
+  initOwnerControl();
   initSettingsTabs();
   initPersonaPicker(() => setView("whatsapp", viewLoaders));
   initDelaySettings();

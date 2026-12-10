@@ -1,3 +1,5 @@
+import { tryRecordReview } from "../reviews/reviews.service.js";
+import { loadLoyaltyPromptSection } from "../loyalty/loyalty.service.js";
 import { getOrCreateAiSettings, resolveResponseDelaySeconds } from "../ai/ai-settings.service.js";
 import { getAiOrchestrator } from "../ai/ai.factory.js";
 import { buildBusinessHoursPrompt } from "../ai/business-hours.js";
@@ -32,6 +34,8 @@ import {
 } from "../conversations/conversations.service.js";
 import { applyAiBooking, findContactUpcoming, loadAgendaPrompt, type ActionOutcome } from "../appointments/appointments.service.js";
 import { buildClaimCorrection, describeUnbackedClaims, findUnbackedClaims, type UnbackedClaim } from "../ai/claim-guard.js";
+import { buildCreditPromptSection } from "../credits/credit-templates.js";
+import { findCreditForContact, markPaymentClaimed, type ContactCredit } from "../credits/credits.service.js";
 import type { WorkingHours } from "../appointments/availability.js";
 import { applyAiOrder, getContactOrderState, loadOrderPrompt } from "../orders/orders.service.js";
 import { withConversationReplyQueue, withConversationSendLock } from "../conversations/conversation-send-lock.js";
@@ -49,6 +53,8 @@ import {
 } from "../products/product-image-selection.js";
 import { buildCatalogIndexSection, CATALOG_DETAILED_LIMIT, selectCatalogForPrompt } from "../products/catalog-search.js";
 import { listProductsForAssistant } from "../products/products.service.js";
+import { loadNoticesSection } from "../owner-control/notices.js";
+import { handleManagerInbound } from "../owner-control/owner-inbox.js";
 import { findLatestSentProductId, findProductIdForSentImage, findRecentSentProductIds, recordSentProductImage } from "../products/sent-product-images.service.js";
 import { createTypingSession, EARLY_TYPING_MAX_DELAY_SECONDS, planReplyPacing, sendInBubbles, type TypingSession } from "./human-pacing.js";
 import {
@@ -63,6 +69,10 @@ import {
   type PendingInbound,
 } from "./message-grouping.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "./whatsapp.types.js";
+import { buildVoiceNote, wantsVoiceReply } from "../ai/voice/voice-reply.js";
+import { conversationHasShopOrder, tryClaimShopOrder } from "../shop/claim.js";
+import { loadShopPromptSection } from "../shop/shop.service.js";
+import { isVoiceGender } from "../ai/voice/speech-synthesis.js";
 
 export interface IncomingMessageContext {
   organizationId: string;
@@ -70,6 +80,9 @@ export interface IncomingMessageContext {
   /** Remplace l'attente avant la réponse (délai configuré dans l'agent). Utilisé par les tests. */
   wait?: (ms: number) => Promise<void>;
 }
+
+/** Texte enregistré pour un vocal que la transcription n'a pas compris (l'agent demande de répéter ou d'écrire). */
+export const UNREADABLE_VOICE_TEXT = "[Note vocale inaudible]";
 
 const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -214,6 +227,7 @@ function jidToPhone(jid: string) {
 async function reportReceivedMedia(input: {
   organizationId: string;
   conversationId: string;
+  contactId: string;
   fromJid: string;
   leadName: string | null;
   caption: string | null;
@@ -227,6 +241,9 @@ async function reportReceivedMedia(input: {
     if (received.kind !== "payment_proof") return;
 
     await setPaymentCheckPending(conversationId, true);
+    // Preuve de paiement d'un client qui doit au cahier de crédit : plus de rappel le temps que le propriétaire vérifie.
+    const credit = await findCreditForContact(organizationId, input.contactId, input.fromJid).catch(() => null);
+    if (credit?.found && credit.balance > 0) await markPaymentClaimed(organizationId, credit.customerId, null).catch(() => false);
 
     void notifyOrganizationAdmins(organizationId, (organizationName) =>
       buildMediaReceivedEmail({
@@ -265,13 +282,18 @@ function readLeadName(leadData: unknown): string | null {
 export async function processIncomingMessage(context: IncomingMessageContext, message: IncomingWhatsAppMessage): Promise<void> {
   const { organizationId, instance } = context;
   try {
+    // Le propriétaire (ou un gérant) écrit à son agent pour le piloter : ce n'est pas un client.
+    if (await handleManagerInbound({ organizationId, instance }, message)) return;
+
+    const wasVoice = Boolean(message.audio);
     if (message.audio) {
-      const transcription = await getAiOrchestrator().transcribeAudio(message.audio);
-      if (!transcription) {
-        console.warn(`[org:${organizationId}] Audio reçu sans transcription exploitable.`);
-        return;
-      }
-      message.text = `[Transcription audio] ${transcription}`;
+      const transcription = await getAiOrchestrator().transcribeAudio(message.audio).catch((error: unknown) => {
+        console.warn(`[org:${organizationId}] Transcription du vocal impossible :`, error instanceof Error ? error.message : error);
+        return "";
+      });
+      // Un vocal incompris ne doit pas rester sans réponse : l'agent le dit et demande de répéter ou d'écrire.
+      if (!transcription) console.warn(`[org:${organizationId}] Audio reçu sans transcription exploitable.`);
+      message.text = transcription ? `[Transcription audio] ${transcription}` : UNREADABLE_VOICE_TEXT;
     }
 
     const received = message.media ? await prepareReceivedMedia(organizationId, message) : null;
@@ -308,12 +330,19 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
       await reportReceivedMedia({
         organizationId,
         conversationId: conversation.id,
+        contactId: conversation.contactId,
         fromJid: message.fromJid,
         leadName: readLeadName(conversation.leadData),
         caption: message.media?.caption ?? null,
         received,
       });
     }
+
+    // Commande envoyée depuis la boutique en ligne (« Commande B-XXXXXX ») : enregistrée telle quelle, sans l'agent.
+    if (!message.media && await tryClaimShopOrder({ organizationId, instance, conversation }, message)) return;
+
+    // Réponse à « notez votre commande de 1 à 5 » : avis enregistré et client remercié, sans l'agent.
+    if (!message.media && await tryRecordReview({ organizationId, instance, conversation }, message)) return;
 
     // « STOP » : plus de relances ni de messages groupés pour ce contact (il peut toujours écrire et obtenir une réponse).
     if (!message.media && isOptOutRequest(message.text)) {
@@ -334,6 +363,7 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
       requestText: message.media ? message.media.caption ?? "" : message.text,
       quotedMessageId: message.quotedMessageId,
       hasMedia: Boolean(received),
+      wasVoice,
     });
     // Le client écrit peut-être encore : on lui laisse un court instant avant de répondre, dosé d'après le délai
     // configuré (cette attente s'ajoute au temps de réponse de l'IA).
@@ -404,7 +434,8 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
 
     // Publicité uniquement : le client n'a pas démarré la conversation en cliquant sur une publicité
     // Facebook/Instagram « Cliquer pour WhatsApp ». Message gardé dans la boîte de réception, aucune réponse.
-    if (settings.adOnlyEnabled && !conversation.startedFromAd) {
+    // Exception : un client qui a commandé sur la boutique en ligne reçoit toujours une réponse.
+    if (settings.adOnlyEnabled && !conversation.startedFromAd && !(await conversationHasShopOrder(conversation.id))) {
       console.log(`📢 [org:${organizationId}] Conversation non issue d'une publicité : aucune réponse automatique.`);
       return;
     }
@@ -472,6 +503,11 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       console.error(`❌ [orders:${organizationId}] Chargement des commandes ignoré :`, error);
       return null;
     });
+    // Cahier de crédit : ce que doit le client qui écrit (null si l'entreprise ne tient pas de cahier).
+    const credit: ContactCredit | null = await findCreditForContact(organizationId, conversation.contactId, message.fromJid).catch((error) => {
+      console.error(`❌ [credits:${organizationId}] Chargement du crédit ignoré :`, error);
+      return null;
+    });
     const hoursSection = buildBusinessHoursPrompt(
       {
         enabled: settings.businessHoursEnabled,
@@ -482,6 +518,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       new Date(),
     );
     const memory = await loadMemorySections(organizationId, conversation.id, groupText);
+    const noticesSection = await loadNoticesSection(organizationId);
 
     // Le client répond directement à une photo de produit envoyée plus tôt : on dit à l'IA de quel produit il s'agit,
     // sans attendre qu'il le nomme (voir products/sent-product-images.service.ts).
@@ -518,6 +555,10 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       hoursSection,
       correctionsSection: memory.corrections,
       examplesSection: memory.examples,
+      noticesSection,
+      shopSection: await loadShopPromptSection(organizationId).catch(() => null),
+      creditSection: buildCreditPromptSection(credit),
+      loyaltySection: await loadLoyaltyPromptSection(organizationId, message.fromJid).catch(() => null),
       welcomeSent,
       topicGateSection: topicGateActive ? buildTopicGateSection(settings.topicGateTopic!.trim()) : null,
       negotiationSection: settings.negotiationEnabled ? buildNegotiationSection() : null,
@@ -570,6 +611,8 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           order: reply.order ?? null,
           hasUpcomingAppointment: Boolean(upcoming),
           ...orderState,
+          debtBalance: credit?.found ? credit.balance : 0,
+          debtUnknown: credit?.found === false,
         });
       unbackedClaims = check(aiReply);
       if (unbackedClaims.length) {
@@ -762,8 +805,35 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       // Une longue réponse part en deux ou trois bulles, comme une personne qui écrit depuis son téléphone
       // (voir human-pacing.ts). Le journal garde le texte complet en un seul message.
       let bubbles = 1;
+      // Note vocale (réglage « Répondre en vocal ») : préparée une fois le texte final connu. Si elle part, le texte
+      // écrit ne suit que s'il contient des montants, numéros ou liens (voir ai/voice/speech-text.ts).
+      let voiceSent = false;
+      let voiceAlongText = false;
+      const sendReplyText = async (): Promise<number> => {
+        const clientSentVoice = group.some((entry) => entry.wasVoice);
+        if (instance.sendVoiceNote && wantsVoiceReply(settings.voiceReplyMode, clientSentVoice)) {
+          await instance.sendRecordingIndicator?.(message.fromJid);
+          const voiceNote = await buildVoiceNote({
+            organizationId,
+            text: textToSend,
+            gender: isVoiceGender(settings.voiceGender) ? settings.voiceGender : "female",
+            timezone: settings.businessTimezone,
+          });
+          if (voiceNote) {
+            try {
+              await instance.sendVoiceNote(message.fromJid, voiceNote.audio, voiceNote.seconds);
+              voiceSent = true;
+              voiceAlongText = voiceNote.alsoSendText;
+            } catch (error) {
+              console.error(`❌ [org:${organizationId}] Note vocale non envoyée, réponse écrite :`, error instanceof Error ? error.message : error);
+            }
+          }
+          if (voiceSent && !voiceAlongText) return 1;
+        }
+        return sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+      };
       if (photoProducts.length) {
-        bubbles = await sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+        bubbles = await sendReplyText();
         const failedNames: string[] = [];
         for (const product of photoProducts) {
           try {
@@ -782,7 +852,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           await instance.sendMessage(message.fromJid, describeUnsentPhotos(failedNames));
         }
       } else {
-        bubbles = await sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+        bubbles = await sendReplyText();
       }
 
       // Le client demande où se trouve la boutique / comment y aller : on envoie le point GPS configuré par le propriétaire.
@@ -812,6 +882,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           imageSent: Boolean(photoProducts.length),
           photosSent: photoProducts.length - imagesFailed,
           ...(bubbles > 1 ? { bubbles } : {}),
+          ...(voiceSent ? { voiceNote: true, ...(voiceAlongText ? { voiceWithText: true } : {}) } : {}),
           ...(imagesFailed ? { imagesFailed } : {}),
           ...(locationRequested ? { locationSent } : {}),
           actions,
@@ -828,6 +899,9 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           // Pour les statistiques : article dont parlait le client, et information qui a manqué à l'assistant.
           ...(discussedProduct ? { discussedProductId: discussedProduct.id, discussedProductName: discussedProduct.name } : {}),
           ...(aiReply.missingInfo ? { missingInfo: aiReply.missingInfo } : {}),
+          // Réponse qui peut contenir le crédit du client : jamais réutilisée comme exemple pour un autre client.
+          ...(credit?.found ? { creditShown: true } : {}),
+          ...(aiReply.debtPaymentClaimed && credit?.found && credit.balance > 0 ? { debtPaymentClaimed: true } : {}),
         },
       });
       return true;
@@ -838,6 +912,13 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
     }
     // Une réponse d'excuse de l'IA en panne ne compte pas dans le forfait.
     replyDelivered = aiReply.intent !== "erreur_traitement";
+
+    // Le client dit avoir payé sa dette : pause des rappels, le propriétaire vérifie (notification).
+    if (aiReply.debtPaymentClaimed && credit?.found && credit.balance > 0) {
+      await markPaymentClaimed(organizationId, credit.customerId, conversation.id).catch((error) => {
+        console.error(`❌ [credits:${organizationId}] Déclaration de paiement non enregistrée :`, error);
+      });
+    }
 
     // Étiquette de suivi (Nouveau → Intéressé → A commandé / À rappeler).
     const converted = actions.some((action) =>

@@ -26,4 +26,6 @@ export interface RecordOutboundMessageInput {
   author: "HUMAN" | "AI";
   /** Pourquoi l'IA a répondu ainsi (intention, actions...). Affiché au propriétaire. */
   aiMeta?: Prisma.InputJsonValue | null;
+  /** Date d'envoi, si elle doit être fixée (tâches planifiées). */
+  createdAt?: Date;
 }

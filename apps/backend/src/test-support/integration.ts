@@ -30,12 +30,15 @@ export async function createTestOrganization(name = "Salon Éclat", options: { e
 
 export interface SentMessage {
   id: string;
-  kind: "text" | "image" | "location";
+  kind: "text" | "image" | "location" | "voice";
   jid: string;
   text: string;
   imageUrl?: string;
   latitude?: number;
   longitude?: number;
+  /** Note vocale : durée annoncée et taille du fichier. */
+  seconds?: number;
+  bytes?: number;
 }
 
 let fakeMessageCounter = 0;
@@ -62,6 +65,9 @@ export class FakeWhatsApp implements WhatsAppProvider {
   }
   async sendLocation(jid: string, latitude: number, longitude: number, label?: string) {
     this.sent.push({ id: `FAKE-${fakeMessageCounter++}`, kind: "location", jid, text: label ?? "", latitude, longitude });
+  }
+  async sendVoiceNote(jid: string, audio: Buffer, seconds: number) {
+    this.sent.push({ id: `FAKE-${fakeMessageCounter++}`, kind: "voice", jid, text: "", seconds, bytes: audio.length });
   }
   onMessage() {}
   onConnectionUpdate() {}

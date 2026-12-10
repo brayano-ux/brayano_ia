@@ -72,6 +72,7 @@ function renderClosedDates() {
 
 function fillSettingsForm() {
   $("#agenda-enabled").checked = Boolean(settings.enabled);
+  $("#agenda-reminders").checked = settings.remindersEnabled !== false;
   $("#agenda-service").value = settings.serviceLabel || "";
   $("#agenda-slot").value = settings.slotMinutes;
   $("#agenda-buffer").value = settings.bufferMinutes;
@@ -88,7 +89,7 @@ function fillSettingsForm() {
 
 function agendaSnapshot() {
   return JSON.stringify([
-    $("#agenda-enabled").checked, $("#agenda-service").value, $("#agenda-slot").value, $("#agenda-buffer").value,
+    $("#agenda-enabled").checked, $("#agenda-reminders").checked, $("#agenda-service").value, $("#agenda-slot").value, $("#agenda-buffer").value,
     $("#agenda-capacity").value, $("#agenda-notice").value, $("#agenda-horizon").value, $("#agenda-timezone").value,
     readWorkingHours(), closedDates,
   ]);
@@ -132,6 +133,7 @@ async function saveSettings(event) {
       method: "PUT",
       body: JSON.stringify({
         enabled: $("#agenda-enabled").checked,
+        remindersEnabled: $("#agenda-reminders").checked,
         serviceLabel: $("#agenda-service").value.trim() || null,
         slotMinutes: Number($("#agenda-slot").value),
         bufferMinutes: Number($("#agenda-buffer").value),

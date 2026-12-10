@@ -69,6 +69,9 @@ export const ModelName = {
   Contact: 'Contact',
   IgnoredContact: 'IgnoredContact',
   Conversation: 'Conversation',
+  ShopSettings: 'ShopSettings',
+  ShopCart: 'ShopCart',
+  VoiceNoteUsage: 'VoiceNoteUsage',
   AiRun: 'AiRun',
   Message: 'Message',
   Location: 'Location',
@@ -79,10 +82,22 @@ export const ModelName = {
   Appointment: 'Appointment',
   OrderSettings: 'OrderSettings',
   Order: 'Order',
+  LoyaltySettings: 'LoyaltySettings',
+  LoyaltyRedemption: 'LoyaltyRedemption',
+  CustomerWinback: 'CustomerWinback',
+  Review: 'Review',
+  Courier: 'Courier',
   AiCorrection: 'AiCorrection',
   Broadcast: 'Broadcast',
   BroadcastRecipient: 'BroadcastRecipient',
-  LandingPageView: 'LandingPageView'
+  LandingPageView: 'LandingPageView',
+  ManagerNumber: 'ManagerNumber',
+  AgentNotice: 'AgentNotice',
+  OwnerControlSettings: 'OwnerControlSettings',
+  CreditCustomer: 'CreditCustomer',
+  CreditEntry: 'CreditEntry',
+  CreditReminder: 'CreditReminder',
+  CreditSettings: 'CreditSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -114,7 +129,11 @@ export const OrganizationScalarFieldEnum = {
   suspendedAt: 'suspendedAt',
   whatsappNumber: 'whatsappNumber',
   whatsappReminderCount: 'whatsappReminderCount',
-  whatsappReminderAt: 'whatsappReminderAt'
+  whatsappReminderAt: 'whatsappReminderAt',
+  referralCode: 'referralCode',
+  referredById: 'referredById',
+  referralRewardedAt: 'referralRewardedAt',
+  referralCreditDays: 'referralCreditDays'
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
@@ -153,6 +172,8 @@ export const AiSettingsScalarFieldEnum = {
   shopLatitude: 'shopLatitude',
   shopLongitude: 'shopLongitude',
   shopLocationLabel: 'shopLocationLabel',
+  voiceReplyMode: 'voiceReplyMode',
+  voiceGender: 'voiceGender',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -169,6 +190,7 @@ export const ProductScalarFieldEnum = {
   price: 'price',
   imageUrl: 'imageUrl',
   active: 'active',
+  outOfStock: 'outOfStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -296,6 +318,7 @@ export const SignupVerificationScalarFieldEnum = {
   name: 'name',
   companyName: 'companyName',
   whatsappNumber: 'whatsappNumber',
+  referralCode: 'referralCode',
   passwordHash: 'passwordHash',
   codeHash: 'codeHash',
   expiresAt: 'expiresAt',
@@ -402,6 +425,50 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const ShopSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  slug: 'slug',
+  description: 'description',
+  deliveryInfo: 'deliveryInfo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShopSettingsScalarFieldEnum = (typeof ShopSettingsScalarFieldEnum)[keyof typeof ShopSettingsScalarFieldEnum]
+
+
+export const ShopCartScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  ref: 'ref',
+  viewToken: 'viewToken',
+  items: 'items',
+  total: 'total',
+  customerName: 'customerName',
+  deliveryAddress: 'deliveryAddress',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopCartScalarFieldEnum = (typeof ShopCartScalarFieldEnum)[keyof typeof ShopCartScalarFieldEnum]
+
+
+export const VoiceNoteUsageScalarFieldEnum = {
+  organizationId: 'organizationId',
+  day: 'day',
+  count: 'count',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoiceNoteUsageScalarFieldEnum = (typeof VoiceNoteUsageScalarFieldEnum)[keyof typeof VoiceNoteUsageScalarFieldEnum]
 
 
 export const AiRunScalarFieldEnum = {
@@ -518,6 +585,7 @@ export const AppointmentSettingsScalarFieldEnum = {
   workingHours: 'workingHours',
   closedDates: 'closedDates',
   serviceLabel: 'serviceLabel',
+  remindersEnabled: 'remindersEnabled',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -538,6 +606,7 @@ export const AppointmentScalarFieldEnum = {
   endsAt: 'endsAt',
   status: 'status',
   source: 'source',
+  reminderSentAt: 'reminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -549,6 +618,8 @@ export const OrderSettingsScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
   enabled: 'enabled',
+  customerUpdates: 'customerUpdates',
+  reviewRequests: 'reviewRequests',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -573,11 +644,82 @@ export const OrderScalarFieldEnum = {
   paymentNote: 'paymentNote',
   paidAt: 'paidAt',
   source: 'source',
+  shopRef: 'shopRef',
+  courierId: 'courierId',
+  shippedAt: 'shippedAt',
+  deliveredAt: 'deliveredAt',
+  reviewRequestedAt: 'reviewRequestedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const LoyaltySettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  purchasesNeeded: 'purchasesNeeded',
+  reward: 'reward',
+  winbackEnabled: 'winbackEnabled',
+  winbackDays: 'winbackDays',
+  winbackOffer: 'winbackOffer',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoyaltySettingsScalarFieldEnum = (typeof LoyaltySettingsScalarFieldEnum)[keyof typeof LoyaltySettingsScalarFieldEnum]
+
+
+export const LoyaltyRedemptionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type LoyaltyRedemptionScalarFieldEnum = (typeof LoyaltyRedemptionScalarFieldEnum)[keyof typeof LoyaltyRedemptionScalarFieldEnum]
+
+
+export const CustomerWinbackScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  contactJid: 'contactJid',
+  offer: 'offer',
+  sentAt: 'sentAt'
+} as const
+
+export type CustomerWinbackScalarFieldEnum = (typeof CustomerWinbackScalarFieldEnum)[keyof typeof CustomerWinbackScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  orderId: 'orderId',
+  contactJid: 'contactJid',
+  customerName: 'customerName',
+  rating: 'rating',
+  comment: 'comment',
+  hidden: 'hidden',
+  createdAt: 'createdAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const CourierScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  phone: 'phone',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourierScalarFieldEnum = (typeof CourierScalarFieldEnum)[keyof typeof CourierScalarFieldEnum]
 
 
 export const AiCorrectionScalarFieldEnum = {
@@ -631,6 +773,111 @@ export const LandingPageViewScalarFieldEnum = {
 } as const
 
 export type LandingPageViewScalarFieldEnum = (typeof LandingPageViewScalarFieldEnum)[keyof typeof LandingPageViewScalarFieldEnum]
+
+
+export const ManagerNumberScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  whatsappNumber: 'whatsappNumber',
+  label: 'label',
+  createdAt: 'createdAt'
+} as const
+
+export type ManagerNumberScalarFieldEnum = (typeof ManagerNumberScalarFieldEnum)[keyof typeof ManagerNumberScalarFieldEnum]
+
+
+export const AgentNoticeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  text: 'text',
+  endsOn: 'endsOn',
+  createdAt: 'createdAt'
+} as const
+
+export type AgentNoticeScalarFieldEnum = (typeof AgentNoticeScalarFieldEnum)[keyof typeof AgentNoticeScalarFieldEnum]
+
+
+export const OwnerControlSettingsScalarFieldEnum = {
+  organizationId: 'organizationId',
+  selfChatEnabled: 'selfChatEnabled',
+  dailyReportEnabled: 'dailyReportEnabled',
+  dailyReportHour: 'dailyReportHour',
+  dailyReportLastDay: 'dailyReportLastDay',
+  lastReportQuestions: 'lastReportQuestions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OwnerControlSettingsScalarFieldEnum = (typeof OwnerControlSettingsScalarFieldEnum)[keyof typeof OwnerControlSettingsScalarFieldEnum]
+
+
+export const CreditCustomerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  phone: 'phone',
+  contactId: 'contactId',
+  language: 'language',
+  balance: 'balance',
+  owingSince: 'owingSince',
+  dueOn: 'dueOn',
+  remindersPaused: 'remindersPaused',
+  reminderCount: 'reminderCount',
+  lastReminderAt: 'lastReminderAt',
+  maxReachedAt: 'maxReachedAt',
+  paymentClaimedAt: 'paymentClaimedAt',
+  lastPaymentAt: 'lastPaymentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditCustomerScalarFieldEnum = (typeof CreditCustomerScalarFieldEnum)[keyof typeof CreditCustomerScalarFieldEnum]
+
+
+export const CreditEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  kind: 'kind',
+  amount: 'amount',
+  label: 'label',
+  dueOn: 'dueOn',
+  occurredOn: 'occurredOn',
+  voidedAt: 'voidedAt',
+  createdByUserId: 'createdByUserId',
+  createdByName: 'createdByName',
+  createdByNumber: 'createdByNumber',
+  source: 'source',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditEntryScalarFieldEnum = (typeof CreditEntryScalarFieldEnum)[keyof typeof CreditEntryScalarFieldEnum]
+
+
+export const CreditReminderScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  number: 'number',
+  amount: 'amount',
+  text: 'text',
+  sentAt: 'sentAt',
+  manual: 'manual'
+} as const
+
+export type CreditReminderScalarFieldEnum = (typeof CreditReminderScalarFieldEnum)[keyof typeof CreditReminderScalarFieldEnum]
+
+
+export const CreditSettingsScalarFieldEnum = {
+  organizationId: 'organizationId',
+  remindersEnabled: 'remindersEnabled',
+  firstReminderAfterDays: 'firstReminderAfterDays',
+  repeatEveryDays: 'repeatEveryDays',
+  maxReminders: 'maxReminders',
+  skipSundays: 'skipSundays',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditSettingsScalarFieldEnum = (typeof CreditSettingsScalarFieldEnum)[keyof typeof CreditSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

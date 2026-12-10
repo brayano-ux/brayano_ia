@@ -72,6 +72,11 @@ export const aiReplySchema = z.object({
    * ai/price-negotiation.ts) — l'IA ne fait que signaler la demande, jamais le montant.
    */
   wantsDiscount: tolerantBoolean().optional(),
+  /**
+   * Rempli seulement quand l'entreprise tient un cahier de crédit (voir ai/prompt.ts) : le client dit avoir payé
+   * sa dette. Une valeur mal formée est ignorée, jamais une raison de rejeter toute la réponse.
+   */
+  debtPaymentClaimed: tolerantBoolean().optional().catch(undefined),
 });
 
 export type AIReply = z.infer<typeof aiReplySchema>;

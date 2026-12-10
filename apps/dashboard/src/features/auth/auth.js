@@ -159,6 +159,16 @@ async function handleGoogleCredential(response, onAuthenticated) {
   }
 }
 
+/** Code de parrainage venu du lien `?parrain=`, s'il y en a un. */
+function referralField() {
+  try {
+    const code = localStorage.getItem("brayano.referral");
+    return code ? { referralCode: code } : {};
+  } catch {
+    return {};
+  }
+}
+
 /** Affiche « Continuer avec Google » si le serveur est configuré. Sans configuration ni réseau Google, rien ne change. */
 async function initGoogleAuth(onAuthenticated) {
   const container = $("#google-auth");
@@ -176,7 +186,7 @@ async function initGoogleAuth(onAuthenticated) {
       submitButton.disabled = true;
       const result = await api("/auth/google/complete", {
         method: "POST",
-        body: JSON.stringify({ signupToken: pendingGoogleSignup.signupToken, companyName: $("#google-company-name").value.trim() }),
+        body: JSON.stringify({ signupToken: pendingGoogleSignup.signupToken, companyName: $("#google-company-name").value.trim(), ...referralField() }),
       });
       pendingGoogleSignup = null;
       // Pixel Meta : compte réellement créé.
@@ -341,6 +351,7 @@ export function initAuthFlow(onAuthenticated) {
         whatsappNumber,
         email: $("#register-email").value,
         password: $("#register-password").value,
+        ...referralField(),
       };
 
       const result = await api("/register", { method: "POST", body: JSON.stringify(payload) });
@@ -407,7 +418,13 @@ export function initAuthFlow(onAuthenticated) {
   initPasswordToggles();
 
   // Lien « Créer mon compte » de la page d'accueil : ouvre directement l'inscription.
-  if (new URLSearchParams(window.location.search).has("inscription")) showAuthMode("register");
+  const params = new URLSearchParams(window.location.search);
+  // Lien de parrainage : le code est gardé pour l'inscription, même après un détour par Google.
+  const referral = (params.get("parrain") || "").trim().toUpperCase();
+  if (referral) {
+    try { localStorage.setItem("brayano.referral", referral); } catch { /* stockage indisponible */ }
+  }
+  if (params.has("inscription") || referral || window.location.hash === "#/inscription") showAuthMode("register");
 
   if (isAuthenticated()) {
     const restoringToken = readSession()?.token;

@@ -10,7 +10,10 @@ import { workingHoursSchema } from "../appointments/appointments.service.js";
 import { getPlatformSuspension } from "../organizations/platform-suspension.service.js";
 import { assertFeature } from "../billing/subscription.service.js";
 import { BUSINESS_INFO_MAX_LENGTH } from "../ai/settings-limits.js";
-import { ValidationError } from "../shared/errors.js";
+import { AppError, ValidationError } from "../shared/errors.js";
+import { evaluateRateLimit } from "../auth/rate-limit.js";
+import { assertVoiceNotesIncluded, previewVoice, VOICE_REPLY_MODES, voiceNotesIncluded } from "../ai/voice/voice-reply.js";
+import { isSpeechSynthesisAvailable, isVoiceGender, VOICE_GENDERS } from "../ai/voice/speech-synthesis.js";
 
 const updateAiSettingsSchema = z.object({
   agentName: z.string().min(1).optional(),
@@ -40,14 +43,25 @@ const updateAiSettingsSchema = z.object({
   shopLatitude: z.number().min(-90).max(90).nullable().optional(),
   shopLongitude: z.number().min(-180).max(180).nullable().optional(),
   shopLocationLabel: z.string().trim().max(80).nullable().optional(),
+  voiceReplyMode: z.enum(VOICE_REPLY_MODES).optional(),
+  voiceGender: z.enum(VOICE_GENDERS).optional(),
 });
+
+const voicePreviewSchema = z.object({
+  text: z.string().trim().min(1, "Écrivez une phrase à faire lire.").max(700, "700 caractères au maximum pour une note vocale."),
+  gender: z.enum(VOICE_GENDERS).optional(),
+}).strict();
 
 export async function aiSettingsRoute(app: FastifyInstance) {
   app.get("/organizations/:orgId/ai-settings", async (request) => {
     const { orgId } = request.params as { orgId: string };
     const settings = await getOrCreateAiSettings(orgId);
     const suspension = await getPlatformSuspension(orgId);
-    return { settings, platformSuspension: suspension };
+    return {
+      settings,
+      platformSuspension: suspension,
+      voice: { available: isSpeechSynthesisAvailable(), included: await voiceNotesIncluded(orgId) },
+    };
   });
 
   app.put("/organizations/:orgId/ai-settings", async (request) => {
@@ -61,6 +75,9 @@ export async function aiSettingsRoute(app: FastifyInstance) {
     // jusqu'ici rien ne l'empêchait de s'activer ici, seul l'envoi était silencieusement sauté côté job.
     if (parsed.data.followUpEnabled === true) {
       await assertFeature(orgId, "followUps");
+    }
+    if (parsed.data.voiceReplyMode && parsed.data.voiceReplyMode !== "off") {
+      await assertVoiceNotesIncluded(orgId);
     }
 
     const settingsInput: {
@@ -91,6 +108,8 @@ export async function aiSettingsRoute(app: FastifyInstance) {
       shopLatitude?: number | null | undefined;
       shopLongitude?: number | null | undefined;
       shopLocationLabel?: string | null | undefined;
+      voiceReplyMode?: "off" | "mirror" | "always" | undefined;
+      voiceGender?: "female" | "male" | undefined;
     } = {};
 
     if (parsed.data.agentName !== undefined) settingsInput.agentName = parsed.data.agentName;
@@ -132,9 +151,25 @@ export async function aiSettingsRoute(app: FastifyInstance) {
     if (parsed.data.shopLatitude !== undefined) settingsInput.shopLatitude = parsed.data.shopLatitude;
     if (parsed.data.shopLongitude !== undefined) settingsInput.shopLongitude = parsed.data.shopLongitude;
     if (parsed.data.shopLocationLabel !== undefined) settingsInput.shopLocationLabel = parsed.data.shopLocationLabel;
+    if (parsed.data.voiceReplyMode !== undefined) settingsInput.voiceReplyMode = parsed.data.voiceReplyMode;
+    if (parsed.data.voiceGender !== undefined) settingsInput.voiceGender = parsed.data.voiceGender;
 
     const settings = await updateAiSettings(orgId, settingsInput);
     return { settings };
+  });
+
+  // « Écouter la voix » : renvoie une note vocale d'essai (OGG/Opus). Chaque essai coûte : limité par entreprise.
+  app.post("/organizations/:orgId/ai-settings/voice-preview", async (request, reply) => {
+    const { orgId } = request.params as { orgId: string };
+    const parsed = voicePreviewSchema.safeParse(request.body);
+    if (!parsed.success) throw new ValidationError(parsed.error.issues[0]?.message);
+    if (!evaluateRateLimit(`voice-preview:${orgId}`, 10, 10 * 60_000)) {
+      throw new AppError("Vous avez écouté beaucoup d'essais. Réessayez dans quelques minutes.", 429, "RATE_LIMITED");
+    }
+    const settings = await getOrCreateAiSettings(orgId);
+    const gender = parsed.data.gender ?? (isVoiceGender(settings.voiceGender) ? settings.voiceGender : "female");
+    const audio = await previewVoice(orgId, parsed.data.text, gender);
+    return reply.header("Content-Type", "audio/ogg").header("Cache-Control", "no-store").send(audio);
   });
 
   app.post("/organizations/:orgId/ai-settings/persona-seen", async (request) => {

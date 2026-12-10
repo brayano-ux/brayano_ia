@@ -28,8 +28,23 @@ model Organization {
   appointmentSettings      AppointmentSettings?
   appointments             Appointment[]
   orderSettings            OrderSettings?
+  couriers                 Courier[]
+  loyaltySettings          LoyaltySettings?
+  loyaltyRedemptions       LoyaltyRedemption[]
+  customerWinbacks         CustomerWinback[]
+  reviews                  Review[]
   orders                   Order[]
   aiCorrections            AiCorrection[]
+  managerNumbers           ManagerNumber[]
+  agentNotices             AgentNotice[]
+  ownerControl             OwnerControlSettings?
+  creditCustomers          CreditCustomer[]
+  creditEntries            CreditEntry[]
+  creditReminders          CreditReminder[]
+  creditSettings           CreditSettings?
+  voiceNoteUsage           VoiceNoteUsage[]
+  shopSettings             ShopSettings?
+  shopCarts                ShopCart[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -43,6 +58,14 @@ model Organization {
   /// Rappels « connectez votre WhatsApp » envoyés tant que le numéro n'a jamais été relié (voir notifications/whatsapp-connect-reminders.ts).
   whatsappReminderCount    Int                          @default(0) @map("whatsapp_reminder_count")
   whatsappReminderAt       DateTime?                    @map("whatsapp_reminder_at")
+  /// Parrainage : code à partager ; l'entreprise qui l'a fait venir ; mois offert au parrain (une seule fois par filleul).
+  referralCode             String?                      @unique @map("referral_code")
+  referredById             String?                      @map("referred_by_id")
+  referralRewardedAt       DateTime?                    @map("referral_rewarded_at")
+  /// Jours offerts au parrain en attente : ajoutés à son prochain abonnement payé.
+  referralCreditDays       Int                          @default(0) @map("referral_credit_days")
+  referredBy               Organization?                @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals                Organization[]               @relation("Referrals")
 
   @@map("organizations")
 }
@@ -81,6 +104,10 @@ model AiSettings {
   shopLatitude         Float?   @map("shop_latitude")
   shopLongitude        Float?   @map("shop_longitude")
   shopLocationLabel    String?  @map("shop_location_label")
+  /// Réponses en note vocale : « off » (jamais), « mirror » (quand le client vient d'envoyer un vocal), « always ».
+  voiceReplyMode       String   @default("off") @map("voice_reply_mode")
+  /// Voix des notes vocales : « female » ou « male ».
+  voiceGender          String   @default("female") @map("voice_gender")
   createdAt            DateTime @default(now()) @map("created_at")
   updatedAt            DateTime @updatedAt @map("updated_at")
 
@@ -98,6 +125,8 @@ model Product {
   price          String?
   imageUrl       String?  @map("image_url")
   active         Boolean  @default(true)
+  /// En rupture : l'agent connaît l'article mais dit qu'il n'est pas disponible et ne le vend pas.
+  outOfStock     Boolean  @default(false) @map("out_of_stock")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -267,6 +296,8 @@ model SignupVerification {
   name           String
   companyName    String    @map("company_name")
   whatsappNumber String?   @map("whatsapp_number")
+  /// Code de parrainage saisi à l'inscription (appliqué quand l'entreprise est créée).
+  referralCode   String?   @map("referral_code")
   passwordHash   String    @map("password_hash")
   codeHash       String    @map("code_hash")
   expiresAt      DateTime  @map("expires_at")
@@ -347,6 +378,7 @@ model Contact {
   organization        Organization         @relation(fields: [organizationId], references: [id])
   conversations       Conversation[]
   broadcastRecipients BroadcastRecipient[]
+  creditCustomers     CreditCustomer[]
 
   @@unique([organizationId, whatsappJid])
   @@index([organizationId])
@@ -441,6 +473,63 @@ enum MessageType {
   AUDIO
   STICKER
   OTHER
+}
+
+/// Boutique en ligne publique (« /boutique/<slug> ») : le catalogue à partager sur le statut WhatsApp et Facebook.
+model ShopSettings {
+  id             String   @id @default(uuid())
+  organizationId String   @unique @map("organization_id")
+  enabled        Boolean  @default(false)
+  /// Adresse publique : lettres minuscules, chiffres et tirets (unique sur toute la plateforme).
+  slug           String   @unique
+  description    String?
+  deliveryInfo   String?  @map("delivery_info")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("shop_settings")
+}
+
+/// Panier préparé sur la boutique : devient une commande quand le client envoie sa référence sur WhatsApp.
+model ShopCart {
+  id              String    @id @default(uuid())
+  organizationId  String    @map("organization_id")
+  ref             String
+  /// Jeton de la page « Panier prêt » (le lien n'est pas devinable à partir de la seule référence).
+  viewToken       String    @map("view_token")
+  /// Lignes figées (OrderLine[] de orders/order-logic.ts), aux prix affichés au client.
+  items           Json
+  total           Int?
+  customerName    String    @map("customer_name")
+  deliveryAddress String    @map("delivery_address")
+  notes           String?
+  expiresAt       DateTime  @map("expires_at")
+  usedAt          DateTime? @map("used_at")
+  contactJid      String?   @map("contact_jid")
+  orderId         String?   @unique @map("order_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, ref])
+  @@index([organizationId, createdAt])
+  @@index([expiresAt])
+  @@map("shop_carts")
+}
+
+/// Notes vocales générées par une entreprise, par jour local (AAAA-MM-JJ) : plafond quotidien (la voix coûte à générer).
+model VoiceNoteUsage {
+  organizationId String   @map("organization_id")
+  day            String
+  count          Int      @default(0)
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, day])
+  @@map("voice_note_usage")
 }
 
 model AiRun {
@@ -617,6 +706,7 @@ model AppointmentSettings {
   workingHours     Json     @map("working_hours")
   closedDates      Json?    @map("closed_dates")
   serviceLabel     String?  @map("service_label")
+  remindersEnabled Boolean  @default(true) @map("reminders_enabled")
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 
@@ -638,6 +728,7 @@ model Appointment {
   endsAt         DateTime          @map("ends_at")
   status         AppointmentStatus @default(BOOKED)
   source         AppointmentSource @default(AI)
+  reminderSentAt DateTime?         @map("reminder_sent_at")
   createdAt      DateTime          @default(now()) @map("created_at")
   updatedAt      DateTime          @updatedAt @map("updated_at")
 
@@ -656,14 +747,20 @@ enum PaymentStatus {
 enum OrderStatus {
   NEW
   CONFIRMED
+  /// En route : confiée à un livreur.
+  SHIPPED
   DELIVERED
   CANCELLED
 }
 
 model OrderSettings {
-  id             String   @id @default(uuid())
-  organizationId String   @unique @map("organization_id")
-  enabled        Boolean  @default(false)
+  id              String   @id @default(uuid())
+  organizationId  String   @unique @map("organization_id")
+  enabled         Boolean  @default(false)
+  /// Messages WhatsApp automatiques au client : commande confirmée, en route, livrée.
+  customerUpdates Boolean  @default(true) @map("customer_updates")
+  /// Après la livraison, le client est invité à noter sa commande de 1 à 5.
+  reviewRequests  Boolean  @default(true) @map("review_requests")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -689,14 +786,105 @@ model Order {
   paymentNote     String?           @map("payment_note")
   paidAt          DateTime?         @map("paid_at")
   source          AppointmentSource @default(AI)
+  /// Référence du panier de la boutique en ligne (« B-7K2M9Q ») quand la commande vient de la boutique.
+  shopRef         String?           @map("shop_ref")
+  courierId       String?           @map("courier_id")
+  shippedAt       DateTime?         @map("shipped_at")
+  deliveredAt     DateTime?         @map("delivered_at")
+  reviewRequestedAt DateTime?       @map("review_requested_at")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  courier      Courier?     @relation(fields: [courierId], references: [id], onDelete: SetNull)
+  review       Review?
 
   @@index([organizationId, createdAt])
   @@index([organizationId, contactJid])
   @@map("orders")
+}
+
+/// Carte de fidélité (« 5 achats = 1 offert ») et relance des clients partis depuis longtemps.
+model LoyaltySettings {
+  id              String   @id @default(uuid())
+  organizationId  String   @unique @map("organization_id")
+  enabled         Boolean  @default(false)
+  purchasesNeeded Int      @default(5) @map("purchases_needed")
+  reward          String   @default("1 article offert")
+  winbackEnabled  Boolean  @default(false) @map("winback_enabled")
+  winbackDays     Int      @default(30) @map("winback_days")
+  winbackOffer    String?  @map("winback_offer")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("loyalty_settings")
+}
+
+/// Cadeau de fidélité utilisé par un client (le propriétaire l'a appliqué à une commande).
+model LoyaltyRedemption {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  contactJid     String   @map("contact_jid")
+  orderId        String?  @map("order_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, contactJid])
+  @@map("loyalty_redemptions")
+}
+
+/// Message « ça fait longtemps » envoyé à un client inactif (un seul par période d'inactivité).
+model CustomerWinback {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  contactJid     String   @map("contact_jid")
+  offer          String?
+  sentAt         DateTime @default(now()) @map("sent_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, contactJid])
+  @@index([organizationId, sentAt])
+  @@map("customer_winbacks")
+}
+
+/// Note laissée par un client après sa livraison (1 à 5), affichée sur la boutique sauf si le commerçant la masque.
+model Review {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  orderId        String   @unique @map("order_id")
+  contactJid     String?  @map("contact_jid")
+  customerName   String   @map("customer_name")
+  rating         Int
+  comment        String?
+  hidden         Boolean  @default(false)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@map("reviews")
+}
+
+/// Livreur de l'entreprise : on lui confie les commandes « en route ».
+model Courier {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  name           String
+  phone          String?
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  orders       Order[]
+
+  @@index([organizationId])
+  @@map("couriers")
 }
 
 /// Correction du propriétaire : « dans ce cas, réponds comme ça ». Injectée dans le prompt de CETTE entreprise seulement.
@@ -776,4 +964,162 @@ model LandingPageView {
   @@index([day])
   @@index([day, visitorHash])
   @@map("landing_page_views")
+}
+
+/// Numéro personnel autorisé à piloter l'agent par WhatsApp (« rupture robe rouge », « combien j'ai vendu ? »)
+/// et à recevoir le bilan du soir. Ses messages ne sont jamais traités comme ceux d'un client.
+model ManagerNumber {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  whatsappNumber String   @map("whatsapp_number")
+  label          String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, whatsappNumber])
+  @@index([organizationId])
+  @@map("manager_numbers")
+}
+
+/// Annonce du moment donnée par le propriétaire (promotion, fermeture exceptionnelle…), connue de l'agent jusqu'à sa fin.
+model AgentNotice {
+  id             String    @id @default(uuid())
+  organizationId String    @map("organization_id")
+  text           String
+  /// Dernier jour inclus (date locale AAAA-MM-JJ) ; absent = jusqu'à ce que le propriétaire la retire.
+  endsOn         String?   @map("ends_on")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@map("agent_notices")
+}
+
+/// Pilotage de l'agent par WhatsApp et bilan du soir.
+model OwnerControlSettings {
+  organizationId     String   @id @map("organization_id")
+  /// Le propriétaire peut aussi écrire à son agent dans la discussion « Moi » du téléphone de l'entreprise.
+  selfChatEnabled    Boolean  @default(false) @map("self_chat_enabled")
+  dailyReportEnabled Boolean  @default(true) @map("daily_report_enabled")
+  /// Heure locale d'envoi du bilan (0-23).
+  dailyReportHour    Int      @default(20) @map("daily_report_hour")
+  /// Jour local (AAAA-MM-JJ) du dernier bilan envoyé : jamais deux bilans le même jour.
+  dailyReportLastDay String?  @map("daily_report_last_day")
+  /// Questions sans réponse du dernier bilan, numérotées : « 2 : la livraison coûte 1 000 F » y répond.
+  lastReportQuestions Json?   @map("last_report_questions")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("owner_control_settings")
+}
+
+enum CreditEntryKind {
+  DEBT
+  PAYMENT
+}
+
+enum CreditEntrySource {
+  DASHBOARD
+  WHATSAPP
+}
+
+/// Cahier de crédit : un client qui achète à crédit (« Paul doit 12 000 »).
+model CreditCustomer {
+  id               String    @id @default(uuid())
+  organizationId   String    @map("organization_id")
+  name             String
+  /// Chiffres seuls, indicatif compris (2376…).
+  phone            String?
+  contactId        String?   @map("contact_id")
+  /// Langue des rappels : fr, en ou pcm (pidgin).
+  language         String    @default("fr")
+  /// Solde dû en FCFA (jamais négatif).
+  balance          Int       @default(0)
+  /// Début de la dette en cours (remis à zéro quand le solde revient à 0).
+  owingSince       DateTime? @map("owing_since")
+  /// Échéance promise (AAAA-MM-JJ, date locale).
+  dueOn            String?   @map("due_on")
+  remindersPaused  Boolean   @default(false) @map("reminders_paused")
+  reminderCount    Int       @default(0) @map("reminder_count")
+  lastReminderAt   DateTime? @map("last_reminder_at")
+  /// Tous les rappels prévus sont partis sans paiement : au propriétaire d'appeler.
+  maxReachedAt     DateTime? @map("max_reached_at")
+  /// Le client a dit avoir payé : à vérifier par le propriétaire.
+  paymentClaimedAt DateTime? @map("payment_claimed_at")
+  lastPaymentAt    DateTime? @map("last_payment_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  contact      Contact?         @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  entries      CreditEntry[]
+  reminders    CreditReminder[]
+
+  @@unique([organizationId, phone])
+  @@index([organizationId, balance])
+  @@index([contactId])
+  @@map("credit_customers")
+}
+
+/// Ligne du cahier (jamais modifiée : une erreur est annulée, pas effacée).
+model CreditEntry {
+  id              String            @id @default(uuid())
+  organizationId  String            @map("organization_id")
+  customerId      String            @map("customer_id")
+  kind            CreditEntryKind
+  amount          Int
+  label           String?
+  dueOn           String?           @map("due_on")
+  /// Jour local de l'opération (AAAA-MM-JJ).
+  occurredOn      String            @map("occurred_on")
+  voidedAt        DateTime?         @map("voided_at")
+  createdByUserId String?           @map("created_by_user_id")
+  createdByName   String?           @map("created_by_name")
+  createdByNumber String?           @map("created_by_number")
+  source          CreditEntrySource @default(DASHBOARD)
+  createdAt       DateTime          @default(now()) @map("created_at")
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     CreditCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, createdAt])
+  @@index([organizationId, createdAt])
+  @@map("credit_entries")
+}
+
+/// Rappel de paiement envoyé (automatique ou à la main depuis le téléphone du propriétaire).
+model CreditReminder {
+  id             String   @id @default(uuid())
+  organizationId String   @map("organization_id")
+  customerId     String   @map("customer_id")
+  number         Int
+  amount         Int
+  text           String
+  sentAt         DateTime @default(now()) @map("sent_at")
+  manual         Boolean  @default(false)
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     CreditCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, sentAt])
+  @@index([customerId])
+  @@map("credit_reminders")
+}
+
+model CreditSettings {
+  organizationId         String   @id @map("organization_id")
+  remindersEnabled       Boolean  @default(false) @map("reminders_enabled")
+  /// Sans échéance : premier rappel N jours après le début de la dette.
+  firstReminderAfterDays Int      @default(7) @map("first_reminder_after_days")
+  repeatEveryDays        Int      @default(7) @map("repeat_every_days")
+  maxReminders           Int      @default(3) @map("max_reminders")
+  skipSundays            Boolean  @default(true) @map("skip_sundays")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("credit_settings")
 }

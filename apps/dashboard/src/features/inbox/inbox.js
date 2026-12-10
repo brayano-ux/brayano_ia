@@ -258,7 +258,14 @@ function senderLabel(message) {
   if (kind === "broadcast") return { iconName: "megaphone", text: "Message groupé" };
   if (kind === "follow_up") return { iconName: "bell", text: "Relance automatique" };
   if (kind === "welcome") return { iconName: "sparkles", text: "Message d'accueil" };
+  if (kind === "credit_reminder") return { iconName: "book", text: "Rappel de crédit" };
+  if (kind === "appointment_reminder") return { iconName: "calendar", text: "Rappel de rendez-vous" };
+  if (kind === "order_update") return { iconName: "truck", text: "Suivi de commande" };
+  if (kind === "review_thanks") return { iconName: "star", text: "Remerciement pour l’avis" };
+  if (kind === "winback") return { iconName: "repeat", text: "Relance client inactif" };
   if (message.author === "HUMAN") return { iconName: "user", text: message.aiMeta?.sentBy || "Vous" };
+  // Réponse envoyée en note vocale : le texte affiché est ce que la voix a lu (et, avec un prix, ce qui a suivi par écrit).
+  if (message.aiMeta?.voiceNote) return { iconName: "mic", text: message.aiMeta.voiceWithText ? "Agent IA · vocal + texte" : "Agent IA · note vocale" };
   return { iconName: "sparkles", text: "Agent IA" };
 }
 

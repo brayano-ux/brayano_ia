@@ -229,7 +229,47 @@ export async function loadBilling() {
   $$("[data-choose]", grid).forEach((button) => {
     button.onclick = () => openPayment(button.dataset.choose);
   });
+  void loadReferral();
   if (plansData?.supportEmail) $("#billing-support").innerHTML = `Une question ? Écrivez-nous à <a href="mailto:${escapeHtml(plansData.supportEmail)}">${escapeHtml(plansData.supportEmail)}</a>.`;
+}
+
+/* ---------------------------------------------------------- parrainage */
+async function loadReferral() {
+  const card = $("#referral-card");
+  if (!card) return;
+  let data;
+  try {
+    data = await api(`/organizations/${getState().organizationId}/referral`);
+  } catch {
+    card.classList.add("hidden");
+    return;
+  }
+  const message = `J’utilise Brayano : un agent IA qui répond à mes clients sur WhatsApp, même la nuit. Essaie avec mon lien : ${data.link}`;
+  card.innerHTML = `
+    <div class="setting-row">
+      <span class="icon-tile primary-tile" aria-hidden="true">${icon("gift")}</span>
+      <div class="setting-text">
+        <h2 class="setting-title" id="referral-title">Parrainez un commerçant, gagnez un mois offert</h2>
+        <p class="setting-desc">Quand un commerçant inscrit avec votre lien paie son premier forfait, vous recevez ${escapeHtml(data.rewardDays)} jours gratuits.</p>
+      </div>
+    </div>
+    <div class="shop-link">
+      <span class="shop-url">${escapeHtml(data.link)}</span>
+      <div class="shop-link-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="referral-copy">${icon("copy", "icon-sm")}Copier le lien</button>
+        <a class="btn btn-secondary btn-sm" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">${icon("whatsapp", "icon-sm")}Partager sur WhatsApp</a>
+      </div>
+    </div>
+    <p class="muted">Code : <strong>${escapeHtml(data.code)}</strong> · ${escapeHtml(data.referrals)} inscrit(s) · ${escapeHtml(data.rewarded)} mois gagné(s)${data.pendingDays ? ` · ${escapeHtml(data.pendingDays)} jours ajoutés à votre prochain forfait` : ""}</p>`;
+  card.classList.remove("hidden");
+  $("#referral-copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(data.link);
+      showToast("Lien copié.", "success");
+    } catch {
+      showToast(data.link, "info");
+    }
+  };
 }
 
 /* ----------------------------------------------------------- paiement */

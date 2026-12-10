@@ -30,7 +30,12 @@ const AGENT_RULES: Rule[] = [
   // Commandes et rendez-vous (pas leurs réglages)
   { methods: ["PUT"], pattern: new RegExp(`${ORG}/orders/(?!settings(?:[/?]|$))[^/?]+(?:/payment)?(?:\\?.*)?$`) },
   { methods: ["POST"], pattern: new RegExp(`${ORG}/appointments(?:\\?.*)?$`) },
+  { methods: ["GET"], pattern: new RegExp(`${ORG}/couriers(?:\\?.*)?$`) },
+  { methods: ["POST"], pattern: new RegExp(`${ORG}/orders/[^/?]+/loyalty-reward(?:\\?.*)?$`) },
   { methods: ["PUT"], pattern: new RegExp(`${ORG}/appointments/(?!settings(?:[/?]|$))[^/?]+(?:\\?.*)?$`) },
+  // Cahier de crédit : consulter, ajouter un client, noter une dette ou un paiement (pas annuler, supprimer ni régler les rappels)
+  { methods: ["GET"], pattern: new RegExp(`${ORG}/credits(?:/customers/[^/?]+)?(?:\\?.*)?$`) },
+  { methods: ["POST"], pattern: new RegExp(`${ORG}/credits/customers(?:/[^/?]+/entries)?(?:\\?.*)?$`) },
 ];
 
 export function isAllowedForRole(role: Role, method: string, url: string): boolean {

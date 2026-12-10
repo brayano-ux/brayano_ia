@@ -8,6 +8,11 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().positive().default(3000),
   APP_URL: z.string().url(),
+  /**
+   * Adresse publique des boutiques, sans le nom de la boutique (ex. https://brayanoia.com/boutique) : le lien partagé
+   * devient https://brayanoia.com/boutique/boutique-awa. Absente : APP_URL/boutique (adresse du serveur).
+   */
+  SHOP_BASE_URL: z.string().url().optional().or(z.literal("")),
   DATABASE_URL: z.string().min(1, "DATABASE_URL est requis"),
   WHATSAPP_AUTH_DIR: z.string().default("./wa-session"),
   PRODUCT_IMAGE_DIR: z.string().optional(),
@@ -49,6 +54,10 @@ const envSchema = z.object({
   LLM_PROVIDER: z.enum(["gemini", "mistral", "openrouter"]).optional(),
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default("gemini-3.6-flash"),
+  /** Modèle Gemini qui lit les notes vocales à voix haute (synthèse vocale). Il faut GEMINI_API_KEY. */
+  GEMINI_TTS_MODEL: z.string().trim().min(1).default("gemini-2.5-flash-preview-tts"),
+  /** Plafond de notes vocales générées par entreprise et par jour (au-delà : réponse écrite). */
+  VOICE_NOTES_DAILY_LIMIT: z.coerce.number().int().min(0).default(300),
   MISTRAL_API_KEY: z.string().optional(),
   MISTRAL_MODEL: z.string().default("mistral-small-latest"),
   OPENROUTER_API_KEY: z.string().optional(),

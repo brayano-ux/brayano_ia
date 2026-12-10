@@ -1,0 +1,102 @@
+<!-- VUE : CRÉDITS — le cahier de crédit : qui doit combien, lignes du cahier, rappels de paiement polis. -->
+<section id="credits-view" class="view hidden">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Crédits</h1>
+      <p class="page-subtitle">Le cahier des clients qui achètent à crédit. Notez les dettes et les paiements ici, ou par WhatsApp (« Paul doit 12 000 »). L’agent envoie des rappels polis et répond au client qui demande ce qu’il doit.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" id="credits-export">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>Exporter
+      </button>
+      <button type="button" class="btn btn-primary" id="credits-add">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user-plus"/></svg>Nouveau client
+      </button>
+    </div>
+  </header>
+
+  <div id="credits-summary" class="summary-strip"></div>
+
+  <details class="card credits-settings admin-only" id="credits-settings">
+    <summary>
+      <span class="icon-tile primary-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg></span>
+      <span class="credits-settings-title"><strong>Rappels de paiement automatiques</strong><small id="credits-settings-state">Désactivés</small></span>
+      <svg class="icon icon-sm chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    </summary>
+    <form id="credits-settings-form" class="credits-settings-form form-grid">
+      <label class="switch switch-success">
+        <input id="credits-reminders-enabled" type="checkbox" />
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Envoyer des rappels polis aux clients qui doivent</span>
+      </label>
+      <div class="field-row">
+        <label class="field"><span class="field-label">Premier rappel (sans date promise)</span>
+          <select id="credits-first"><option value="3">3 jours après</option><option value="7">7 jours après</option><option value="14">14 jours après</option><option value="30">30 jours après</option></select>
+        </label>
+        <label class="field"><span class="field-label">Puis tous les</span>
+          <select id="credits-repeat"><option value="3">3 jours</option><option value="7">7 jours</option><option value="14">14 jours</option></select>
+        </label>
+        <label class="field"><span class="field-label">Au plus</span>
+          <select id="credits-max"><option value="1">1 rappel</option><option value="2">2 rappels</option><option value="3">3 rappels</option><option value="5">5 rappels</option></select>
+        </label>
+      </div>
+      <label class="check-inline"><input id="credits-skip-sundays" type="checkbox" /> <span>Pas de rappel le dimanche</span></label>
+      <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Pour protéger votre numéro, un rappel ne part qu’aux clients qui vous ont déjà écrit sur WhatsApp, aux heures d’ouverture, quelques-uns à la fois. Le message ne cite jamais le nom du client. Après le dernier rappel, le client est marqué « à appeler ».</span></p>
+      <div class="form-actions"><button type="submit" class="btn btn-primary" id="credits-settings-save">Enregistrer</button></div>
+    </form>
+  </details>
+
+  <div class="toolbar credits-toolbar">
+    <div id="credits-filters" class="chips scroll-x" role="group" aria-label="Filtrer les clients">
+      <button type="button" class="chip credits-filter active" data-filter="owing">Doivent<span class="chip-count"></span></button>
+      <button type="button" class="chip credits-filter" data-filter="to_call">À appeler<span class="chip-count"></span></button>
+      <button type="button" class="chip credits-filter" data-filter="claimed">Disent avoir payé<span class="chip-count"></span></button>
+      <button type="button" class="chip credits-filter" data-filter="all">Tous<span class="chip-count"></span></button>
+    </div>
+    <div class="input-group toolbar-search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="credits-search" type="search" maxlength="60" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher un client" autocomplete="off" />
+    </div>
+    <span id="credits-count" class="toolbar-count" aria-live="polite"></span>
+  </div>
+
+  <div id="credits-list" class="credits-list" aria-live="polite">
+    <div class="card skeleton-row"><span class="skeleton skeleton-circle"></span><span class="grow stack-sm"><span class="skeleton skeleton-line" style="width:30%"></span><span class="skeleton skeleton-line" style="width:55%"></span></span></div>
+    <div class="card skeleton-row"><span class="skeleton skeleton-circle"></span><span class="grow stack-sm"><span class="skeleton skeleton-line" style="width:35%"></span><span class="skeleton skeleton-line" style="width:50%"></span></span></div>
+  </div>
+
+  <aside class="drawer" id="credit-new-drawer" aria-labelledby="credit-new-title" aria-hidden="true">
+    <header class="drawer-header">
+      <div>
+        <h2 id="credit-new-title" class="drawer-title">Nouveau client</h2>
+        <p class="muted">Avec son numéro WhatsApp, l’agent pourra lui envoyer les rappels et lui dire ce qu’il doit.</p>
+      </div>
+      <button type="button" class="btn-icon btn-ghost" data-drawer-close aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <form id="credit-new-form" class="drawer-form">
+      <div class="drawer-body form-grid">
+        <label class="field"><span class="field-label">Nom</span><input id="credit-new-name" type="text" maxlength="60" required placeholder="Ex. Paul Mbarga" /></label>
+        <label class="field"><span class="field-label">Numéro WhatsApp <span class="optional">facultatif</span></span><input id="credit-new-phone" type="tel" maxlength="30" placeholder="Ex. 6 90 00 00 00" /></label>
+        <label class="field"><span class="field-label">Langue des rappels</span>
+          <select id="credit-new-language"><option value="fr">Français</option><option value="en">Anglais</option><option value="pcm">Pidgin</option></select>
+        </label>
+        <label class="field"><span class="field-label">Il doit déjà <span class="optional">facultatif</span></span><input id="credit-new-amount" type="number" inputmode="numeric" min="1" max="50000000" step="1" placeholder="Montant en FCFA" /></label>
+      </div>
+      <footer class="drawer-footer">
+        <button type="button" class="btn btn-secondary" data-drawer-close>Annuler</button>
+        <button type="submit" class="btn btn-primary" id="credit-new-save">Ajouter au cahier</button>
+      </footer>
+    </form>
+  </aside>
+
+  <aside class="drawer credit-drawer" id="credit-drawer" aria-labelledby="credit-drawer-title" aria-hidden="true">
+    <header class="drawer-header">
+      <div>
+        <h2 id="credit-drawer-title" class="drawer-title">Client</h2>
+        <p class="muted" id="credit-drawer-sub"></p>
+      </div>
+      <button type="button" class="btn-icon btn-ghost" data-drawer-close aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="drawer-body" id="credit-drawer-body"></div>
+  </aside>
+</section>

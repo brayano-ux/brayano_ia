@@ -17,7 +17,7 @@ body.plan-no-followups #fu-details { display: none !important; }
 body:not(.role-agent) .agent-only { display: none !important; }
 
 /* ---------- Menu latéral ---------- */
-.sidebar { position: sticky; top: 0; z-index: var(--z-sidebar); height: var(--vh-full); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-3) var(--space-3); background: var(--sidebar-bg); border-right: 1px solid var(--border); overflow-y: auto; overscroll-behavior: contain; }
+.sidebar { position: sticky; top: 0; z-index: var(--z-sidebar); height: var(--vh-full); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-3) var(--space-3); background: var(--sidebar-bg); border-right: 1px solid var(--border-soft); overflow-y: auto; overscroll-behavior: contain; }
 .sidebar-grip, .sidebar-sheet-title, .sidebar-close, .nav .nav-help { display: none; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 2px var(--space-2) var(--space-3); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none !important; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.025em; }
@@ -70,7 +70,7 @@ body:not(.role-agent) .agent-only { display: none !important; }
 
 /* ---------- Zone principale ---------- */
 .main { min-width: 0; display: flex; flex-direction: column; min-height: var(--vh-full); }
-.topbar { position: sticky; top: 0; z-index: var(--z-topbar); flex: none; display: flex; align-items: center; gap: var(--space-4); height: var(--topbar-height); padding: 0 var(--space-6); background: var(--bg); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--border); }
+.topbar { position: sticky; top: 0; z-index: var(--z-topbar); flex: none; display: flex; align-items: center; gap: var(--space-4); height: var(--topbar-height); padding: 0 var(--space-6); background: var(--bg); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--border-soft); }
 .topbar-start { display: flex; align-items: center; gap: var(--space-3); min-width: 0; flex: 0 1 auto; }
 .topbar-brand { display: none; }
 .breadcrumb { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-3); font-size: var(--text-sm); }
@@ -101,15 +101,15 @@ body.role-agent .system-status { cursor: default; }
 .app-banner .btn { flex: none; }
 
 .views-root { flex: 1 1 auto; min-width: 0; outline: none; }
-.view { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; animation: view-in var(--slow) var(--ease-out); }
+.view { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--space-8) var(--space-8) var(--space-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; animation: view-in var(--slow) var(--ease-out); }
 .view.hidden { display: none; }
 .view-narrow { max-width: 880px; }
 @keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
 .page-header > div:first-child { min-width: 0; flex: 1 1 320px; }
-.page-title { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
-.page-subtitle { margin-top: 4px; color: var(--text-3); font-size: var(--text-base); max-width: 68ch; }
+.page-title { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.022em; line-height: 1.2; }
+.page-subtitle { margin-top: 6px; line-height: 1.6; color: var(--text-3); font-size: var(--text-base); max-width: 68ch; }
 .page-actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .page-tabs { margin-top: calc(-1 * var(--space-2)); }
 

@@ -92,3 +92,45 @@ describe("payment confirmation claims", () => {
     expect(describeUnbackedClaims(["payment_confirmed"])).toContain("l'équipe va le vérifier");
   });
 });
+
+describe("cahier de crédit : « votre dette est réglée »", () => {
+  const debt = (reply: string, extra: Partial<ClaimCheckInput> = {}) =>
+    findUnbackedClaims({
+      reply,
+      agendaEnabled: false,
+      ordersEnabled: false,
+      hasUpcomingAppointment: false,
+      hasRecentOrder: false,
+      hasOpenNewOrder: false,
+      debtBalance: 12000,
+      ...extra,
+    }).includes("debt_cleared");
+
+  it("repère les formulations qui effacent la dette", () => {
+    expect(debt("Bonne nouvelle, votre dette est réglée !")).toBe(true);
+    expect(debt("Vous ne nous devez plus rien 😊")).toBe(true);
+    expect(debt("Merci, tout est réglé.")).toBe(true);
+    expect(debt("C'est bon, vous êtes quitte.")).toBe(true);
+    expect(debt("Your debt has been cleared.")).toBe(true);
+    expect(debt("Thanks, you're all settled.")).toBe(true);
+    expect(debt("Votre solde est de 0 FCFA.")).toBe(true);
+    expect(debt("Merci Paul, votre crédit est soldé, à bientôt")).toBe(true);
+  });
+
+  it("laisse passer les réponses ordinaires sur le solde", () => {
+    expect(debt("Vous devez encore 12 000 FCFA.")).toBe(false);
+    expect(debt("Votre dette n'est pas encore réglée : il reste 12 000 FCFA.")).toBe(false);
+    expect(debt("Sur votre compte, vous avez payé 5 000 FCFA, il reste 7 000 FCFA.")).toBe(false);
+    expect(debt("Dès que le responsable aura vérifié, votre compte sera mis à jour.")).toBe(false);
+    expect(debt("Le responsable va vérifier votre paiement et mettre votre compte à jour.")).toBe(false);
+    expect(debt("Tout est réglé pour la livraison de demain.")).toBe(false);
+    expect(debt("Il n'y a rien à payer pour la livraison.")).toBe(false);
+  });
+
+  it("ne s'applique que si le client doit, ou si on ne sait pas", () => {
+    expect(debt("Vous ne nous devez plus rien.", { debtBalance: 0 })).toBe(false);
+    expect(debt("Vous ne nous devez plus rien.", { debtBalance: 0, debtUnknown: true })).toBe(true);
+    expect(buildClaimCorrection(["debt_cleared"])).toContain("Ne déclare jamais une dette réglée ni effacée");
+    expect(describeUnbackedClaims(["debt_cleared"])).toContain("le responsable va vérifier");
+  });
+});

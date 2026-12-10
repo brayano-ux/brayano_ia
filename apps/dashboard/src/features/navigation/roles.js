@@ -5,7 +5,7 @@ import { api } from "../../services/api.js";
  * Rôles : le propriétaire (ADMIN) voit tout ; un employé (AGENT) répond aux clients et suit commandes et rendez-vous.
  * Le serveur applique les mêmes limites (shared/permissions.ts) : masquer ici n'est qu'un confort d'affichage.
  */
-export const ADMIN_ONLY_VIEWS = ["agent", "products", "broadcasts", "whatsapp", "billing", "settings"];
+export const ADMIN_ONLY_VIEWS = ["agent", "products", "broadcasts", "whatsapp", "billing", "settings", "shop"];
 /** Pages réservées aux administrateurs de la plateforme (PLATFORM_ADMIN_EMAILS) : le serveur refuse les autres comptes. */
 export const PLATFORM_ONLY_VIEWS = ["clients"];
 

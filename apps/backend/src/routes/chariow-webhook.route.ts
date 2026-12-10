@@ -1,3 +1,4 @@
+import { rewardReferrer, takeReferralCreditDays } from "../referrals/referrals.service.js";
 import type { FastifyInstance } from "fastify";
 import { notifyCustomPlanPayment } from "../billing/subscription.service.js";
 import { randomUUID } from "node:crypto";
@@ -106,7 +107,8 @@ async function activateSubscriptionFromSuccessfulSale(payload: unknown, log: Min
   }
   const isEarlyRenewal = Boolean(currentSubscription) && currentSubscription!.status === "ACTIVE" && currentSubscription!.expiresAt > now;
   const startsFrom = isEarlyRenewal ? currentSubscription!.expiresAt : now;
-  const expiresAt = new Date(startsFrom.getTime() + 30 * 24 * 60 * 60 * 1000);
+  const creditDays = await takeReferralCreditDays(prisma, organizationId);
+  const expiresAt = new Date(startsFrom.getTime() + (30 + creditDays) * 24 * 60 * 60 * 1000);
 
   await prisma.billingSubscription.upsert({
     where: { organizationId },
@@ -130,6 +132,9 @@ async function activateSubscriptionFromSuccessfulSale(payload: unknown, log: Min
       expiringNoticeSentAt: null,
     },
   });
+
+  // Premier abonnement payé d'une entreprise parrainée : un mois offert à son parrain.
+  await rewardReferrer(prisma, organizationId, now).catch((error) => log.error({ error, organizationId }, "Récompense de parrainage non appliquée."));
 
   log.info({ saleId, organizationId, plan: plan.key }, "Abonnement Chariow activé.");
 }

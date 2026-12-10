@@ -22,6 +22,7 @@ function visibleProducts() {
   const needle = normalize(searchText.trim());
   return products.filter((product) => {
     if (categoryFilter === "__inactive") { if (product.active) return false; }
+    else if (categoryFilter === "__out") { if (!product.outOfStock || !product.active) return false; }
     else if (categoryFilter && (product.category || "") !== categoryFilter) return false;
     if (!needle) return true;
     return normalize(`${product.name} ${product.category || ""} ${product.description || ""}`).includes(needle);
@@ -31,10 +32,12 @@ function visibleProducts() {
 function renderCategories() {
   const categories = [...new Set(products.map((product) => product.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
   const inactive = products.filter((product) => !product.active).length;
+  const outOfStock = products.filter((product) => product.active && product.outOfStock).length;
   const box = $("#products-categories");
-  // Sans catégorie ni produit désactivé, la rangée de filtres n'apporterait rien.
-  box.classList.toggle("hidden", !categories.length && !inactive);
+  // Sans catégorie, ni produit désactivé ou en rupture, la rangée de filtres n'apporterait rien.
+  box.classList.toggle("hidden", !categories.length && !inactive && !outOfStock);
   const chips = [{ value: "", label: "Tous", count: products.length }, ...categories.map((category) => ({ value: category, label: category, count: products.filter((product) => product.category === category).length }))];
+  if (outOfStock) chips.push({ value: "__out", label: "En rupture", count: outOfStock });
   if (inactive) chips.push({ value: "__inactive", label: "Désactivés", count: inactive });
   if (!chips.some((chip) => chip.value === categoryFilter)) categoryFilter = "";
   box.innerHTML = chips.map((chip) => `<button type="button" class="chip${chip.value === categoryFilter ? " active" : ""}" data-category="${escapeHtml(chip.value)}" aria-pressed="${chip.value === categoryFilter}">${escapeHtml(chip.label)}<span class="chip-count">${chip.count}</span></button>`).join("");
@@ -54,7 +57,7 @@ function cardMarkup(product) {
         ${product.imageUrl
           ? `<img src="${escapeHtml(product.imageUrl)}" alt="" width="400" height="400" loading="lazy" />`
           : `<span class="product-card-noimage">${icon("image", "icon-xl")}<small>Sans photo</small></span>`}
-        ${product.active ? "" : '<span class="badge neutral product-card-flag">Désactivé</span>'}
+        ${!product.active ? '<span class="badge neutral product-card-flag">Désactivé</span>' : product.outOfStock ? '<span class="badge warning product-card-flag">En rupture</span>' : ""}
       </button>
       <div class="product-card-content">
         <div class="product-card-title-row">
@@ -63,6 +66,7 @@ function cardMarkup(product) {
             <button type="button" class="btn-icon btn-sm btn-ghost" data-menu="product-menu-${escapeHtml(product.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions pour ${escapeHtml(product.name)}">${icon("more-vertical", "icon-sm")}</button>
             <div class="menu" id="product-menu-${escapeHtml(product.id)}" role="menu">
               <button type="button" class="menu-item" role="menuitem" data-edit-product="${escapeHtml(product.id)}">${icon("edit")}Modifier</button>
+              ${product.active ? `<button type="button" class="menu-item" role="menuitem" data-stock-product="${escapeHtml(product.id)}">${icon(product.outOfStock ? "check-circle" : "ban")}${product.outOfStock ? "De nouveau disponible" : "En rupture de stock"}</button>` : ""}
               <button type="button" class="menu-item" role="menuitem" data-toggle-product="${escapeHtml(product.id)}">${icon(product.active ? "eye-off" : "eye")}${product.active ? "Désactiver" : "Réactiver"}</button>
               <div class="menu-sep"></div>
               <button type="button" class="menu-item danger" role="menuitem" data-delete-product="${escapeHtml(product.id)}">${icon("trash")}Supprimer</button>
@@ -98,6 +102,7 @@ function renderProducts() {
 
   $$("[data-edit-product]", container).forEach((button) => { button.onclick = () => startProductEdit(button.dataset.editProduct); });
   $$("[data-toggle-product]", container).forEach((button) => { button.onclick = () => toggleProduct(button.dataset.toggleProduct); });
+  $$("[data-stock-product]", container).forEach((button) => { button.onclick = () => toggleStock(button.dataset.stockProduct); });
   $$("[data-delete-product]", container).forEach((button) => { button.onclick = () => removeProduct(button.dataset.deleteProduct); });
   $("[data-add-product]", container)?.addEventListener("click", openProductForm);
   $("[data-clear-products]", container)?.addEventListener("click", () => {
@@ -251,6 +256,22 @@ async function toggleProduct(productId) {
     });
     await loadProducts();
     showToast(product.active ? "Produit désactivé : l'agent ne le propose plus." : "Produit réactivé.", "success");
+  } catch (error) {
+    showToast(error.message || "Impossible de modifier la disponibilité.", "error");
+  }
+}
+
+/** Rupture de stock : l'agent connaît toujours l'article, mais dit qu'il n'est pas disponible et ne le vend pas. */
+async function toggleStock(productId) {
+  const product = products.find((entry) => entry.id === productId);
+  if (!product) return;
+  try {
+    await api(`/organizations/${getState().organizationId}/products/${productId}`, {
+      method: "PUT",
+      body: JSON.stringify({ outOfStock: !product.outOfStock }),
+    });
+    await loadProducts();
+    showToast(product.outOfStock ? "De nouveau disponible : l'agent peut le vendre." : "En rupture : l'agent dira aux clients qu'il n'est pas disponible.", "success");
   } catch (error) {
     showToast(error.message || "Impossible de modifier la disponibilité.", "error");
   }

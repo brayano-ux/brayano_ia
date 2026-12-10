@@ -40,6 +40,8 @@ export interface CatalogProduct {
   id: string;
   name: string;
   price: string | null;
+  /** En rupture : l'article reste connu mais ne peut pas être commandé. */
+  outOfStock?: boolean;
 }
 
 export interface OrderLine {
@@ -65,7 +67,8 @@ export type OrderDecision =
       notes: string | null;
     }
   | { kind: "missing"; fields: Array<"address" | "customerName"> }
-  | { kind: "unknown_product" };
+  | { kind: "unknown_product" }
+  | { kind: "out_of_stock"; names: string[] };
 
 /** « 25 000 FCFA » → 25000. Plusieurs nombres (fourchette) ou aucun → null. */
 export function parsePrice(value: string | null | undefined): number | null {
@@ -79,7 +82,7 @@ export function parsePrice(value: string | null | undefined): number | null {
 
 export interface ContactOrder {
   id: string;
-  status: "NEW" | "CONFIRMED" | "DELIVERED" | "CANCELLED";
+  status: "NEW" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
   createdAt: Date;
 }
 
@@ -112,6 +115,9 @@ export function decideOrder(input: {
     if (!byId.has(item.productId)) return { kind: "unknown_product" };
     quantities.set(item.productId, Math.min(999, (quantities.get(item.productId) ?? 0) + item.quantity));
   }
+
+  const unavailable = [...quantities.keys()].map((productId) => byId.get(productId)!).filter((product) => product.outOfStock);
+  if (unavailable.length) return { kind: "out_of_stock", names: unavailable.map((product) => product.name) };
 
   const items: OrderLine[] = [...quantities.entries()].map(([productId, quantity]) => {
     const product = byId.get(productId)!;
@@ -197,5 +203,13 @@ export function describeOrderOutcome(
         appendToReply: null,
         replaceReply: "Je n'ai pas pu identifier ce produit dans notre catalogue. Pouvez-vous préciser lequel ? / I couldn't match that product in our catalogue. Which one do you mean?",
       };
+    case "out_of_stock": {
+      const names = decision.names.join(", ");
+      const many = decision.names.length > 1;
+      return {
+        appendToReply: null,
+        replaceReply: `Désolé, ${names} ${many ? "ne sont plus disponibles" : "n'est plus disponible"} pour le moment : je ne peux pas enregistrer cette commande. Voulez-vous un autre article ? / Sorry, ${names} ${many ? "are" : "is"} out of stock right now, so I can't record this order. Would you like something else?`,
+      };
+    }
   }
 }

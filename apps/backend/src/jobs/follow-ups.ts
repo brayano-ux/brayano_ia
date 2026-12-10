@@ -10,6 +10,7 @@ import { getRecentHistoryForAi, recordOutboundMessage } from "../conversations/c
 import { prisma } from "../database/client.js";
 import { buildCatalogIndexSection, selectCatalogForPrompt } from "../products/catalog-search.js";
 import { listProductsForAssistant } from "../products/products.service.js";
+import { loadNoticesSection } from "../owner-control/notices.js";
 
 export interface JobDeps {
   now?: Date;
@@ -62,6 +63,15 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
     take: 300,
   });
 
+  // Un numéro de gestion (le téléphone du propriétaire, qui a souvent essayé l'agent avant) ne reçoit pas de relance :
+  // ses messages ne sont plus enregistrés, l'ancienne conversation semblerait attendre une réponse pour toujours.
+  const managerNumbers = new Set(
+    (await prisma.managerNumber.findMany({
+      where: { organizationId: { in: [...new Set(candidates.map((conversation) => conversation.organizationId))] } },
+      select: { organizationId: true, whatsappNumber: true },
+    })).map((row) => `${row.organizationId}|${row.whatsappNumber}`),
+  );
+
   const sentPerOrganization = new Map<string, number>();
   for (const conversation of candidates) {
     const settings = conversation.organization.aiSettings;
@@ -79,6 +89,7 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
       );
       if (!due || !lastMessage) continue;
       if (!conversation.contact.whatsappJid.endsWith("@s.whatsapp.net")) continue;
+      if (managerNumbers.has(`${organizationId}|${conversation.contact.whatsappJid.split("@")[0]!.split(":")[0]}`)) continue;
       const hours = businessHoursOf(settings);
       if (!isGoodTimeToFollowUp(hours, now, settings.businessTimezone)) { result.skipped += 1; continue; }
       if (!deps.isConnected(organizationId)) { result.skipped += 1; continue; }
@@ -98,9 +109,10 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
         orderBy: { createdAt: "desc" },
         select: { content: true },
       });
-      const [products, memory] = await Promise.all([
+      const [products, memory, noticesSection] = await Promise.all([
         listProductsForAssistant(organizationId),
         loadMemorySections(organizationId, conversation.id, lastClientMessage?.content ?? ""),
+        loadNoticesSection(organizationId, now),
       ]);
       const history = await getRecentHistoryForAi(conversation.id);
       // La relance parle des articles évoqués dans la conversation, pas des 30 derniers modifiés.
@@ -113,6 +125,7 @@ export async function runFollowUps(deps: JobDeps): Promise<FollowUpRunResult> {
           catalogIndexSection: buildCatalogIndexSection(catalog.others),
           hoursSection: buildBusinessHoursPrompt(hours, now),
           correctionsSection: memory.corrections,
+          noticesSection,
         }),
         buildFollowUpInstruction({ hoursSinceLastMessage: (now.getTime() - lastMessage.createdAt.getTime()) / 3600_000, followUpNumber }),
       ].join("\n\n");

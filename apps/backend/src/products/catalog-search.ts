@@ -18,6 +18,8 @@ export interface CatalogProduct {
   description: string;
   category: string | null;
   price: string | null;
+  /** En rupture : l'article existe mais n'est pas disponible en ce moment. */
+  outOfStock?: boolean;
 }
 
 export interface CatalogQuery {
@@ -112,7 +114,8 @@ export function buildCatalogIndexSection(others: CatalogProduct[], maxChars = CA
   const byCategory = new Map<string, string[]>();
   for (const product of others) {
     const category = product.category?.trim() || "Divers";
-    const label = product.price?.trim() ? `${product.name.trim()} (${product.price.trim()})` : product.name.trim();
+    const details = [product.price?.trim(), product.outOfStock ? "EN RUPTURE" : null].filter(Boolean).join(", ");
+    const label = details ? `${product.name.trim()} (${details})` : product.name.trim();
     byCategory.set(category, [...(byCategory.get(category) ?? []), label]);
   }
 

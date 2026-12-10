@@ -6,6 +6,7 @@ import { ORDER_STATUS_LABELS, ORDER_STATUS_TONES } from "../../utils/labels.js";
 import { avatarMarkup } from "../../ui/avatar.js";
 import { confirmDialog } from "../../ui/confirm.js";
 import { icon } from "../../ui/icons.js";
+import { addCourier, getCouriers, loadCouriers, toggleOrderSettings } from "./order-settings.js";
 
 /**
  * Commandes : résumé (à confirmer, à encaisser, ventes), filtres par statut, et pour chaque commande
@@ -18,6 +19,7 @@ let orders = [];
 let filter = "";
 let searchText = "";
 let payingId = null;
+let shippingId = null;
 
 const base = () => `/organizations/${getState().organizationId}/orders`;
 const normalize = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -28,7 +30,8 @@ function formatDate(value) {
 
 function nextActions(order) {
   if (order.status === "NEW") return [["CONFIRMED", "Confirmer la commande", "check", "btn-primary"], ["CANCELLED", "Annuler", "close", "btn-ghost btn-danger-ghost"]];
-  if (order.status === "CONFIRMED") return [["DELIVERED", "Marquer comme livrée", "truck", "btn-primary"], ["CANCELLED", "Annuler", "close", "btn-ghost btn-danger-ghost"]];
+  if (order.status === "CONFIRMED") return [["SHIP", "Envoyer en livraison", "truck", "btn-primary"], ["DELIVERED", "Déjà livrée", "check-circle", "btn-secondary"], ["CANCELLED", "Annuler", "close", "btn-ghost btn-danger-ghost"]];
+  if (order.status === "SHIPPED") return [["DELIVERED", "Marquer comme livrée", "check-circle", "btn-primary"]];
   return [];
 }
 
@@ -67,6 +70,45 @@ function paymentMarkup(order) {
     </div>`;
 }
 
+/** Message prêt à envoyer au livreur depuis le téléphone du commerçant. */
+function courierLink(order) {
+  const courier = order.courier;
+  if (!courier?.phone) return "";
+  const items = (Array.isArray(order.items) ? order.items : []).map((item) => `${item.quantity} × ${item.name}`).join(", ");
+  const due = order.paymentStatus === "UNPAID" && order.total ? `\nÀ encaisser : ${formatMoney(order.total)}` : "";
+  const text = `Livraison pour ${order.customerName}${order.customerPhone ? ` (${formatPhone(order.customerPhone)})` : ""}\n${items}\nAdresse : ${order.deliveryAddress}${due}`;
+  return `https://wa.me/${encodeURIComponent(courier.phone)}?text=${encodeURIComponent(text)}`;
+}
+
+function courierMarkup(order) {
+  if (!order.courier || !["SHIPPED", "DELIVERED"].includes(order.status)) return "";
+  const link = order.status === "SHIPPED" ? courierLink(order) : "";
+  return `<p class="order-fact">${icon("truck", "icon-sm")}<span>Livreur : <b>${escapeHtml(order.courier.name)}</b>${order.courier.phone ? ` · ${escapeHtml(formatPhone(order.courier.phone))}` : ""}${link ? ` · <a href="${escapeHtml(link)}" target="_blank" rel="noopener">Lui envoyer les détails</a>` : ""}</span></p>`;
+}
+
+function loyaltyMarkup(order) {
+  const loyalty = order.loyalty;
+  if (!loyalty || order.status === "CANCELLED") return "";
+  if (loyalty.available > 0) {
+    return `<div class="payment-line loyalty-line">${icon("gift", "icon-sm")}<span><b>Cadeau fidélité disponible</b> · ${escapeHtml(loyalty.reward)}</span><button type="button" class="btn btn-sm btn-secondary" data-redeem="${escapeHtml(order.id)}">${icon("check")}Cadeau utilisé</button></div>`;
+  }
+  return `<p class="order-fact order-loyalty">${icon("star", "icon-sm")}<span>Carte de fidélité : ${escapeHtml(loyalty.progress)}/${escapeHtml(loyalty.needed)}</span></p>`;
+}
+
+function shippingMarkup(order) {
+  if (shippingId !== order.id) return "";
+  const options = getCouriers().map((courier) => `<option value="${escapeHtml(courier.id)}">${escapeHtml(courier.name)}${courier.phone ? ` · ${escapeHtml(formatPhone(courier.phone))}` : ""}</option>`).join("");
+  return `
+    <form class="payment-form ship-form" data-ship-form="${escapeHtml(order.id)}">
+      <label class="field"><span class="field-label">Livreur</span><select name="courier"><option value="">Sans livreur précis</option>${options}<option value="__new">+ Nouveau livreur…</option></select></label>
+      <div class="field-row new-courier hidden">
+        <label class="field"><span class="field-label">Nom</span><input name="name" type="text" maxlength="60" /></label>
+        <label class="field"><span class="field-label">WhatsApp <span class="optional">facultatif</span></span><input name="phone" type="tel" maxlength="30" /></label>
+      </div>
+      <div class="payment-form-actions"><button type="button" class="btn btn-ghost" data-ship-cancel>Annuler</button><button type="submit" class="btn btn-primary">${icon("truck")}C’est parti</button></div>
+    </form>`;
+}
+
 function orderMarkup(order) {
   const items = Array.isArray(order.items) ? order.items : [];
   const phone = order.customerPhone ? formatPhone(order.customerPhone) : "";
@@ -77,7 +119,7 @@ function orderMarkup(order) {
         ${avatarMarkup(order.customerName, { seed: order.customerPhone || order.customerName })}
         <div class="order-card-who">
           <strong class="truncate">${escapeHtml(order.customerName)}</strong>
-          <small class="truncate">${escapeHtml(phone)}${phone ? " · " : ""}${escapeHtml(formatDate(order.createdAt))}</small>
+          <small class="truncate">${escapeHtml(phone)}${phone ? " · " : ""}${escapeHtml(formatDate(order.createdAt))}${order.shopRef ? ` · Boutique en ligne (${escapeHtml(order.shopRef)})` : ""}</small>
         </div>
         <span class="badge ${ORDER_STATUS_TONES[order.status] || "neutral"}">${escapeHtml(ORDER_STATUS_LABELS[order.status] || order.status)}</span>
         <strong class="order-total num">${order.total !== null && order.total !== undefined ? escapeHtml(formatMoney(order.total)) : "Total à confirmer"}</strong>
@@ -89,9 +131,13 @@ function orderMarkup(order) {
         <div class="order-facts">
           <p class="order-fact">${icon("map-pin", "icon-sm")}<span>${escapeHtml(order.deliveryAddress)}</span></p>
           ${order.notes ? `<p class="order-fact">${icon("sticky-note", "icon-sm")}<span>${escapeHtml(order.notes)}</span></p>` : ""}
+          ${courierMarkup(order)}
+          ${order.loyalty && !order.loyalty.available ? loyaltyMarkup(order) : ""}
         </div>
       </div>
       ${paymentMarkup(order)}
+      ${order.loyalty?.available ? loyaltyMarkup(order) : ""}
+      ${shippingMarkup(order)}
       ${actions.length || order.conversationId ? `<footer class="order-card-foot">
         ${order.conversationId ? `<button type="button" class="btn btn-sm btn-ghost" data-open-conversation="${escapeHtml(order.conversationId)}">${icon("chats")}Voir la conversation</button>` : "<span></span>"}
         <div class="order-actions">
@@ -158,7 +204,48 @@ function renderOrders() {
   container.innerHTML = visible.map(orderMarkup).join("");
 
   $$("[data-order]", container).forEach((button) => {
-    button.onclick = () => changeStatus(button.dataset.order, button.dataset.status);
+    button.onclick = async () => {
+      if (button.dataset.status !== "SHIP") return changeStatus(button.dataset.order, button.dataset.status);
+      shippingId = button.dataset.order;
+      await loadCouriers();
+      renderOrders();
+      $(`[data-ship-form="${shippingId}"] select`)?.focus();
+    };
+  });
+  $$("[data-ship-cancel]", container).forEach((button) => {
+    button.onclick = () => {
+      shippingId = null;
+      renderOrders();
+    };
+  });
+  $$("[data-ship-form]", container).forEach((form) => {
+    const select = form.querySelector("select");
+    select.onchange = () => form.querySelector(".new-courier").classList.toggle("hidden", select.value !== "__new");
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      let courierId = select.value || null;
+      try {
+        if (courierId === "__new") {
+          const name = form.elements.name.value.trim();
+          if (!name) return showToast("Donnez le nom du livreur.", "error");
+          courierId = (await addCourier(name, form.elements.phone.value.trim())).id;
+        }
+        await changeStatus(form.dataset.shipForm, "SHIPPED", courierId);
+      } catch (error) {
+        showToast(error.message || "Envoi impossible.", "error");
+      }
+    };
+  });
+  $$("[data-redeem]", container).forEach((button) => {
+    button.onclick = async () => {
+      try {
+        await api(`${base()}/${button.dataset.redeem}/loyalty-reward`, { method: "POST", body: "{}" });
+        showToast("Cadeau noté comme utilisé.", "success");
+        await loadOrders();
+      } catch (error) {
+        showToast(error.message || "Impossible de noter le cadeau.", "error");
+      }
+    };
   });
   $$("[data-pay]", container).forEach((button) => {
     button.onclick = () => {
@@ -201,15 +288,17 @@ async function setPayment(id, body) {
   }
 }
 
-async function changeStatus(id, status) {
+async function changeStatus(id, status, courierId) {
   if (status === "CANCELLED") {
     const order = orders.find((entry) => entry.id === id);
     const confirmed = await confirmDialog({ title: "Annuler cette commande ?", message: `La commande de ${order?.customerName || "ce client"} sera marquée comme annulée. Pensez à prévenir le client.`, confirmLabel: "Annuler la commande", cancelLabel: "Garder la commande", tone: "danger" });
     if (!confirmed) return;
   }
   try {
-    await api(`${base()}/${id}`, { method: "PUT", body: JSON.stringify({ status }) });
-    showToast(status === "CONFIRMED" ? "Commande confirmée." : status === "DELIVERED" ? "Commande marquée comme livrée." : "Commande annulée.", "success");
+    const result = await api(`${base()}/${id}`, { method: "PUT", body: JSON.stringify(courierId !== undefined ? { status, courierId } : { status }) });
+    shippingId = null;
+    const done = { CONFIRMED: "Commande confirmée.", SHIPPED: "Commande en route.", DELIVERED: "Commande marquée comme livrée.", CANCELLED: "Commande annulée." }[status] || "Commande mise à jour.";
+    showToast(result?.customerNotified ? `${done} Le client a été prévenu sur WhatsApp.` : done, "success");
     await loadOrders();
   } catch (error) {
     showToast(error.message || "Mise à jour impossible.", "error");
@@ -244,6 +333,7 @@ export async function loadOrders() {
 export function setOrdersFilter(value) {
   filter = value || "";
   payingId = null;
+  shippingId = null;
 }
 
 export function initOrders() {
@@ -257,6 +347,9 @@ export function initOrders() {
       showToast(error.message || "Impossible d’enregistrer le réglage.", "error");
     }
   });
+
+  $("#orders-settings-toggle")?.addEventListener("click", () => void toggleOrderSettings());
+  document.addEventListener("brayano:orders-refresh", () => void loadOrders());
 
   $$(".orders-filter").forEach((button) => {
     button.onclick = () => {

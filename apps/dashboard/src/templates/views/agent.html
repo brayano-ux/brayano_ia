@@ -226,6 +226,45 @@
 
         <!-- Règles avancées -->
         <div class="agent-pane hidden" data-agent-pane="rules">
+          <section class="card card-pad" id="voice-card">
+            <div class="setting-row">
+              <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-mic"/></svg></span>
+              <div class="setting-text">
+                <p class="setting-title">Réponses en note vocale</p>
+                <p class="setting-desc">Pour les clients qui lisent peu : l’agent répond par un vocal WhatsApp, dans la langue du client (français, anglais ou pidgin).</p>
+              </div>
+            </div>
+            <p id="voice-unavailable" class="tip hidden"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span id="voice-unavailable-text"></span></p>
+            <div class="setting-details bh-details" id="voice-details">
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label">Répondre en vocal</span>
+                  <select id="voice-mode">
+                    <option value="off">Jamais (écrit)</option>
+                    <option value="mirror">Si le client parle en vocal</option>
+                    <option value="always">À chaque réponse</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Voix</span>
+                  <select id="voice-gender">
+                    <option value="female">Voix de femme</option>
+                    <option value="male">Voix d’homme</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">Écouter un essai</span>
+                <input id="voice-sample" type="text" maxlength="700" value="Bonjour ! Merci pour votre message. La robe est disponible, je vous l’envoie aujourd’hui." />
+              </label>
+              <div class="voice-preview">
+                <button type="button" class="btn btn-secondary btn-sm" id="voice-preview-btn"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Écouter la voix</button>
+                <audio id="voice-preview-audio" controls preload="none" class="hidden"></audio>
+              </div>
+              <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Garde-fous : un prix, un numéro ou un lien est aussi envoyé par écrit, juste après le vocal. Une réponse trop longue, ou une voix indisponible, part simplement par écrit.</span></p>
+            </div>
+          </section>
+
           <section class="card card-pad">
             <div class="setting-row">
               <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span>
