@@ -22,7 +22,7 @@
 .btn-primary:hover:not(:disabled), .primary:hover:not(:disabled) { background: var(--primary-hover); }
 .btn-primary:active:not(:disabled), .primary:active:not(:disabled) { background: var(--primary-active); }
 
-.btn-secondary, .ghost-button, .export-button { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+.btn-secondary, .ghost-button, .export-button { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: none; }
 .btn-secondary:hover:not(:disabled), .ghost-button:hover:not(:disabled), .export-button:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--text-4); }
 
 .btn-ghost { background: transparent; color: var(--text-2); }
@@ -83,25 +83,25 @@
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
 /* ---------- Cartes ---------- */
-.card, .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); min-width: 0; }
-.panel { padding: var(--space-5); }
-.card-pad { padding: var(--space-5); }
+.card, .panel { background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); min-width: 0; }
+.panel { padding: var(--space-6); }
+.card-pad { padding: var(--space-6); }
 .card-header, .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-4); flex-wrap: wrap; }
-.card-header { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border-soft); align-items: center; min-height: 58px; }
+.card-header { padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--border-soft); align-items: center; min-height: 58px; }
 .card-header.no-border { border-bottom: 0; padding-bottom: 0; }
 .panel-heading { margin-bottom: var(--space-5); }
 .card-header > div:first-child, .panel-heading > div:first-child { flex: 1 1 200px; min-width: 0; }
 .card-title, .panel h2, .panel-heading h2 { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
 .card-subtitle, .panel-heading .muted { margin-top: 2px; color: var(--text-3); font-size: var(--text-sm); }
 .panel h3 { font-size: var(--text-base); font-weight: 600; }
-.card-body { padding: var(--space-5); }
+.card-body { padding: var(--space-6); }
 .card-footer { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .card-link { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); font-weight: 600; color: var(--primary-text); }
 .card-link .icon { width: 14px; height: 14px; transition: transform var(--fast) var(--ease); }
 .card-link:hover { text-decoration: none; }
 .card-link:hover .icon { transform: translateX(2px); }
 .card-interactive { transition: var(--transition); cursor: pointer; }
-.card-interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.card-interactive:hover { border-color: var(--border); box-shadow: var(--shadow-md); transform: translateY(-1px); }
 .section-title { font-size: var(--text-md); font-weight: 600; letter-spacing: -0.01em; }
 .divider { height: 1px; background: var(--border-soft); border: 0; margin: var(--space-5) 0; }
 

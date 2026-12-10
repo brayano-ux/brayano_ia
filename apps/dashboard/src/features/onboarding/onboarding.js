@@ -52,12 +52,12 @@ function render(status) {
   $("#onboarding-body").classList.toggle("only-next", !expanded && !complete);
   $("#onboarding-steps").innerHTML = steps.map((step, index) => {
     const isNext = next?.id === step.id;
-    const state = step.done ? '<span class="badge success onboarding-state">Validée</span>' : isNext ? '<span class="badge info onboarding-state">Prochaine étape</span>' : '<span class="badge neutral onboarding-state">À faire</span>';
+    const state = step.done ? '<span class="badge success onboarding-state">Validée</span>' : isNext ? '<span class="badge info onboarding-state">Prochaine étape</span>' : '<span class="sr-only">À faire</span>';
     return `<li class="onboarding-step${step.done ? " done" : ""}${isNext ? " next" : ""}">
     <span class="onboarding-number" aria-hidden="true">${step.done ? icon("check") : index + 1}</span>
     <div class="onboarding-step-text"><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></div>
     ${state}
-    <button type="button" class="btn btn-sm ${isNext ? "btn-primary" : "btn-secondary"}" data-onboarding-action="${step.id}">${step.done ? "Consulter" : escapeHtml(step.action)}</button>
+    <button type="button" class="btn btn-sm ${isNext ? "btn-primary" : "btn-ghost"}" data-onboarding-action="${step.id}">${step.done ? "Consulter" : escapeHtml(step.action)}</button>
   </li>`;
   }).join("");
   $("#onboarding-note").textContent = status.suspended ? "L’agent est suspendu. Consultez le support avant votre essai WhatsApp."

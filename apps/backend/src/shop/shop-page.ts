@@ -67,30 +67,37 @@ export function shopContentSecurityPolicy(nonce: string): string {
 }
 
 const STYLES = `
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f6f8;color:#14171f}
-header{background:#fff;padding:20px 16px 16px;border-bottom:1px solid #e4e7ec}h1{margin:0 0 4px;font-size:22px}
-.muted{color:#5b6475;font-size:14px;margin:4px 0 0}.wrap{max-width:720px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px}
-.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card.picked{border-color:#128c7e;box-shadow:0 0 0 2px #128c7e33}.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#eef0f3;display:block}
-.noimg{aspect-ratio:1;background:#eef0f3;display:flex;align-items:center;justify-content:center;font-size:40px}
-.body{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}.name{font-weight:600;font-size:15px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f7f5;color:#14171f;-webkit-font-smoothing:antialiased}
+header{background:#fff}header .wrap{padding:28px 16px 22px;display:flex;gap:14px;align-items:center}
+.logo{flex:none;width:52px;height:52px;border-radius:50%;background:#128c7e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+h1{margin:0;font-size:22px;letter-spacing:-.01em}header .muted{margin:2px 0 0}
+.muted{color:#5b6475;font-size:14px;margin:4px 0 0}.wrap{max-width:960px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:20px 16px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,23,31,.04),0 6px 20px -10px rgba(20,23,31,.12);transition:box-shadow .2s,transform .2s}
+.card.picked{box-shadow:0 0 0 2px #128c7e,0 6px 20px -10px rgba(18,140,126,.4)}.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f0efeb;display:block}
+.noimg{aspect-ratio:1;background:linear-gradient(135deg,#f3f1ec,#e9efee);display:flex;align-items:center;justify-content:center;font-size:40px}
+.body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}.name{font-weight:600;font-size:15px}
 .price{font-weight:700;color:#128c7e}.desc{font-size:13px;color:#5b6475}.out{font-size:13px;color:#b42318;font-weight:600}
 .qty{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
-.qty button{width:40px;height:40px;border-radius:50%;border:1px solid #cfd4dc;background:#fff;font-size:22px;line-height:1;color:#14171f}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid #e1e4e8;cursor:pointer;background:#fff;font-size:22px;line-height:1;color:#14171f}
 .qty button.plus{background:#128c7e;border-color:#128c7e;color:#fff}.qty output{min-width:24px;text-align:center;font-weight:700}
-form,.panel{background:#fff;margin:0 16px 120px;padding:16px;border-radius:14px;border:1px solid #e4e7ec;display:grid;gap:12px}
-label{display:grid;gap:4px;font-weight:600;font-size:14px}input,textarea{font:inherit;padding:12px;border:1px solid #cfd4dc;border-radius:10px;width:100%}
+form,.panel{background:#fff;margin:8px 16px 120px;padding:20px;border-radius:18px;display:grid;gap:14px;box-shadow:0 1px 2px rgba(20,23,31,.04),0 6px 20px -10px rgba(20,23,31,.12)}
+@media(min-width:700px){form,.panel{max-width:600px;margin:8px auto 120px}}
+form h2,.panel h2{margin:0;font-size:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}label .muted{font-weight:400;font-size:13px}
+input,textarea{font:inherit;padding:12px 14px;border:1px solid #e1e4e8;border-radius:12px;width:100%;background:#fbfbfa}
+input:focus,textarea:focus{outline:none;border-color:#128c7e;box-shadow:0 0 0 3px rgba(18,140,126,.15);background:#fff}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e4e7ec;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -6px 20px -12px rgba(20,23,31,.2);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}.summary{font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:700;background:#25d366;color:#06301a;text-decoration:none;cursor:pointer}
 .btn[disabled]{opacity:.55}.error{color:#b42318;font-weight:600;margin:0}.empty{padding:32px 16px;text-align:center}
 .lines{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}.ref{font-family:ui-monospace,monospace;font-weight:700;font-size:18px}
 footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px 16px 140px}
-.reviews{padding:0 16px}.reviews .score{margin:12px 0 0;font-size:15px}.stars{color:#f5a524;letter-spacing:1px}
+.reviews{padding:16px 16px 0}.reviews .score{margin:12px 0 0;font-size:15px}.stars{color:#f5a524;letter-spacing:1px}
 .reviews ul{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.reviews li{flex:0 0 min(80%,280px);scroll-snap-align:start;background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:12px;font-size:14px}
+.reviews li{flex:0 0 min(80%,280px);scroll-snap-align:start;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(20,23,31,.04),0 6px 20px -12px rgba(20,23,31,.12);padding:12px;font-size:14px}
 `;
 
 function productCard(product: ShopPageProduct): string {
@@ -144,9 +151,10 @@ ${firstImage ? `<meta property="og:image" content="${escapeHtml(firstImage)}">` 
   const contact = data.phone
     ? `<a class="btn" href="https://wa.me/${escapeHtml(data.phone)}">Écrire sur WhatsApp</a>`
     : "";
-  const header = `<header><div class="wrap"><h1>${escapeHtml(data.shopName)}</h1>
+  const initial = Array.from(data.shopName.trim())[0]?.toUpperCase() ?? "";
+  const header = `<header><div class="wrap"><span class="logo" aria-hidden="true">${escapeHtml(initial)}</span><div><h1>${escapeHtml(data.shopName)}</h1>
 ${data.description ? `<p class="muted">${escapeHtml(data.description)}</p>` : ""}
-${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p>` : ""}</div></header>${reviewsBlock(data.reviews)}`;
+${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p>` : ""}</div></div></header>${reviewsBlock(data.reviews)}`;
 
   if (!orderable.length) {
     return shell({
@@ -168,7 +176,7 @@ ${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p
   <strong>Livraison</strong>
   <label>Votre nom<input name="name" autocomplete="name" maxlength="80" required></label>
   <label>Quartier ou adresse de livraison<input name="address" autocomplete="street-address" maxlength="200" required placeholder="Ex. Akwa, près de la pharmacie"></label>
-  <label>Précision <span class="muted">(facultatif)</span><textarea name="notes" rows="2" maxlength="300" placeholder="Taille, couleur, heure de passage…"></textarea></label>
+  <label><span>Précision <span class="muted">(facultatif)</span></span><textarea name="notes" rows="2" maxlength="300" placeholder="Taille, couleur, heure de passage…"></textarea></label>
   <div class="trap" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="error" id="error" role="alert"></p>
   <button class="btn" id="submit" type="submit">Commander sur WhatsApp</button>
