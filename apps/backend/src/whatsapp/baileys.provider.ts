@@ -429,6 +429,17 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     await this.socket.sendMessage(jid, payload as any, { messageId });
   }
 
+  async sendDocument(jid: string, data: Buffer, fileName: string, mimeType: string, caption?: string): Promise<void> {
+    if (!this.socket) {
+      throw new Error("Le socket WhatsApp n'est pas connecté.");
+    }
+    const messageId = generateMessageID();
+    this.botSentIds.add(messageId);
+    const payload: Record<string, unknown> = { document: data, mimetype: mimeType, fileName };
+    if (caption?.trim()) payload.caption = caption.trim();
+    await this.socket.sendMessage(jid, payload as any, { messageId });
+  }
+
   async sendVoiceNote(jid: string, audio: Buffer, seconds: number): Promise<void> {
     if (!this.socket) {
       throw new Error("Le socket WhatsApp n'est pas connecté.");

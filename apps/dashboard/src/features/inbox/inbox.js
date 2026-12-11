@@ -263,6 +263,7 @@ function senderLabel(message) {
   if (kind === "appointment_update") return { iconName: "calendar", text: "Rendez-vous : client prévenu" };
   if (kind === "appointment_reply") return { iconName: "calendar", text: "Réponse au rappel" };
   if (kind === "order_update") return { iconName: "truck", text: "Suivi de commande" };
+  if (kind === "order_receipt") return { iconName: "receipt", text: "Reçu envoyé" };
   if (kind === "review_thanks") return { iconName: "star", text: "Remerciement pour l’avis" };
   if (kind === "winback") return { iconName: "repeat", text: "Relance client inactif" };
   if (message.author === "HUMAN") return { iconName: "user", text: message.aiMeta?.sentBy || "Vous" };

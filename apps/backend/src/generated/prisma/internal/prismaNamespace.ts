@@ -4566,6 +4566,7 @@ export const OrderSettingsScalarFieldEnum = {
   enabled: 'enabled',
   customerUpdates: 'customerUpdates',
   reviewRequests: 'reviewRequests',
+  receipts: 'receipts',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4598,6 +4599,7 @@ export const OrderScalarFieldEnum = {
   stockTaken: 'stockTaken',
   promoCode: 'promoCode',
   discount: 'discount',
+  receiptSentAt: 'receiptSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

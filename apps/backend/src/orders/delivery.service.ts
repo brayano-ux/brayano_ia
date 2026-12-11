@@ -6,6 +6,7 @@ import { formatWhatsAppNumber, normalizeWhatsAppNumber } from "../shared/phone.j
 import { REVIEW_REQUEST_LINE } from "../reviews/reviews.service.js";
 import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
 import { consumePromo, releasePromo } from "../promos/promos.service.js";
+import { sendOrderReceipt } from "./receipt.service.js";
 import { formatAmount } from "./order-logic.js";
 
 /**
@@ -183,7 +184,9 @@ export async function changeOrderStatus(
       if (customerNotified && askReview) await prisma.order.update({ where: { id: orderId }, data: { reviewRequestedAt: now } });
     }
   }
-  return { order, customerNotified };
+  // Livrée : le reçu part juste après le message « livrée » (une seule fois, s'il n'est pas déjà parti au paiement).
+  const receiptSent = changed && input.status === "DELIVERED" ? await sendOrderReceipt(organizationId, orderId, "delivered", now) : false;
+  return { order, customerNotified, receiptSent };
 }
 
 /** Commande en cours la plus récente d'un client nommé par le propriétaire (« la commande de Paul »). */

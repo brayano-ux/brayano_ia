@@ -775,6 +775,8 @@ model OrderSettings {
   customerUpdates Boolean  @default(true) @map("customer_updates")
   /// Après la livraison, le client est invité à noter sa commande de 1 à 5.
   reviewRequests  Boolean  @default(true) @map("review_requests")
+  /// Reçu PDF envoyé au client sur WhatsApp quand la commande est payée ou livrée.
+  receipts        Boolean  @default(true)
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -811,6 +813,8 @@ model Order {
   /// Code promo appliqué (« NOEL10 ») et réduction en FCFA, déjà déduite de `total`. Réduction null : prix inconnus.
   promoCode       String?           @map("promo_code")
   discount        Int?
+  /// Reçu PDF envoyé au client (une seule fois automatiquement ; le propriétaire peut le renvoyer).
+  receiptSentAt   DateTime?         @map("receipt_sent_at")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 

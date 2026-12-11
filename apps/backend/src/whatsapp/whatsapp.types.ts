@@ -73,6 +73,8 @@ export interface WhatsAppProvider {
   /** Renvoie l'identifiant WhatsApp du message envoyé (permet de retrouver plus tard à quel produit cette photo correspond). */
   sendImage(jid: string, imageUrl: string, caption?: string): Promise<string>;
   sendLocation(jid: string, latitude: number, longitude: number, label?: string): Promise<void>;
+  /** Envoie un fichier (reçu PDF…), affiché comme un document joint avec son nom. */
+  sendDocument?(jid: string, data: Buffer, fileName: string, mimeType: string, caption?: string): Promise<void>;
   /** Envoie une note vocale (OGG/Opus mono), affichée comme un vocal enregistré au micro. */
   sendVoiceNote?(jid: string, audio: Buffer, seconds: number): Promise<void>;
   /** Affiche « en train d'enregistrer… » pendant la préparation d'un vocal ; best-effort, jamais bloquant. */

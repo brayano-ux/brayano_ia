@@ -9,6 +9,7 @@ import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
 import { customerLabel } from "../notifications/push.service.js";
 import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
+import { sendOrderReceipt } from "./receipt.service.js";
 import { describePromoRefusal, type PromoCheck } from "../promos/promo-logic.js";
 import { checkPromo, consumePromo, releasePromo } from "../promos/promos.service.js";
 
@@ -51,7 +52,7 @@ export async function getOrderSettings(organizationId: string) {
   return prisma.orderSettings.upsert({ where: { organizationId }, update: {}, create: { organizationId } });
 }
 
-export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined; reviewRequests?: boolean | undefined }) {
+export async function updateOrderSettings(organizationId: string, input: { enabled?: boolean | undefined; customerUpdates?: boolean | undefined; reviewRequests?: boolean | undefined; receipts?: boolean | undefined }) {
   await getOrderSettings(organizationId);
   return prisma.orderSettings.update({
     where: { organizationId },
@@ -59,6 +60,7 @@ export async function updateOrderSettings(organizationId: string, input: { enabl
       ...(input.enabled !== undefined ? { enabled: input.enabled } : {}),
       ...(input.customerUpdates !== undefined ? { customerUpdates: input.customerUpdates } : {}),
       ...(input.reviewRequests !== undefined ? { reviewRequests: input.reviewRequests } : {}),
+      ...(input.receipts !== undefined ? { receipts: input.receipts } : {}),
     },
   });
 }
@@ -121,7 +123,9 @@ export async function updateOrderPayment(
     });
     if (stillWaiting === 0) await setPaymentCheckPending(order.conversationId, false);
   }
-  return order;
+  // Payée (pour la première fois) : le client reçoit son reçu, s'il ne l'a pas déjà eu à la livraison.
+  const receiptSent = paid && found.paymentStatus !== "PAID" ? await sendOrderReceipt(organizationId, orderId, "paid") : false;
+  return { ...order, receiptSent };
 }
 
 /** État des commandes d'un client, pour détecter les promesses non tenues de l'IA. */

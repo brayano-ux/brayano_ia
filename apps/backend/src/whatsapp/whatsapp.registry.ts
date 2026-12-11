@@ -219,6 +219,18 @@ export function getWhatsAppAccountPairingCode(organizationId: string): string | 
   return providers.get(organizationId)?.getPairingCode?.() ?? null;
 }
 
+/** Envoie un document (reçu PDF) depuis le numéro de l'entreprise. */
+export async function sendWhatsAppDocumentForOrg(
+  organizationId: string,
+  jid: string,
+  document: { data: Buffer; fileName: string; mimeType: string; caption?: string | undefined },
+): Promise<void> {
+  const provider = providers.get(organizationId);
+  if (!provider || provider.getStatus() !== "CONNECTED") throw new WhatsAppNotConnectedError();
+  if (!provider.sendDocument) throw new Error("Ce raccordement WhatsApp ne sait pas envoyer de documents.");
+  await provider.sendDocument(jid, document.data, document.fileName, document.mimeType, document.caption);
+}
+
 export async function sendWhatsAppMessageForOrg(
   organizationId: string,
   jid: string,

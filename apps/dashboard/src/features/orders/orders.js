@@ -139,8 +139,12 @@ function orderMarkup(order) {
       ${paymentMarkup(order)}
       ${order.loyalty?.available ? loyaltyMarkup(order) : ""}
       ${shippingMarkup(order)}
-      ${actions.length || order.conversationId ? `<footer class="order-card-foot">
-        ${order.conversationId ? `<button type="button" class="btn btn-sm btn-ghost" data-open-conversation="${escapeHtml(order.conversationId)}">${icon("chats")}Voir la conversation</button>` : "<span></span>"}
+      ${actions.length || order.conversationId || order.status !== "CANCELLED" ? `<footer class="order-card-foot">
+        <div class="order-links">
+          ${order.conversationId ? `<button type="button" class="btn btn-sm btn-ghost" data-open-conversation="${escapeHtml(order.conversationId)}">${icon("chats")}Voir la conversation</button>` : ""}
+          ${order.status !== "CANCELLED" ? `<button type="button" class="btn btn-sm btn-ghost" data-receipt-download="${escapeHtml(order.id)}">${icon("download")}Reçu PDF</button>` : ""}
+          ${order.status !== "CANCELLED" && order.conversationId ? `<button type="button" class="btn btn-sm btn-ghost" data-receipt-send="${escapeHtml(order.id)}">${icon("receipt")}${order.receiptSentAt ? "Renvoyer le reçu" : "Envoyer le reçu"}</button>` : ""}
+        </div>
         <div class="order-actions">
           ${actions.map(([status, label, iconName, className]) => `<button type="button" class="btn btn-sm ${className}" data-order="${escapeHtml(order.id)}" data-status="${status}">${icon(iconName)}${label}</button>`).join("")}
         </div>
@@ -273,16 +277,58 @@ function renderOrders() {
       if (confirmed) void setPayment(button.dataset.unpay, { paymentStatus: "UNPAID" });
     };
   });
+  $$("[data-receipt-download]", container).forEach((button) => {
+    button.onclick = () => void downloadReceipt(button.dataset.receiptDownload, button);
+  });
+  $$("[data-receipt-send]", container).forEach((button) => {
+    button.onclick = () => void sendReceipt(button.dataset.receiptSend, button);
+  });
   $$("[data-open-conversation]", container).forEach((button) => {
     button.onclick = () => document.dispatchEvent(new CustomEvent("brayano:open-conversation", { detail: { id: button.dataset.openConversation } }));
   });
 }
 
+/** Télécharge le reçu PDF (le lien est protégé : on le récupère avec la session, puis on l'enregistre). */
+async function downloadReceipt(id, button) {
+  button.disabled = true;
+  try {
+    const blob = await api(`${base()}/${id}/receipt.pdf`, { responseType: "blob" });
+    const order = orders.find((entry) => entry.id === id);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `Recu-${String(order?.customerName || "commande").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-")}.pdf`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    setTimeout(() => {
+      link.parentNode?.removeChild(link);
+      URL.revokeObjectURL(url);
+    }, 30_000);
+  } catch (error) {
+    showToast(error.message || "Reçu indisponible.", "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function sendReceipt(id, button) {
+  button.disabled = true;
+  try {
+    await api(`${base()}/${id}/receipt`, { method: "POST", body: "{}" });
+    showToast("Reçu envoyé au client sur WhatsApp.", "success");
+    await loadOrders();
+  } catch (error) {
+    showToast(error.message || "Reçu non envoyé.", "error");
+    button.disabled = false;
+  }
+}
+
 async function setPayment(id, body) {
   try {
-    await api(`${base()}/${id}/payment`, { method: "PUT", body: JSON.stringify(body) });
+    const result = await api(`${base()}/${id}/payment`, { method: "PUT", body: JSON.stringify(body) });
     payingId = null;
-    showToast(body.paymentStatus === "PAID" ? "Paiement enregistré." : "Paiement remis en attente.", "success");
+    showToast(body.paymentStatus === "PAID" ? (result?.receiptSent ? "Paiement enregistré. Le reçu a été envoyé au client." : "Paiement enregistré.") : "Paiement remis en attente.", "success");
     await loadOrders();
   } catch (error) {
     showToast(error.message || "Mise à jour impossible.", "error");
@@ -299,7 +345,7 @@ async function changeStatus(id, status, courierId) {
     const result = await api(`${base()}/${id}`, { method: "PUT", body: JSON.stringify(courierId !== undefined ? { status, courierId } : { status }) });
     shippingId = null;
     const done = { CONFIRMED: "Commande confirmée.", SHIPPED: "Commande en route.", DELIVERED: "Commande marquée comme livrée.", CANCELLED: "Commande annulée." }[status] || "Commande mise à jour.";
-    showToast(result?.customerNotified ? `${done} Le client a été prévenu sur WhatsApp.` : done, "success");
+    showToast(`${result?.customerNotified ? `${done} Le client a été prévenu sur WhatsApp.` : done}${result?.receiptSent ? " Reçu envoyé." : ""}`, "success");
     await loadOrders();
   } catch (error) {
     showToast(error.message || "Mise à jour impossible.", "error");
