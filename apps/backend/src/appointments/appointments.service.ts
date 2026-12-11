@@ -1,7 +1,10 @@
 import { z } from "zod";
 import { prisma } from "../database/client.js";
+import { notifyOwner } from "../owner-control/owner-alerts.js";
+import { normalizeWhatsAppNumber } from "../shared/phone.js";
+import { linkCustomerByPhone, messageAppointmentCustomer } from "./appointment-messages.js";
 import { buildAppointmentEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
-import { customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
+import { customerLabel } from "../notifications/push.service.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import {
   computeFreeSlots,
@@ -47,6 +50,7 @@ export const appointmentSettingsInputSchema = z.object({
   closedDates: z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)).max(400).optional(),
   serviceLabel: z.string().trim().max(160).nullable().optional(),
   remindersEnabled: z.boolean().optional(),
+  sameDayReminder: z.boolean().optional(),
 });
 
 export type AppointmentSettingsInput = z.infer<typeof appointmentSettingsInputSchema>;
@@ -125,13 +129,18 @@ export async function updateAppointment(
 ) {
   const found = await prisma.appointment.findFirst({ where: { id: appointmentId, organizationId } });
   if (!found) throw new NotFoundError("Rendez-vous introuvable.");
-  return prisma.appointment.update({
+  const updated = await prisma.appointment.update({
     where: { id: appointmentId },
     data: {
       ...(input.status !== undefined ? { status: input.status } : {}),
       ...(input.notes !== undefined ? { notes: input.notes } : {}),
     },
   });
+  // Annulé depuis le tableau de bord avant l'heure : le client est prévenu dans sa conversation.
+  const customerNotified = found.status === "BOOKED" && updated.status === "CANCELLED" && found.startsAt > new Date()
+    ? await messageAppointmentCustomer(updated, "cancelled")
+    : false;
+  return { ...updated, customerNotified };
 }
 
 /** Création manuelle par le client depuis son tableau de bord (mêmes règles que l'IA). */
@@ -141,6 +150,8 @@ export async function createManualAppointment(
 ) {
   const row = await getAppointmentSettings(organizationId);
   const config = toAgendaConfig(row);
+  // Avec son numéro, le client reçoit la confirmation et les rappels (sa conversation est créée s'il n'a jamais écrit).
+  const phone = input.contactPhone ? normalizeWhatsAppNumber(input.contactPhone) : null;
   const outcome = await runInAgendaTransaction(organizationId, async (tx) => {
     const request: BookingRequest = { action: "book", date: input.date, time: input.time, service: input.service, notes: input.notes };
     const decision = decideBooking({
@@ -155,7 +166,7 @@ export async function createManualAppointment(
       data: {
         organizationId,
         contactName: input.contactName || null,
-        contactPhone: input.contactPhone || null,
+        contactPhone: phone ?? (input.contactPhone || null),
         service: input.service || row.serviceLabel || null,
         notes: input.notes || null,
         startsAt: decision.startsAt,
@@ -172,7 +183,10 @@ export async function createManualAppointment(
         : "Date ou heure invalide.",
     );
   }
-  return outcome.appointment;
+  const link = await linkCustomerByPhone(organizationId, phone).catch(() => null);
+  if (!link) return { ...outcome.appointment, customerNotified: false };
+  const linked = await prisma.appointment.update({ where: { id: outcome.appointment.id }, data: { contactJid: link.contactJid, conversationId: link.conversationId } });
+  return { ...linked, customerNotified: await messageAppointmentCustomer(linked, "booked") };
 }
 
 type Tx = Parameters<Parameters<typeof prisma.$transaction>[0]>[0];
@@ -363,7 +377,7 @@ export async function applyAiBooking(
       } else if (result.kind === "reschedule") {
         await tx.appointment.update({
           where: { id: result.appointmentId },
-          data: { startsAt: result.startsAt, endsAt: result.endsAt, reminderSentAt: null, ...(result.service ? { service: result.service } : {}) },
+          data: { startsAt: result.startsAt, endsAt: result.endsAt, reminderSentAt: null, sameDayReminderSentAt: null, confirmedAt: null, ...(result.service ? { service: result.service } : {}) },
         });
       } else if (result.kind === "cancel") {
         await tx.appointment.update({ where: { id: result.appointmentId }, data: { status: "CANCELLED" } });
@@ -386,7 +400,7 @@ export async function applyAiBooking(
       );
       const who = customerLabel(context.contactName, context.contactPhone);
       const service = ("service" in decision ? decision.service : undefined) || agenda.serviceLabel;
-      void notifyOrganizationPush(context.organizationId, {
+      notifyOwner(context.organizationId, {
         category: "appointments",
         title: kind === "booked" ? `📅 Nouveau rendez-vous : ${who}` : kind === "rescheduled" ? `📅 Rendez-vous déplacé : ${who}` : `📅 Rendez-vous annulé : ${who}`,
         body: [whenLabel, service].filter(Boolean).join(" · ") || "Voir le détail dans vos rendez-vous.",

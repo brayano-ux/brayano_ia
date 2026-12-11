@@ -1,7 +1,8 @@
 import { withConversationSendLock } from "../conversations/conversation-send-lock.js";
 import { recordOutboundMessage } from "../conversations/conversations.service.js";
 import { prisma } from "../database/client.js";
-import { customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
+import { notifyOwner } from "../owner-control/owner-alerts.js";
+import { customerLabel } from "../notifications/push.service.js";
 import { NotFoundError } from "../shared/errors.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "../whatsapp/whatsapp.types.js";
 
@@ -81,7 +82,7 @@ export async function tryRecordReview(
     await recordOutboundMessage({ conversationId: conversation.id, text, author: "AI", aiMeta: { kind: "review_thanks" } });
   }).catch((error) => console.error(`❌ [org:${organizationId}] Remerciement d'avis non envoyé :`, error));
   if (parsed.rating <= 3) {
-    void notifyOrganizationPush(organizationId, {
+    notifyOwner(organizationId, {
       category: "orders",
       title: `⚠️ Note ${parsed.rating}/5 de ${customerLabel(order.customerName, order.customerPhone)}`,
       body: parsed.comment ? `« ${parsed.comment.slice(0, 140)} » — recontactez ce client.` : "Recontactez ce client pour comprendre ce qui n'a pas plu.",

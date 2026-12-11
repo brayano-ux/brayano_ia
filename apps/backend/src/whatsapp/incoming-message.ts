@@ -1,4 +1,5 @@
 import { tryRecordReview } from "../reviews/reviews.service.js";
+import { tryHandleReminderReply } from "../appointments/appointment-messages.js";
 import { loadLoyaltyPromptSection } from "../loyalty/loyalty.service.js";
 import { getOrCreateAiSettings, resolveResponseDelaySeconds } from "../ai/ai-settings.service.js";
 import { getAiOrchestrator } from "../ai/ai.factory.js";
@@ -40,6 +41,7 @@ import type { WorkingHours } from "../appointments/availability.js";
 import { applyAiOrder, getContactOrderState, loadOrderPrompt } from "../orders/orders.service.js";
 import { withConversationReplyQueue, withConversationSendLock } from "../conversations/conversation-send-lock.js";
 import { prisma } from "../database/client.js";
+import { notifyOwner } from "../owner-control/owner-alerts.js";
 import { deleteClientMediaFile, saveClientMedia, type StoredClientMedia } from "../media/client-media.service.js";
 import { buildAiUnavailableEmail, buildHandoffEmail, buildMediaReceivedEmail, describeHandoffReason, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
 import { conversationUrl, customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
@@ -255,7 +257,7 @@ async function reportReceivedMedia(input: {
         summary: received.summary,
       }),
     );
-    void notifyOrganizationPush(organizationId, {
+    notifyOwner(organizationId, {
       category: "payments",
       title: `🧾 Preuve de paiement de ${customerLabel(input.leadName, jidToPhone(input.fromJid))}`,
       body: "Vérifiez votre solde Orange Money / MTN MoMo avant de livrer.",
@@ -343,6 +345,8 @@ export async function processIncomingMessage(context: IncomingMessageContext, me
 
     // Réponse à « notez votre commande de 1 à 5 » : avis enregistré et client remercié, sans l'agent.
     if (!message.media && await tryRecordReview({ organizationId, instance, conversation }, message)) return;
+    // « OUI » / « ANNULER » en réponse au rappel de rendez-vous.
+    if (!message.media && await tryHandleReminderReply({ organizationId, instance, conversation }, message)) return;
 
     // « STOP » : plus de relances ni de messages groupés pour ce contact (il peut toujours écrire et obtenir une réponse).
     if (!message.media && isOptOutRequest(message.text)) {
@@ -978,7 +982,7 @@ async function notifyHandoff(input: {
         leadData: input.leadData,
       }),
     );
-    void notifyOrganizationPush(input.organizationId, {
+    notifyOwner(input.organizationId, {
       category: "conversations",
       title: `🙋 ${customerLabel(readLeadName(input.leadData), jidToPhone(input.fromJid))} veut parler à une personne`,
       body: `${describeHandoffReason(input.intent)} L'agent vous a passé la main : répondez-lui depuis la conversation.`,

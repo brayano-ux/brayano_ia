@@ -28,10 +28,12 @@ export type AggregateOwnerControlSettings = {
 
 export type OwnerControlSettingsAvgAggregateOutputType = {
   dailyReportHour: number | null
+  morningDigestHour: number | null
 }
 
 export type OwnerControlSettingsSumAggregateOutputType = {
   dailyReportHour: number | null
+  morningDigestHour: number | null
 }
 
 export type OwnerControlSettingsMinAggregateOutputType = {
@@ -40,6 +42,10 @@ export type OwnerControlSettingsMinAggregateOutputType = {
   dailyReportEnabled: boolean | null
   dailyReportHour: number | null
   dailyReportLastDay: string | null
+  ownerAlertsEnabled: boolean | null
+  morningDigestEnabled: boolean | null
+  morningDigestHour: number | null
+  morningDigestLastDay: string | null
   updatedAt: Date | null
 }
 
@@ -49,6 +55,10 @@ export type OwnerControlSettingsMaxAggregateOutputType = {
   dailyReportEnabled: boolean | null
   dailyReportHour: number | null
   dailyReportLastDay: string | null
+  ownerAlertsEnabled: boolean | null
+  morningDigestEnabled: boolean | null
+  morningDigestHour: number | null
+  morningDigestLastDay: string | null
   updatedAt: Date | null
 }
 
@@ -59,6 +69,10 @@ export type OwnerControlSettingsCountAggregateOutputType = {
   dailyReportHour: number
   dailyReportLastDay: number
   lastReportQuestions: number
+  ownerAlertsEnabled: number
+  morningDigestEnabled: number
+  morningDigestHour: number
+  morningDigestLastDay: number
   updatedAt: number
   _all: number
 }
@@ -66,10 +80,12 @@ export type OwnerControlSettingsCountAggregateOutputType = {
 
 export type OwnerControlSettingsAvgAggregateInputType = {
   dailyReportHour?: true
+  morningDigestHour?: true
 }
 
 export type OwnerControlSettingsSumAggregateInputType = {
   dailyReportHour?: true
+  morningDigestHour?: true
 }
 
 export type OwnerControlSettingsMinAggregateInputType = {
@@ -78,6 +94,10 @@ export type OwnerControlSettingsMinAggregateInputType = {
   dailyReportEnabled?: true
   dailyReportHour?: true
   dailyReportLastDay?: true
+  ownerAlertsEnabled?: true
+  morningDigestEnabled?: true
+  morningDigestHour?: true
+  morningDigestLastDay?: true
   updatedAt?: true
 }
 
@@ -87,6 +107,10 @@ export type OwnerControlSettingsMaxAggregateInputType = {
   dailyReportEnabled?: true
   dailyReportHour?: true
   dailyReportLastDay?: true
+  ownerAlertsEnabled?: true
+  morningDigestEnabled?: true
+  morningDigestHour?: true
+  morningDigestLastDay?: true
   updatedAt?: true
 }
 
@@ -97,6 +121,10 @@ export type OwnerControlSettingsCountAggregateInputType = {
   dailyReportHour?: true
   dailyReportLastDay?: true
   lastReportQuestions?: true
+  ownerAlertsEnabled?: true
+  morningDigestEnabled?: true
+  morningDigestHour?: true
+  morningDigestLastDay?: true
   updatedAt?: true
   _all?: true
 }
@@ -194,6 +222,10 @@ export type OwnerControlSettingsGroupByOutputType = {
   dailyReportHour: number
   dailyReportLastDay: string | null
   lastReportQuestions: runtime.JsonValue | null
+  ownerAlertsEnabled: boolean
+  morningDigestEnabled: boolean
+  morningDigestHour: number
+  morningDigestLastDay: string | null
   updatedAt: Date
   _count: OwnerControlSettingsCountAggregateOutputType | null
   _avg: OwnerControlSettingsAvgAggregateOutputType | null
@@ -227,6 +259,10 @@ export type OwnerControlSettingsWhereInput = {
   dailyReportHour?: Prisma.IntFilter<"OwnerControlSettings"> | number
   dailyReportLastDay?: Prisma.StringNullableFilter<"OwnerControlSettings"> | string | null
   lastReportQuestions?: Prisma.JsonNullableFilter<"OwnerControlSettings">
+  ownerAlertsEnabled?: Prisma.BoolFilter<"OwnerControlSettings"> | boolean
+  morningDigestEnabled?: Prisma.BoolFilter<"OwnerControlSettings"> | boolean
+  morningDigestHour?: Prisma.IntFilter<"OwnerControlSettings"> | number
+  morningDigestLastDay?: Prisma.StringNullableFilter<"OwnerControlSettings"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"OwnerControlSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }
@@ -238,6 +274,10 @@ export type OwnerControlSettingsOrderByWithRelationInput = {
   dailyReportHour?: Prisma.SortOrder
   dailyReportLastDay?: Prisma.SortOrderInput | Prisma.SortOrder
   lastReportQuestions?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerAlertsEnabled?: Prisma.SortOrder
+  morningDigestEnabled?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
+  morningDigestLastDay?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
 }
@@ -252,6 +292,10 @@ export type OwnerControlSettingsWhereUniqueInput = Prisma.AtLeast<{
   dailyReportHour?: Prisma.IntFilter<"OwnerControlSettings"> | number
   dailyReportLastDay?: Prisma.StringNullableFilter<"OwnerControlSettings"> | string | null
   lastReportQuestions?: Prisma.JsonNullableFilter<"OwnerControlSettings">
+  ownerAlertsEnabled?: Prisma.BoolFilter<"OwnerControlSettings"> | boolean
+  morningDigestEnabled?: Prisma.BoolFilter<"OwnerControlSettings"> | boolean
+  morningDigestHour?: Prisma.IntFilter<"OwnerControlSettings"> | number
+  morningDigestLastDay?: Prisma.StringNullableFilter<"OwnerControlSettings"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"OwnerControlSettings"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }, "organizationId">
@@ -263,6 +307,10 @@ export type OwnerControlSettingsOrderByWithAggregationInput = {
   dailyReportHour?: Prisma.SortOrder
   dailyReportLastDay?: Prisma.SortOrderInput | Prisma.SortOrder
   lastReportQuestions?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerAlertsEnabled?: Prisma.SortOrder
+  morningDigestEnabled?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
+  morningDigestLastDay?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OwnerControlSettingsCountOrderByAggregateInput
   _avg?: Prisma.OwnerControlSettingsAvgOrderByAggregateInput
@@ -281,6 +329,10 @@ export type OwnerControlSettingsScalarWhereWithAggregatesInput = {
   dailyReportHour?: Prisma.IntWithAggregatesFilter<"OwnerControlSettings"> | number
   dailyReportLastDay?: Prisma.StringNullableWithAggregatesFilter<"OwnerControlSettings"> | string | null
   lastReportQuestions?: Prisma.JsonNullableWithAggregatesFilter<"OwnerControlSettings">
+  ownerAlertsEnabled?: Prisma.BoolWithAggregatesFilter<"OwnerControlSettings"> | boolean
+  morningDigestEnabled?: Prisma.BoolWithAggregatesFilter<"OwnerControlSettings"> | boolean
+  morningDigestHour?: Prisma.IntWithAggregatesFilter<"OwnerControlSettings"> | number
+  morningDigestLastDay?: Prisma.StringNullableWithAggregatesFilter<"OwnerControlSettings"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OwnerControlSettings"> | Date | string
 }
 
@@ -290,6 +342,10 @@ export type OwnerControlSettingsCreateInput = {
   dailyReportHour?: number
   dailyReportLastDay?: string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: number
+  morningDigestLastDay?: string | null
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOwnerControlInput
 }
@@ -301,6 +357,10 @@ export type OwnerControlSettingsUncheckedCreateInput = {
   dailyReportHour?: number
   dailyReportLastDay?: string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: number
+  morningDigestLastDay?: string | null
   updatedAt?: Date | string
 }
 
@@ -310,6 +370,10 @@ export type OwnerControlSettingsUpdateInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOwnerControlNestedInput
 }
@@ -321,6 +385,10 @@ export type OwnerControlSettingsUncheckedUpdateInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -331,6 +399,10 @@ export type OwnerControlSettingsCreateManyInput = {
   dailyReportHour?: number
   dailyReportLastDay?: string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: number
+  morningDigestLastDay?: string | null
   updatedAt?: Date | string
 }
 
@@ -340,6 +412,10 @@ export type OwnerControlSettingsUpdateManyMutationInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -350,6 +426,10 @@ export type OwnerControlSettingsUncheckedUpdateManyInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -365,11 +445,16 @@ export type OwnerControlSettingsCountOrderByAggregateInput = {
   dailyReportHour?: Prisma.SortOrder
   dailyReportLastDay?: Prisma.SortOrder
   lastReportQuestions?: Prisma.SortOrder
+  ownerAlertsEnabled?: Prisma.SortOrder
+  morningDigestEnabled?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
+  morningDigestLastDay?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type OwnerControlSettingsAvgOrderByAggregateInput = {
   dailyReportHour?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
 }
 
 export type OwnerControlSettingsMaxOrderByAggregateInput = {
@@ -378,6 +463,10 @@ export type OwnerControlSettingsMaxOrderByAggregateInput = {
   dailyReportEnabled?: Prisma.SortOrder
   dailyReportHour?: Prisma.SortOrder
   dailyReportLastDay?: Prisma.SortOrder
+  ownerAlertsEnabled?: Prisma.SortOrder
+  morningDigestEnabled?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
+  morningDigestLastDay?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -387,11 +476,16 @@ export type OwnerControlSettingsMinOrderByAggregateInput = {
   dailyReportEnabled?: Prisma.SortOrder
   dailyReportHour?: Prisma.SortOrder
   dailyReportLastDay?: Prisma.SortOrder
+  ownerAlertsEnabled?: Prisma.SortOrder
+  morningDigestEnabled?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
+  morningDigestLastDay?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type OwnerControlSettingsSumOrderByAggregateInput = {
   dailyReportHour?: Prisma.SortOrder
+  morningDigestHour?: Prisma.SortOrder
 }
 
 export type OwnerControlSettingsCreateNestedOneWithoutOrganizationInput = {
@@ -432,6 +526,10 @@ export type OwnerControlSettingsCreateWithoutOrganizationInput = {
   dailyReportHour?: number
   dailyReportLastDay?: string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: number
+  morningDigestLastDay?: string | null
   updatedAt?: Date | string
 }
 
@@ -441,6 +539,10 @@ export type OwnerControlSettingsUncheckedCreateWithoutOrganizationInput = {
   dailyReportHour?: number
   dailyReportLastDay?: string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: number
+  morningDigestLastDay?: string | null
   updatedAt?: Date | string
 }
 
@@ -466,6 +568,10 @@ export type OwnerControlSettingsUpdateWithoutOrganizationInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -475,6 +581,10 @@ export type OwnerControlSettingsUncheckedUpdateWithoutOrganizationInput = {
   dailyReportHour?: Prisma.IntFieldUpdateOperationsInput | number
   dailyReportLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastReportQuestions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ownerAlertsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  morningDigestHour?: Prisma.IntFieldUpdateOperationsInput | number
+  morningDigestLastDay?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -487,6 +597,10 @@ export type OwnerControlSettingsSelect<ExtArgs extends runtime.Types.Extensions.
   dailyReportHour?: boolean
   dailyReportLastDay?: boolean
   lastReportQuestions?: boolean
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: boolean
+  morningDigestLastDay?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ownerControlSettings"]>
@@ -498,6 +612,10 @@ export type OwnerControlSettingsSelectCreateManyAndReturn<ExtArgs extends runtim
   dailyReportHour?: boolean
   dailyReportLastDay?: boolean
   lastReportQuestions?: boolean
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: boolean
+  morningDigestLastDay?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ownerControlSettings"]>
@@ -509,6 +627,10 @@ export type OwnerControlSettingsSelectUpdateManyAndReturn<ExtArgs extends runtim
   dailyReportHour?: boolean
   dailyReportLastDay?: boolean
   lastReportQuestions?: boolean
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: boolean
+  morningDigestLastDay?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ownerControlSettings"]>
@@ -520,10 +642,14 @@ export type OwnerControlSettingsSelectScalar = {
   dailyReportHour?: boolean
   dailyReportLastDay?: boolean
   lastReportQuestions?: boolean
+  ownerAlertsEnabled?: boolean
+  morningDigestEnabled?: boolean
+  morningDigestHour?: boolean
+  morningDigestLastDay?: boolean
   updatedAt?: boolean
 }
 
-export type OwnerControlSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"organizationId" | "selfChatEnabled" | "dailyReportEnabled" | "dailyReportHour" | "dailyReportLastDay" | "lastReportQuestions" | "updatedAt", ExtArgs["result"]["ownerControlSettings"]>
+export type OwnerControlSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"organizationId" | "selfChatEnabled" | "dailyReportEnabled" | "dailyReportHour" | "dailyReportLastDay" | "lastReportQuestions" | "ownerAlertsEnabled" | "morningDigestEnabled" | "morningDigestHour" | "morningDigestLastDay" | "updatedAt", ExtArgs["result"]["ownerControlSettings"]>
 export type OwnerControlSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -558,6 +684,16 @@ export type $OwnerControlSettingsPayload<ExtArgs extends runtime.Types.Extension
      * Questions sans réponse du dernier bilan, numérotées : « 2 : la livraison coûte 1 000 F » y répond.
      */
     lastReportQuestions: runtime.JsonValue | null
+    /**
+     * Alertes WhatsApp au propriétaire : nouvelle commande, rendez-vous, client qui attend…
+     */
+    ownerAlertsEnabled: boolean
+    /**
+     * Résumé du matin : rendez-vous du jour, commandes à livrer, clients qui attendent.
+     */
+    morningDigestEnabled: boolean
+    morningDigestHour: number
+    morningDigestLastDay: string | null
     updatedAt: Date
   }, ExtArgs["result"]["ownerControlSettings"]>
   composites: {}
@@ -989,6 +1125,10 @@ export interface OwnerControlSettingsFieldRefs {
   readonly dailyReportHour: Prisma.FieldRef<"OwnerControlSettings", 'Int'>
   readonly dailyReportLastDay: Prisma.FieldRef<"OwnerControlSettings", 'String'>
   readonly lastReportQuestions: Prisma.FieldRef<"OwnerControlSettings", 'Json'>
+  readonly ownerAlertsEnabled: Prisma.FieldRef<"OwnerControlSettings", 'Boolean'>
+  readonly morningDigestEnabled: Prisma.FieldRef<"OwnerControlSettings", 'Boolean'>
+  readonly morningDigestHour: Prisma.FieldRef<"OwnerControlSettings", 'Int'>
+  readonly morningDigestLastDay: Prisma.FieldRef<"OwnerControlSettings", 'String'>
   readonly updatedAt: Prisma.FieldRef<"OwnerControlSettings", 'DateTime'>
 }
     

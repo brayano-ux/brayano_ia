@@ -85,7 +85,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 ⏸️ « mets l'agent en pause » · « reprends »
 🧠 « si on te demande la livraison à Kribi, dis 2 000 F »
 📒 « Paul doit 12 000 » · « Paul a payé 5 000 » · « qui me doit ? »
-📅 « mets Paul jeudi à 10 h » · « mes rendez-vous de demain » · « annule le rendez-vous de Awa »
+📅 « mets Paul jeudi à 10 h » · « mes rendez-vous de demain » · « annule le rendez-vous de Awa » · « le numéro de Paul est 690112233 »
 
 Chaque soir, je vous envoie aussi le bilan de la journée.`;
 

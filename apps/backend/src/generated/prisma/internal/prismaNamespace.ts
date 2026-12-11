@@ -4450,6 +4450,7 @@ export const AppointmentSettingsScalarFieldEnum = {
   closedDates: 'closedDates',
   serviceLabel: 'serviceLabel',
   remindersEnabled: 'remindersEnabled',
+  sameDayReminder: 'sameDayReminder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4471,6 +4472,8 @@ export const AppointmentScalarFieldEnum = {
   status: 'status',
   source: 'source',
   reminderSentAt: 'reminderSentAt',
+  sameDayReminderSentAt: 'sameDayReminderSentAt',
+  confirmedAt: 'confirmedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4668,6 +4671,10 @@ export const OwnerControlSettingsScalarFieldEnum = {
   dailyReportHour: 'dailyReportHour',
   dailyReportLastDay: 'dailyReportLastDay',
   lastReportQuestions: 'lastReportQuestions',
+  ownerAlertsEnabled: 'ownerAlertsEnabled',
+  morningDigestEnabled: 'morningDigestEnabled',
+  morningDigestHour: 'morningDigestHour',
+  morningDigestLastDay: 'morningDigestLastDay',
   updatedAt: 'updatedAt'
 } as const
 

@@ -83,6 +83,25 @@
             </div>
             <label class="switch"><input id="owner-report-enabled" type="checkbox" aria-label="Bilan du soir sur WhatsApp" /><span class="switch-track" aria-hidden="true"></span></label>
           </div>
+          <div class="setting-row">
+            <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span>
+            <div class="setting-text">
+              <p class="setting-title">Alertes sur WhatsApp</p>
+              <p class="setting-desc">Nouvelle commande, rendez-vous pris ou annulé, client qui veut vous parler, preuve de paiement, note basse : l’agent vous écrit tout de suite.</p>
+            </div>
+            <label class="switch"><input id="owner-alerts-enabled" type="checkbox" aria-label="Alertes sur WhatsApp" /><span class="switch-track" aria-hidden="true"></span></label>
+          </div>
+          <div class="setting-row">
+            <span class="icon-tile primary-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span>
+            <div class="setting-text">
+              <p class="setting-title">Résumé du matin</p>
+              <p class="setting-desc">Vos rendez-vous du jour, les commandes à livrer et les clients qui attendent une réponse. Rien n’est envoyé les jours où il n’y a rien à faire.</p>
+              <label class="owner-hour"><span>Envoyé à</span>
+                <select id="owner-morning-hour" aria-label="Heure du résumé du matin"></select>
+              </label>
+            </div>
+            <label class="switch"><input id="owner-morning-enabled" type="checkbox" aria-label="Résumé du matin" /><span class="switch-track" aria-hidden="true"></span></label>
+          </div>
           <div class="form-actions"><button type="button" class="btn btn-secondary" id="owner-report-now"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg>Recevoir le bilan maintenant</button></div>
         </section>
 

@@ -259,7 +259,9 @@ function senderLabel(message) {
   if (kind === "follow_up") return { iconName: "bell", text: "Relance automatique" };
   if (kind === "welcome") return { iconName: "sparkles", text: "Message d'accueil" };
   if (kind === "credit_reminder") return { iconName: "book", text: "Rappel de crédit" };
-  if (kind === "appointment_reminder") return { iconName: "calendar", text: "Rappel de rendez-vous" };
+  if (kind === "appointment_reminder") return { iconName: "calendar", text: message.aiMeta?.step === "today" ? "Rappel du jour" : "Rappel de rendez-vous" };
+  if (kind === "appointment_update") return { iconName: "calendar", text: "Rendez-vous : client prévenu" };
+  if (kind === "appointment_reply") return { iconName: "calendar", text: "Réponse au rappel" };
   if (kind === "order_update") return { iconName: "truck", text: "Suivi de commande" };
   if (kind === "review_thanks") return { iconName: "star", text: "Remerciement pour l’avis" };
   if (kind === "winback") return { iconName: "repeat", text: "Relance client inactif" };

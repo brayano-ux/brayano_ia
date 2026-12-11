@@ -31,7 +31,33 @@ export interface AppointmentReminderDeps extends JobDeps {
 export function buildAppointmentReminderText(input: { name: string | null; business: string; startsAt: Date; timezone: string; service: string | null }): string {
   const hello = input.name?.trim() ? `Bonjour ${input.name.trim()} 👋` : "Bonjour 👋";
   const what = input.service?.trim() ? `votre rendez-vous (${input.service.trim()})` : "votre rendez-vous";
-  return `${hello}\nPetit rappel de *${input.business}* : ${what} est prévu *${formatSlotLabel(input.startsAt, input.timezone)}*.\nSi vous ne pouvez pas venir, répondez simplement à ce message pour le déplacer ou l'annuler. À bientôt !`;
+  return `${hello}\nPetit rappel de *${input.business}* : ${what} est prévu *${formatSlotLabel(input.startsAt, input.timezone)}*.\nRépondez *OUI* pour confirmer, ou *ANNULER* si vous ne pouvez pas venir. Pour changer d'horaire, écrivez-nous simplement. À bientôt !`;
+}
+
+/** Petit rappel du jour même, environ 2 h avant. */
+export function buildSameDayReminderText(input: { name: string | null; business: string; startsAt: Date; timezone: string }): string {
+  const name = input.name?.trim() ? ` ${input.name.trim().split(/\s+/)[0]}` : "";
+  return `⏰ Bonjour${name}, à tout à l'heure ! Votre rendez-vous chez *${input.business}* est aujourd'hui à *${formatLocalTime(input.startsAt, input.timezone)}*.\nUn empêchement ? Répondez *ANNULER* pour libérer le créneau.`;
+}
+
+/** Rappel du jour même : environ 2 h avant (entre 2 h et 45 min avant), si le rendez-vous n'a pas été pris juste avant. */
+export const SAME_DAY_REMINDER_RULES = {
+  windowBeforeMs: 2 * 3600_000,
+  latestBeforeMs: 45 * 60_000,
+  /** Pris moins de 3 h avant : le client vient d'en parler, pas besoin de rappel. */
+  minBookedAheadMs: 3 * 3600_000,
+  /** Pas deux rappels coup sur coup : si celui de la veille vient de partir, on n'envoie pas celui du jour. */
+  minGapAfterFirstMs: 4 * 3600_000,
+} as const;
+
+export function isSameDayReminderDue(appointment: { startsAt: Date; createdAt: Date; reminderSentAt: Date | null }, now: Date, timezone: string): boolean {
+  const rules = SAME_DAY_REMINDER_RULES;
+  const left = appointment.startsAt.getTime() - now.getTime();
+  if (left > rules.windowBeforeMs || left < rules.latestBeforeMs) return false;
+  if (appointment.startsAt.getTime() - appointment.createdAt.getTime() < rules.minBookedAheadMs) return false;
+  if (appointment.reminderSentAt && now.getTime() - appointment.reminderSentAt.getTime() < rules.minGapAfterFirstMs) return false;
+  const hour = Number(formatLocalTime(now, timezone).slice(0, 2));
+  return hour >= APPOINTMENT_REMINDER_RULES.earliestHour && hour < APPOINTMENT_REMINDER_RULES.latestHour;
 }
 
 /** Vrai si le rappel de ce rendez-vous doit partir maintenant. */
@@ -53,8 +79,8 @@ export async function runAppointmentReminders(deps: AppointmentReminderDeps): Pr
   let sent = 0;
 
   const agendas = await prisma.appointmentSettings.findMany({
-    where: { enabled: true, remindersEnabled: true, organization: { platformSuspended: false } },
-    select: { organizationId: true, timezone: true, organization: { select: { name: true } } },
+    where: { enabled: true, OR: [{ remindersEnabled: true }, { sameDayReminder: true }], organization: { platformSuspended: false } },
+    select: { organizationId: true, timezone: true, remindersEnabled: true, sameDayReminder: true, organization: { select: { name: true } } },
   });
 
   for (const agenda of agendas) {
@@ -66,18 +92,32 @@ export async function runAppointmentReminders(deps: AppointmentReminderDeps): Pr
         where: {
           organizationId,
           status: "BOOKED",
-          reminderSentAt: null,
+          OR: [
+            ...(agenda.remindersEnabled ? [{ reminderSentAt: null }] : []),
+            ...(agenda.sameDayReminder ? [{ sameDayReminderSentAt: null }] : []),
+          ],
           contactJid: { not: null },
           conversationId: { not: null },
-          startsAt: { gte: new Date(now.getTime() + rules.latestBeforeMs), lte: new Date(now.getTime() + rules.windowBeforeMs) },
+          startsAt: { gte: new Date(now.getTime() + SAME_DAY_REMINDER_RULES.latestBeforeMs), lte: new Date(now.getTime() + rules.windowBeforeMs) },
         },
         orderBy: { startsAt: "asc" },
         take: 50,
       });
-      const due = candidates.filter((appointment) => isReminderDue(appointment, now, timezone)).slice(0, rules.perRunPerOrganization);
+      // La veille d'abord ; le jour même seulement si le rappel de la veille n'est pas dû à ce passage.
+      const due = candidates
+        .map((appointment) => ({
+          appointment,
+          step: agenda.remindersEnabled && !appointment.reminderSentAt && isReminderDue(appointment, now, timezone)
+            ? ("eve" as const)
+            : agenda.sameDayReminder && !appointment.sameDayReminderSentAt && isSameDayReminderDue(appointment, now, timezone)
+              ? ("today" as const)
+              : null,
+        }))
+        .filter((entry): entry is { appointment: (typeof candidates)[number]; step: "eve" | "today" } => entry.step !== null)
+        .slice(0, rules.perRunPerOrganization);
 
       let sentHere = 0;
-      for (const appointment of due) {
+      for (const { appointment, step } of due) {
         if (sentHere > 0) {
           await sleep(pickDelayMs(random()));
           if (!deps.isConnected(organizationId)) break;
@@ -87,21 +127,19 @@ export async function runAppointmentReminders(deps: AppointmentReminderDeps): Pr
           select: { optedOut: true, displayName: true },
         });
         if (contact?.optedOut) {
-          await prisma.appointment.updateMany({ where: { id: appointment.id, reminderSentAt: null }, data: { reminderSentAt: now } });
+          await prisma.appointment.updateMany({ where: { id: appointment.id }, data: { reminderSentAt: appointment.reminderSentAt ?? now, sameDayReminderSentAt: now } });
           continue;
         }
+        const name = appointment.contactName ?? contact?.displayName ?? null;
         const ok = await sendReminder(deps, {
           organizationId,
           appointmentId: appointment.id,
           conversationId: appointment.conversationId!,
           jid: appointment.contactJid!,
-          text: buildAppointmentReminderText({
-            name: appointment.contactName ?? contact?.displayName ?? null,
-            business: agenda.organization.name,
-            startsAt: appointment.startsAt,
-            timezone,
-            service: appointment.service,
-          }),
+          step,
+          text: step === "eve"
+            ? buildAppointmentReminderText({ name, business: agenda.organization.name, startsAt: appointment.startsAt, timezone, service: appointment.service })
+            : buildSameDayReminderText({ name, business: agenda.organization.name, startsAt: appointment.startsAt, timezone }),
           now,
         });
         if (ok) {
@@ -118,7 +156,7 @@ export async function runAppointmentReminders(deps: AppointmentReminderDeps): Pr
 
 async function sendReminder(
   deps: AppointmentReminderDeps,
-  input: { organizationId: string; appointmentId: string; conversationId: string; jid: string; text: string; now: Date },
+  input: { organizationId: string; appointmentId: string; conversationId: string; jid: string; step: "eve" | "today"; text: string; now: Date },
 ): Promise<boolean> {
   let claimed = false;
   let sentOut = false;
@@ -127,8 +165,10 @@ async function sendReminder(
       // Réservation : un seul rappel, même si deux serveurs tournent en même temps. Relu sous le verrou :
       // le rendez-vous a pu être annulé ou déplacé entre-temps.
       const reserved = await prisma.appointment.updateMany({
-        where: { id: input.appointmentId, organizationId: input.organizationId, status: "BOOKED", reminderSentAt: null },
-        data: { reminderSentAt: input.now },
+        where: input.step === "eve"
+          ? { id: input.appointmentId, organizationId: input.organizationId, status: "BOOKED", reminderSentAt: null }
+          : { id: input.appointmentId, organizationId: input.organizationId, status: "BOOKED", sameDayReminderSentAt: null },
+        data: input.step === "eve" ? { reminderSentAt: input.now } : { sameDayReminderSentAt: input.now },
       });
       if (!reserved.count) return false;
       claimed = true;
@@ -138,7 +178,7 @@ async function sendReminder(
         conversationId: input.conversationId,
         text: input.text,
         author: "HUMAN",
-        aiMeta: { kind: "appointment_reminder", appointmentId: input.appointmentId },
+        aiMeta: { kind: "appointment_reminder", step: input.step, appointmentId: input.appointmentId },
         createdAt: new Date(Math.max(input.now.getTime(), Date.now())),
       });
       return true;
@@ -149,7 +189,10 @@ async function sendReminder(
   } finally {
     if (claimed && !sentOut) {
       // Rien n'est parti : on retentera au prochain passage.
-      await prisma.appointment.updateMany({ where: { id: input.appointmentId, reminderSentAt: input.now }, data: { reminderSentAt: null } }).catch(() => undefined);
+      await prisma.appointment.updateMany({
+        where: input.step === "eve" ? { id: input.appointmentId, reminderSentAt: input.now } : { id: input.appointmentId, sameDayReminderSentAt: input.now },
+        data: input.step === "eve" ? { reminderSentAt: null } : { sameDayReminderSentAt: null },
+      }).catch(() => undefined);
     }
   }
 }

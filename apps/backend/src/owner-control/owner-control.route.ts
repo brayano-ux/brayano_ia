@@ -11,6 +11,7 @@ import {
   getOwnerControlSettings,
   listManagerNumbers,
   removeManagerNumber,
+  MORNING_HOURS,
   REPORT_HOURS,
   updateOwnerControlSettings,
 } from "./owner-control.service.js";
@@ -20,6 +21,9 @@ const settingsSchema = z.object({
   selfChatEnabled: z.boolean().optional(),
   dailyReportEnabled: z.boolean().optional(),
   dailyReportHour: z.number().int().min(REPORT_HOURS.min).max(REPORT_HOURS.max).optional(),
+  ownerAlertsEnabled: z.boolean().optional(),
+  morningDigestEnabled: z.boolean().optional(),
+  morningDigestHour: z.number().int().min(MORNING_HOURS.min).max(MORNING_HOURS.max).optional(),
 }).strict();
 
 const managerSchema = z.object({
@@ -41,7 +45,14 @@ async function overview(organizationId: string) {
   ]);
   const businessNumber = account?.phoneNumber?.replace(/\D/g, "") || null;
   return {
-    settings: { selfChatEnabled: settings.selfChatEnabled, dailyReportEnabled: settings.dailyReportEnabled, dailyReportHour: settings.dailyReportHour },
+    settings: {
+      selfChatEnabled: settings.selfChatEnabled,
+      dailyReportEnabled: settings.dailyReportEnabled,
+      dailyReportHour: settings.dailyReportHour,
+      ownerAlertsEnabled: settings.ownerAlertsEnabled,
+      morningDigestEnabled: settings.morningDigestEnabled,
+      morningDigestHour: settings.morningDigestHour,
+    },
     managers,
     notices,
     businessNumber: businessNumber ? formatWhatsAppNumber(businessNumber) : null,

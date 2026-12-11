@@ -1,10 +1,8 @@
 import { z } from "zod";
-import { withConversationSendLock } from "../conversations/conversation-send-lock.js";
-import { recordOutboundMessage } from "../conversations/conversations.service.js";
+import { messageCustomer } from "../notifications/customer-message.js";
 import { prisma } from "../database/client.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import { formatWhatsAppNumber, normalizeWhatsAppNumber } from "../shared/phone.js";
-import { getWhatsAppAccountStatus, sendWhatsAppMessageForOrg } from "../whatsapp/whatsapp.registry.js";
 import { REVIEW_REQUEST_LINE } from "../reviews/reviews.service.js";
 import { formatAmount } from "./order-logic.js";
 
@@ -78,7 +76,7 @@ function itemsText(items: unknown) {
 }
 
 export function buildOrderUpdateText(input: {
-  status: "CONFIRMED" | "SHIPPED" | "DELIVERED";
+  status: "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
   business: string;
   customerName: string | null;
   items: unknown;
@@ -96,23 +94,15 @@ export function buildOrderUpdateText(input: {
     const due = !input.paid && input.total ? `\nMontant à régler à la livraison : *${formatAmount(input.total)}*.` : "";
     return `🛵 Bonne nouvelle${name} ! Votre commande${items ? ` (${items})` : ""} est en route${courier}.${due}`;
   }
+  if (input.status === "CANCELLED") {
+    return `❌ Bonjour${name}, votre commande chez *${input.business}*${items ? ` (${items})` : ""} a été annulée.\nSi c'est une erreur, ou pour commander autre chose, répondez simplement à ce message.`;
+  }
   return `📦 Votre commande a été livrée. Merci pour votre confiance${name} ! À très bientôt chez *${input.business}*.`;
 }
 
-export interface CustomerSender {
-  isConnected: (organizationId: string) => boolean;
-  send: (organizationId: string, jid: string, text: string) => Promise<void>;
-}
-
-const defaultSender: CustomerSender = {
-  isConnected: (organizationId) => getWhatsAppAccountStatus(organizationId) === "CONNECTED",
-  send: (organizationId, jid, text) => sendWhatsAppMessageForOrg(organizationId, jid, text),
-};
-let sender: CustomerSender = defaultSender;
-/** Réservé aux tests. */
-export function setCustomerSenderForTests(value: CustomerSender | null) {
-  sender = value ?? defaultSender;
-}
+/** Réservé aux tests (même point d'envoi que les rendez-vous et les alertes). */
+export { setWhatsAppSenderForTests as setCustomerSenderForTests } from "../notifications/customer-message.js";
+export { messageCustomer as messageOrderCustomer };
 
 /** Ligne « carte de fidélité » ajoutée au message « livrée » (import tardif : le module fidélité dépend des commandes). */
 async function deliveredExtra(order: { organizationId: string; contactJid: string | null }): Promise<string | null> {
@@ -120,30 +110,6 @@ async function deliveredExtra(order: { organizationId: string; contactJid: strin
   const { loyaltyStatus, deliveredLoyaltyLine } = await import("../loyalty/loyalty.service.js");
   const status = await loyaltyStatus(order.organizationId, order.contactJid);
   return status ? deliveredLoyaltyLine(status) : null;
-}
-
-/** Envoie un message au client de la commande. Ne lève jamais ; vrai si le message est parti. */
-export async function messageOrderCustomer(
-  order: { organizationId: string; conversationId: string | null; contactJid: string | null },
-  text: string,
-  meta: Record<string, string>,
-): Promise<boolean> {
-  const { organizationId, conversationId, contactJid } = order;
-  if (!conversationId || !contactJid || !sender.isConnected(organizationId)) return false;
-  try {
-    const contact = await prisma.contact.findUnique({ where: { organizationId_whatsappJid: { organizationId, whatsappJid: contactJid } }, select: { optedOut: true } });
-    if (contact?.optedOut) return false;
-    return await withConversationSendLock(conversationId, async () => {
-      await sender.send(organizationId, contactJid, text);
-      await recordOutboundMessage({ conversationId, text, author: "HUMAN", aiMeta: meta }).catch((error) => {
-        console.error(`❌ [org:${organizationId}] Message au client envoyé mais non enregistré :`, error);
-      });
-      return true;
-    });
-  } catch (error) {
-    console.error(`❌ [org:${organizationId}] Message au client non envoyé :`, error);
-    return false;
-  }
 }
 
 // ------------------------------------------------------------------ changement de statut
@@ -182,7 +148,8 @@ export async function changeOrderStatus(
   });
 
   let customerNotified = false;
-  if (changed && (input.status === "CONFIRMED" || input.status === "SHIPPED" || input.status === "DELIVERED") && found.status !== "DELIVERED") {
+  // Annulée par le propriétaire (le client qui annule lui-même passe par l'agent, qui lui répond déjà).
+  if (changed && (input.status === "CONFIRMED" || input.status === "SHIPPED" || input.status === "DELIVERED" || input.status === "CANCELLED") && found.status !== "DELIVERED") {
     const settings = await prisma.orderSettings.findUnique({ where: { organizationId }, select: { customerUpdates: true, reviewRequests: true } });
     if (settings?.customerUpdates !== false) {
       const organization = await prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } });
@@ -201,7 +168,7 @@ export async function changeOrderStatus(
       }
       const askReview = input.status === "DELIVERED" && settings?.reviewRequests !== false && !found.reviewRequestedAt;
       if (askReview) text += `\n\n${REVIEW_REQUEST_LINE}`;
-      customerNotified = await messageOrderCustomer(order, text, { kind: "order_update", status: input.status, orderId });
+      customerNotified = await messageCustomer(order, text, { kind: "order_update", status: input.status, orderId });
       if (customerNotified && askReview) await prisma.order.update({ where: { id: orderId }, data: { reviewRequestedAt: now } });
     }
   }

@@ -53,6 +53,10 @@ function render() {
   $("#owner-report-enabled").checked = state.settings.dailyReportEnabled;
   $("#owner-report-hour").value = String(state.settings.dailyReportHour);
   $("#owner-report-hour").disabled = !state.settings.dailyReportEnabled;
+  $("#owner-alerts-enabled").checked = state.settings.ownerAlertsEnabled !== false;
+  $("#owner-morning-enabled").checked = state.settings.morningDigestEnabled !== false;
+  $("#owner-morning-hour").value = String(state.settings.morningDigestHour ?? 7);
+  $("#owner-morning-hour").disabled = state.settings.morningDigestEnabled === false;
 
   const hint = $("#owner-business-number");
   const hasRecipient = state.managers.length > 0 || state.settings.selfChatEnabled;
@@ -161,5 +165,14 @@ export function initOwnerControl() {
     void saveSettings({ dailyReportEnabled: event.target.checked }, event.target.checked ? "Bilan du soir activé." : "Bilan du soir désactivé.");
   });
   hour.addEventListener("change", () => void saveSettings({ dailyReportHour: Number(hour.value) }, `Le bilan arrivera chaque jour à ${hour.value} h.`));
+  const morning = $("#owner-morning-hour");
+  morning.innerHTML = Array.from({ length: 8 }, (_, index) => index + 5).map((value) => `<option value="${value}">${value} h</option>`).join("");
+  $("#owner-alerts-enabled").addEventListener("change", (event) => {
+    void saveSettings({ ownerAlertsEnabled: event.target.checked }, event.target.checked ? "Vous recevrez les alertes sur WhatsApp." : "Alertes WhatsApp désactivées.");
+  });
+  $("#owner-morning-enabled").addEventListener("change", (event) => {
+    void saveSettings({ morningDigestEnabled: event.target.checked }, event.target.checked ? "Résumé du matin activé." : "Résumé du matin désactivé.");
+  });
+  morning.addEventListener("change", () => void saveSettings({ morningDigestHour: Number(morning.value) }, `Le résumé arrivera chaque matin à ${morning.value} h.`));
   $("#owner-report-now").addEventListener("click", () => void sendReportNow());
 }
