@@ -92,3 +92,5 @@
 }
 .owner-options .setting-row + .setting-row { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-soft); }
 @media (max-width: 720px) { .owner-options .form-actions .btn { width: 100%; } }
+.team-member-extra .icon { vertical-align: -2px; margin-right: 4px; color: var(--success); }
+.team-whatsapp { max-width: 420px; }

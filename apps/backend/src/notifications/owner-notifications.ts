@@ -3,6 +3,7 @@ import { prisma } from "../database/client.js";
 import { isEmailConfigured, sendEmail } from "./email.service.js";
 import { getPlatformAdminEmails } from "../organizations/platform-admins.js";
 import { SUPPORT_WHATSAPP_DISPLAY } from "../support-assistant/knowledge.js";
+import { conversationAssignee } from "../team/assignee.js";
 
 export interface ProspectInfo {
   name?: string | null | undefined;
@@ -236,15 +237,18 @@ export async function notifyPlatformAdmins(
 export async function notifyOrganizationAdmins(
   organizationId: string,
   build: (organizationName: string) => { subject: string; text: string },
+  routing: { conversationId?: string | null | undefined } = {},
 ): Promise<void> {
   try {
     if (!isEmailConfigured()) {
       console.warn(`[org:${organizationId}] Notification propriétaire non envoyée : SMTP non configuré.`);
       return;
     }
+    // Client confié à un employé : c'est lui qui reçoit l'email, à la place du propriétaire.
+    const assignee = await conversationAssignee(organizationId, routing.conversationId).catch(() => null);
     const [organization, admins] = await Promise.all([
       prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } }),
-      prisma.user.findMany({ where: { organizationId, role: "ADMIN" }, select: { email: true } }),
+      assignee ? [{ email: assignee.email }] : prisma.user.findMany({ where: { organizationId, role: "ADMIN" }, select: { email: true } }),
     ]);
     if (!organization || admins.length === 0) return;
     const { subject, text } = build(organization.name);

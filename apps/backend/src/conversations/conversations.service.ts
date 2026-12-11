@@ -220,6 +220,7 @@ export async function listConversationSummaries(organizationId: string, filters:
     },
     include: {
       contact: true,
+      assignedUser: { select: { id: true, name: true } },
       messages: { orderBy: { createdAt: "desc" }, take: 1, select: { content: true, createdAt: true, author: true, type: true } },
       _count: { select: { messages: true } },
     },
@@ -321,6 +322,7 @@ export async function getConversationWithMessages(conversationId: string) {
     where: { id: conversationId },
     include: {
       contact: true,
+      assignedUser: { select: { id: true, name: true } },
       messages: { orderBy: { createdAt: "asc" } },
     },
   });

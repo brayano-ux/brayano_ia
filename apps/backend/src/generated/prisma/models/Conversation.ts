@@ -54,6 +54,8 @@ export type ConversationMinAggregateOutputType = {
   lastReadAt: Date | null
   followUpCount: number | null
   lastFollowUpAt: Date | null
+  assignedUserId: string | null
+  assignedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +78,8 @@ export type ConversationMaxAggregateOutputType = {
   lastReadAt: Date | null
   followUpCount: number | null
   lastFollowUpAt: Date | null
+  assignedUserId: string | null
+  assignedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -100,6 +104,8 @@ export type ConversationCountAggregateOutputType = {
   lastReadAt: number
   followUpCount: number
   lastFollowUpAt: number
+  assignedUserId: number
+  assignedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -134,6 +140,8 @@ export type ConversationMinAggregateInputType = {
   lastReadAt?: true
   followUpCount?: true
   lastFollowUpAt?: true
+  assignedUserId?: true
+  assignedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -156,6 +164,8 @@ export type ConversationMaxAggregateInputType = {
   lastReadAt?: true
   followUpCount?: true
   lastFollowUpAt?: true
+  assignedUserId?: true
+  assignedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -180,6 +190,8 @@ export type ConversationCountAggregateInputType = {
   lastReadAt?: true
   followUpCount?: true
   lastFollowUpAt?: true
+  assignedUserId?: true
+  assignedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -291,6 +303,8 @@ export type ConversationGroupByOutputType = {
   lastReadAt: Date | null
   followUpCount: number
   lastFollowUpAt: Date | null
+  assignedUserId: string | null
+  assignedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: ConversationCountAggregateOutputType | null
@@ -338,10 +352,13 @@ export type ConversationWhereInput = {
   lastReadAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   followUpCount?: Prisma.IntFilter<"Conversation"> | number
   lastFollowUpAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  assignedUserId?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   contact?: Prisma.XOR<Prisma.ContactScalarRelationFilter, Prisma.ContactWhereInput>
+  assignedUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   messages?: Prisma.MessageListRelationFilter
   aiRuns?: Prisma.AiRunListRelationFilter
   prospectLeads?: Prisma.ProspectLeadListRelationFilter
@@ -368,10 +385,13 @@ export type ConversationOrderByWithRelationInput = {
   lastReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpCount?: Prisma.SortOrder
   lastFollowUpAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   contact?: Prisma.ContactOrderByWithRelationInput
+  assignedUser?: Prisma.UserOrderByWithRelationInput
   messages?: Prisma.MessageOrderByRelationAggregateInput
   aiRuns?: Prisma.AiRunOrderByRelationAggregateInput
   prospectLeads?: Prisma.ProspectLeadOrderByRelationAggregateInput
@@ -401,10 +421,13 @@ export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   lastReadAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   followUpCount?: Prisma.IntFilter<"Conversation"> | number
   lastFollowUpAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  assignedUserId?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   contact?: Prisma.XOR<Prisma.ContactScalarRelationFilter, Prisma.ContactWhereInput>
+  assignedUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   messages?: Prisma.MessageListRelationFilter
   aiRuns?: Prisma.AiRunListRelationFilter
   prospectLeads?: Prisma.ProspectLeadListRelationFilter
@@ -431,6 +454,8 @@ export type ConversationOrderByWithAggregationInput = {
   lastReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpCount?: Prisma.SortOrder
   lastFollowUpAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ConversationCountOrderByAggregateInput
@@ -463,6 +488,8 @@ export type ConversationScalarWhereWithAggregatesInput = {
   lastReadAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
   followUpCount?: Prisma.IntWithAggregatesFilter<"Conversation"> | number
   lastFollowUpAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
+  assignedUserId?: Prisma.StringNullableWithAggregatesFilter<"Conversation"> | string | null
+  assignedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Conversation"> | Date | string
 }
@@ -485,10 +512,12 @@ export type ConversationCreateInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
@@ -515,6 +544,8 @@ export type ConversationUncheckedCreateInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -541,10 +572,12 @@ export type ConversationUpdateInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
@@ -571,6 +604,8 @@ export type ConversationUncheckedUpdateInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -599,6 +634,8 @@ export type ConversationCreateManyInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -621,6 +658,7 @@ export type ConversationUpdateManyMutationInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -645,6 +683,8 @@ export type ConversationUncheckedUpdateManyInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -684,6 +724,8 @@ export type ConversationCountOrderByAggregateInput = {
   lastReadAt?: Prisma.SortOrder
   followUpCount?: Prisma.SortOrder
   lastFollowUpAt?: Prisma.SortOrder
+  assignedUserId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -711,6 +753,8 @@ export type ConversationMaxOrderByAggregateInput = {
   lastReadAt?: Prisma.SortOrder
   followUpCount?: Prisma.SortOrder
   lastFollowUpAt?: Prisma.SortOrder
+  assignedUserId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -733,6 +777,8 @@ export type ConversationMinOrderByAggregateInput = {
   lastReadAt?: Prisma.SortOrder
   followUpCount?: Prisma.SortOrder
   lastFollowUpAt?: Prisma.SortOrder
+  assignedUserId?: Prisma.SortOrder
+  assignedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -801,6 +847,48 @@ export type ConversationUpdateOneRequiredWithoutSentProductImagesNestedInput = {
   upsert?: Prisma.ConversationUpsertWithoutSentProductImagesInput
   connect?: Prisma.ConversationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutSentProductImagesInput, Prisma.ConversationUpdateWithoutSentProductImagesInput>, Prisma.ConversationUncheckedUpdateWithoutSentProductImagesInput>
+}
+
+export type ConversationCreateNestedManyWithoutAssignedUserInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput> | Prisma.ConversationCreateWithoutAssignedUserInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedUserInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedUserInput | Prisma.ConversationCreateOrConnectWithoutAssignedUserInput[]
+  createMany?: Prisma.ConversationCreateManyAssignedUserInputEnvelope
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+}
+
+export type ConversationUncheckedCreateNestedManyWithoutAssignedUserInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput> | Prisma.ConversationCreateWithoutAssignedUserInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedUserInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedUserInput | Prisma.ConversationCreateOrConnectWithoutAssignedUserInput[]
+  createMany?: Prisma.ConversationCreateManyAssignedUserInputEnvelope
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+}
+
+export type ConversationUpdateManyWithoutAssignedUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput> | Prisma.ConversationCreateWithoutAssignedUserInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedUserInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedUserInput | Prisma.ConversationCreateOrConnectWithoutAssignedUserInput[]
+  upsert?: Prisma.ConversationUpsertWithWhereUniqueWithoutAssignedUserInput | Prisma.ConversationUpsertWithWhereUniqueWithoutAssignedUserInput[]
+  createMany?: Prisma.ConversationCreateManyAssignedUserInputEnvelope
+  set?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  disconnect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  delete?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  update?: Prisma.ConversationUpdateWithWhereUniqueWithoutAssignedUserInput | Prisma.ConversationUpdateWithWhereUniqueWithoutAssignedUserInput[]
+  updateMany?: Prisma.ConversationUpdateManyWithWhereWithoutAssignedUserInput | Prisma.ConversationUpdateManyWithWhereWithoutAssignedUserInput[]
+  deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
+}
+
+export type ConversationUncheckedUpdateManyWithoutAssignedUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput> | Prisma.ConversationCreateWithoutAssignedUserInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedUserInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedUserInput | Prisma.ConversationCreateOrConnectWithoutAssignedUserInput[]
+  upsert?: Prisma.ConversationUpsertWithWhereUniqueWithoutAssignedUserInput | Prisma.ConversationUpsertWithWhereUniqueWithoutAssignedUserInput[]
+  createMany?: Prisma.ConversationCreateManyAssignedUserInputEnvelope
+  set?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  disconnect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  delete?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  update?: Prisma.ConversationUpdateWithWhereUniqueWithoutAssignedUserInput | Prisma.ConversationUpdateWithWhereUniqueWithoutAssignedUserInput[]
+  updateMany?: Prisma.ConversationUpdateManyWithWhereWithoutAssignedUserInput | Prisma.ConversationUpdateManyWithWhereWithoutAssignedUserInput[]
+  deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
 }
 
 export type ConversationCreateNestedManyWithoutContactInput = {
@@ -919,9 +1007,11 @@ export type ConversationCreateWithoutOrganizationInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
@@ -947,6 +1037,8 @@ export type ConversationUncheckedCreateWithoutOrganizationInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -1004,6 +1096,8 @@ export type ConversationScalarWhereInput = {
   lastReadAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   followUpCount?: Prisma.IntFilter<"Conversation"> | number
   lastFollowUpAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  assignedUserId?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
 }
@@ -1026,10 +1120,12 @@ export type ConversationCreateWithoutSentProductImagesInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
@@ -1055,6 +1151,8 @@ export type ConversationUncheckedCreateWithoutSentProductImagesInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -1096,10 +1194,12 @@ export type ConversationUpdateWithoutSentProductImagesInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
@@ -1125,11 +1225,97 @@ export type ConversationUncheckedUpdateWithoutSentProductImagesInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationCreateWithoutAssignedUserInput = {
+  id?: string
+  aiEnabled?: boolean
+  status?: $Enums.ConversationStatus
+  qualificationStatus?: $Enums.QualificationStatus
+  leadScore?: number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: string | null
+  stage?: $Enums.ConversationStage
+  stageLocked?: boolean
+  paymentCheckPending?: boolean
+  topicGateOpened?: boolean
+  startedFromAd?: boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Date | string | null
+  lastReadAt?: Date | string | null
+  followUpCount?: number
+  lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
+  contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
+  aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
+  prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
+  sentProductImages?: Prisma.SentProductImageCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationUncheckedCreateWithoutAssignedUserInput = {
+  id?: string
+  organizationId: string
+  contactId: string
+  aiEnabled?: boolean
+  status?: $Enums.ConversationStatus
+  qualificationStatus?: $Enums.QualificationStatus
+  leadScore?: number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: string | null
+  stage?: $Enums.ConversationStage
+  stageLocked?: boolean
+  paymentCheckPending?: boolean
+  topicGateOpened?: boolean
+  startedFromAd?: boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Date | string | null
+  lastReadAt?: Date | string | null
+  followUpCount?: number
+  lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
+  aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutConversationInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedCreateNestedManyWithoutConversationInput
+  sentProductImages?: Prisma.SentProductImageUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationCreateOrConnectWithoutAssignedUserInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput>
+}
+
+export type ConversationCreateManyAssignedUserInputEnvelope = {
+  data: Prisma.ConversationCreateManyAssignedUserInput | Prisma.ConversationCreateManyAssignedUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type ConversationUpsertWithWhereUniqueWithoutAssignedUserInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ConversationUpdateWithoutAssignedUserInput, Prisma.ConversationUncheckedUpdateWithoutAssignedUserInput>
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedUserInput, Prisma.ConversationUncheckedCreateWithoutAssignedUserInput>
+}
+
+export type ConversationUpdateWithWhereUniqueWithoutAssignedUserInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ConversationUpdateWithoutAssignedUserInput, Prisma.ConversationUncheckedUpdateWithoutAssignedUserInput>
+}
+
+export type ConversationUpdateManyWithWhereWithoutAssignedUserInput = {
+  where: Prisma.ConversationScalarWhereInput
+  data: Prisma.XOR<Prisma.ConversationUpdateManyMutationInput, Prisma.ConversationUncheckedUpdateManyWithoutAssignedUserInput>
 }
 
 export type ConversationCreateWithoutContactInput = {
@@ -1150,9 +1336,11 @@ export type ConversationCreateWithoutContactInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
@@ -1178,6 +1366,8 @@ export type ConversationUncheckedCreateWithoutContactInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -1230,10 +1420,12 @@ export type ConversationCreateWithoutAiRunsInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
   sentProductImages?: Prisma.SentProductImageCreateNestedManyWithoutConversationInput
@@ -1259,6 +1451,8 @@ export type ConversationUncheckedCreateWithoutAiRunsInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -1300,10 +1494,12 @@ export type ConversationUpdateWithoutAiRunsInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
   sentProductImages?: Prisma.SentProductImageUpdateManyWithoutConversationNestedInput
@@ -1329,6 +1525,8 @@ export type ConversationUncheckedUpdateWithoutAiRunsInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -1354,10 +1552,12 @@ export type ConversationCreateWithoutMessagesInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   prospectLeads?: Prisma.ProspectLeadCreateNestedManyWithoutConversationInput
   sentProductImages?: Prisma.SentProductImageCreateNestedManyWithoutConversationInput
@@ -1383,6 +1583,8 @@ export type ConversationUncheckedCreateWithoutMessagesInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   aiRuns?: Prisma.AiRunUncheckedCreateNestedManyWithoutConversationInput
@@ -1424,10 +1626,12 @@ export type ConversationUpdateWithoutMessagesInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
   sentProductImages?: Prisma.SentProductImageUpdateManyWithoutConversationNestedInput
@@ -1453,6 +1657,8 @@ export type ConversationUncheckedUpdateWithoutMessagesInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutConversationNestedInput
@@ -1478,10 +1684,12 @@ export type ConversationCreateWithoutProspectLeadsInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutConversationsInput
   contact: Prisma.ContactCreateNestedOneWithoutConversationsInput
+  assignedUser?: Prisma.UserCreateNestedOneWithoutAssignedConversationsInput
   messages?: Prisma.MessageCreateNestedManyWithoutConversationInput
   aiRuns?: Prisma.AiRunCreateNestedManyWithoutConversationInput
   sentProductImages?: Prisma.SentProductImageCreateNestedManyWithoutConversationInput
@@ -1507,6 +1715,8 @@ export type ConversationUncheckedCreateWithoutProspectLeadsInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutConversationInput
@@ -1548,10 +1758,12 @@ export type ConversationUpdateWithoutProspectLeadsInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   sentProductImages?: Prisma.SentProductImageUpdateManyWithoutConversationNestedInput
@@ -1577,6 +1789,8 @@ export type ConversationUncheckedUpdateWithoutProspectLeadsInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -1603,6 +1817,8 @@ export type ConversationCreateManyOrganizationInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1625,9 +1841,11 @@ export type ConversationUpdateWithoutOrganizationInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
@@ -1653,6 +1871,8 @@ export type ConversationUncheckedUpdateWithoutOrganizationInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -1680,6 +1900,116 @@ export type ConversationUncheckedUpdateManyWithoutOrganizationInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ConversationCreateManyAssignedUserInput = {
+  id?: string
+  organizationId: string
+  contactId: string
+  aiEnabled?: boolean
+  status?: $Enums.ConversationStatus
+  qualificationStatus?: $Enums.QualificationStatus
+  leadScore?: number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: string | null
+  stage?: $Enums.ConversationStage
+  stageLocked?: boolean
+  paymentCheckPending?: boolean
+  topicGateOpened?: boolean
+  startedFromAd?: boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Date | string | null
+  lastReadAt?: Date | string | null
+  followUpCount?: number
+  lastFollowUpAt?: Date | string | null
+  assignedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ConversationUpdateWithoutAssignedUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  aiEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  qualificationStatus?: Prisma.EnumQualificationStatusFieldUpdateOperationsInput | $Enums.QualificationStatus
+  leadScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumConversationStageFieldUpdateOperationsInput | $Enums.ConversationStage
+  stageLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentCheckPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topicGateOpened?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedFromAd?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
+  contact?: Prisma.ContactUpdateOneRequiredWithoutConversationsNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
+  aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
+  sentProductImages?: Prisma.SentProductImageUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateWithoutAssignedUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  contactId?: Prisma.StringFieldUpdateOperationsInput | string
+  aiEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  qualificationStatus?: Prisma.EnumQualificationStatusFieldUpdateOperationsInput | $Enums.QualificationStatus
+  leadScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumConversationStageFieldUpdateOperationsInput | $Enums.ConversationStage
+  stageLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentCheckPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topicGateOpened?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedFromAd?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
+  aiRuns?: Prisma.AiRunUncheckedUpdateManyWithoutConversationNestedInput
+  prospectLeads?: Prisma.ProspectLeadUncheckedUpdateManyWithoutConversationNestedInput
+  sentProductImages?: Prisma.SentProductImageUncheckedUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateManyWithoutAssignedUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  contactId?: Prisma.StringFieldUpdateOperationsInput | string
+  aiEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  qualificationStatus?: Prisma.EnumQualificationStatusFieldUpdateOperationsInput | $Enums.QualificationStatus
+  leadScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leadData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stage?: Prisma.EnumConversationStageFieldUpdateOperationsInput | $Enums.ConversationStage
+  stageLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  paymentCheckPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  topicGateOpened?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedFromAd?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  negotiationState?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1703,6 +2033,8 @@ export type ConversationCreateManyContactInput = {
   lastReadAt?: Date | string | null
   followUpCount?: number
   lastFollowUpAt?: Date | string | null
+  assignedUserId?: string | null
+  assignedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1725,9 +2057,11 @@ export type ConversationUpdateWithoutContactInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutConversationsNestedInput
+  assignedUser?: Prisma.UserUpdateOneWithoutAssignedConversationsNestedInput
   messages?: Prisma.MessageUpdateManyWithoutConversationNestedInput
   aiRuns?: Prisma.AiRunUpdateManyWithoutConversationNestedInput
   prospectLeads?: Prisma.ProspectLeadUpdateManyWithoutConversationNestedInput
@@ -1753,6 +2087,8 @@ export type ConversationUncheckedUpdateWithoutContactInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   messages?: Prisma.MessageUncheckedUpdateManyWithoutConversationNestedInput
@@ -1780,6 +2116,8 @@ export type ConversationUncheckedUpdateManyWithoutContactInput = {
   lastReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   followUpCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFollowUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1862,10 +2200,13 @@ export type ConversationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   lastReadAt?: boolean
   followUpCount?: boolean
   lastFollowUpAt?: boolean
+  assignedUserId?: boolean
+  assignedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   aiRuns?: boolean | Prisma.Conversation$aiRunsArgs<ExtArgs>
   prospectLeads?: boolean | Prisma.Conversation$prospectLeadsArgs<ExtArgs>
@@ -1893,10 +2234,13 @@ export type ConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   lastReadAt?: boolean
   followUpCount?: boolean
   lastFollowUpAt?: boolean
+  assignedUserId?: boolean
+  assignedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
 }, ExtArgs["result"]["conversation"]>
 
 export type ConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1919,10 +2263,13 @@ export type ConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   lastReadAt?: boolean
   followUpCount?: boolean
   lastFollowUpAt?: boolean
+  assignedUserId?: boolean
+  assignedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
 }, ExtArgs["result"]["conversation"]>
 
 export type ConversationSelectScalar = {
@@ -1945,14 +2292,17 @@ export type ConversationSelectScalar = {
   lastReadAt?: boolean
   followUpCount?: boolean
   lastFollowUpAt?: boolean
+  assignedUserId?: boolean
+  assignedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "contactId" | "aiEnabled" | "status" | "qualificationStatus" | "leadScore" | "leadData" | "summary" | "stage" | "stageLocked" | "paymentCheckPending" | "topicGateOpened" | "startedFromAd" | "negotiationState" | "lastInboundAt" | "lastReadAt" | "followUpCount" | "lastFollowUpAt" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
+export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "contactId" | "aiEnabled" | "status" | "qualificationStatus" | "leadScore" | "leadData" | "summary" | "stage" | "stageLocked" | "paymentCheckPending" | "topicGateOpened" | "startedFromAd" | "negotiationState" | "lastInboundAt" | "lastReadAt" | "followUpCount" | "lastFollowUpAt" | "assignedUserId" | "assignedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
 export type ConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   aiRuns?: boolean | Prisma.Conversation$aiRunsArgs<ExtArgs>
   prospectLeads?: boolean | Prisma.Conversation$prospectLeadsArgs<ExtArgs>
@@ -1962,10 +2312,12 @@ export type ConversationInclude<ExtArgs extends runtime.Types.Extensions.Interna
 export type ConversationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
 }
 export type ConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.ContactDefaultArgs<ExtArgs>
+  assignedUser?: boolean | Prisma.Conversation$assignedUserArgs<ExtArgs>
 }
 
 export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1973,6 +2325,7 @@ export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     contact: Prisma.$ContactPayload<ExtArgs>
+    assignedUser: Prisma.$UserPayload<ExtArgs> | null
     messages: Prisma.$MessagePayload<ExtArgs>[]
     aiRuns: Prisma.$AiRunPayload<ExtArgs>[]
     prospectLeads: Prisma.$ProspectLeadPayload<ExtArgs>[]
@@ -1998,6 +2351,11 @@ export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     lastReadAt: Date | null
     followUpCount: number
     lastFollowUpAt: Date | null
+    /**
+     * Membre de l'équipe à qui le client est confié : il reçoit les alertes de cette conversation à la place du propriétaire.
+     */
+    assignedUserId: string | null
+    assignedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["conversation"]>
@@ -2396,6 +2754,7 @@ export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   contact<T extends Prisma.ContactDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactDefaultArgs<ExtArgs>>): Prisma.Prisma__ContactClient<runtime.Types.Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignedUser<T extends Prisma.Conversation$assignedUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$assignedUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.Conversation$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiRuns<T extends Prisma.Conversation$aiRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$aiRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prospectLeads<T extends Prisma.Conversation$prospectLeadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$prospectLeadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProspectLeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2448,6 +2807,8 @@ export interface ConversationFieldRefs {
   readonly lastReadAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly followUpCount: Prisma.FieldRef<"Conversation", 'Int'>
   readonly lastFollowUpAt: Prisma.FieldRef<"Conversation", 'DateTime'>
+  readonly assignedUserId: Prisma.FieldRef<"Conversation", 'String'>
+  readonly assignedAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Conversation", 'DateTime'>
 }
@@ -2848,6 +3209,25 @@ export type ConversationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Conversations to delete.
    */
   limit?: number
+}
+
+/**
+ * Conversation.assignedUser
+ */
+export type Conversation$assignedUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

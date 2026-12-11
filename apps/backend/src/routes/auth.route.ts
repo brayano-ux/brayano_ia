@@ -720,6 +720,6 @@ export async function authRoute(app: FastifyInstance) {
     }
 
     const platformAdmin = getPlatformAdminEmails().includes(session.email.trim().toLowerCase());
-    return { organizationId: session.organizationId, user: { email: session.email, name: session.name ?? null, role: session.role ?? "ADMIN", platformAdmin } };
+    return { organizationId: session.organizationId, user: { id: session.userId, email: session.email, name: session.name ?? null, role: session.role ?? "ADMIN", platformAdmin } };
   });
 }

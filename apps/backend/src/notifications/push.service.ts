@@ -94,6 +94,12 @@ interface StoredSubscription {
 
 export type PushSender = (subscription: StoredSubscription, payload: string, urgency: "high" | "normal") => Promise<void>;
 
+let senderForTests: PushSender | null = null;
+/** Réservé aux tests : remplace l'envoi réel des notifications (null pour revenir au comportement normal). */
+export function setPushSenderForTests(sender: PushSender | null) {
+  senderForTests = sender;
+}
+
 const defaultSender: PushSender = async (subscription, payload, urgency) => {
   ensureVapid();
   await webpush.sendNotification(
@@ -133,8 +139,9 @@ const URGENT: PushCategory[] = ["conversations", "payments", "orders", "assistan
  * Prévient l'équipe de l'entreprise sur ses appareils. Le propriétaire reçoit tout ; un employé reçoit ce qui
  * concerne les clients (conversations, paiements, commandes, rendez-vous). Ne lève jamais.
  */
-export async function notifyOrganizationPush(organizationId: string, message: PushMessage, send: PushSender = defaultSender): Promise<number> {
+export async function notifyOrganizationPush(organizationId: string, message: PushMessage, sendOverride?: PushSender): Promise<number> {
   try {
+    const send = sendOverride ?? senderForTests ?? defaultSender;
     if (!isPushConfigured() && send === defaultSender) return 0;
     const users = await prisma.user.findMany({
       where: { organizationId, active: true, pushSubscriptions: { some: {} } },
@@ -147,6 +154,27 @@ export async function notifyOrganizationPush(organizationId: string, message: Pu
     return await deliver(subscriptions, buildPayload(message), URGENT.includes(message.category) ? "high" : "normal", send);
   } catch (error) {
     console.error(`[org:${organizationId}] Notification push ignorée :`, error);
+    return 0;
+  }
+}
+
+/**
+ * Prévient une seule personne de l'équipe sur ses appareils (conversation qui lui est confiée), selon ses préférences.
+ * Ne lève jamais ; renvoie le nombre d'appareils prévenus.
+ */
+export async function notifyUserPush(userId: string, message: PushMessage, sendOverride?: PushSender): Promise<number> {
+  try {
+    const send = sendOverride ?? senderForTests ?? defaultSender;
+    if (!isPushConfigured() && send === defaultSender) return 0;
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true, active: true, pushPreferences: true, pushSubscriptions: { select: { id: true, endpoint: true, p256dh: true, auth: true } } },
+    });
+    if (!user?.active || !user.pushSubscriptions.length) return 0;
+    if (!wantsCategory(user.role as PushRole, readPreferences(user.pushPreferences), message.category)) return 0;
+    return await deliver(user.pushSubscriptions, buildPayload(message), URGENT.includes(message.category) ? "high" : "normal", send);
+  } catch (error) {
+    console.error(`[user:${userId}] Notification push ignorée :`, error);
     return 0;
   }
 }

@@ -118,6 +118,9 @@ body[data-current-view="inbox"] .views-root { flex: 1 1 auto; min-height: 0; }
 .info-section h3 { font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
 .info-field { display: grid; gap: 6px; }
 .info-label { font-size: var(--text-sm); font-weight: 500; color: var(--text-2); }
+.info-hint { color: var(--text-3); font-size: var(--text-xs); line-height: 1.45; }
+.info-assignee { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text); }
+.info-field > .btn { justify-self: start; }
 .interest { display: flex; align-items: center; gap: var(--space-3); }
 .interest .progress { flex: 1 1 auto; }
 .interest b { font-size: var(--text-sm); font-weight: 600; }

@@ -154,7 +154,7 @@ export async function tryHandleReminderReply(
       body: `${when}${appointment.service ? ` · ${appointment.service}` : ""} : le client a répondu « annuler » au rappel. Le créneau est libre.`,
       url: "#/rendez-vous",
       tag: `appointment-${appointment.id}`,
-    });
+    }, { conversationId: conversation.id });
   }
   await withConversationSendLock(conversation.id, async () => {
     await context.instance.sendMessage(message.fromJid, text);

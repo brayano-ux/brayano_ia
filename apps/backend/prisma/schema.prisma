@@ -261,10 +261,13 @@ model User {
 
   /// Notifications sur le téléphone : catégories coupées par la personne (absent = tout reçu).
   pushPreferences Json? @map("push_preferences")
+  /// Numéro WhatsApp personnel (chiffres, indicatif compris) : reçoit les alertes des conversations confiées.
+  whatsappNumber  String? @map("whatsapp_number")
 
-  organization      Organization       @relation(fields: [organizationId], references: [id])
-  sessions          Session[]
-  pushSubscriptions PushSubscription[]
+  organization          Organization       @relation(fields: [organizationId], references: [id])
+  sessions              Session[]
+  pushSubscriptions     PushSubscription[]
+  assignedConversations Conversation[]     @relation("ConversationAssignee")
 
   @@index([organizationId])
   @@map("users")
@@ -446,11 +449,15 @@ model Conversation {
   lastReadAt          DateTime?           @map("last_read_at")
   followUpCount       Int                 @default(0) @map("follow_up_count")
   lastFollowUpAt      DateTime?           @map("last_follow_up_at")
+  /// Membre de l'équipe à qui le client est confié : il reçoit les alertes de cette conversation à la place du propriétaire.
+  assignedUserId      String?             @map("assigned_user_id")
+  assignedAt          DateTime?           @map("assigned_at")
   createdAt           DateTime            @default(now()) @map("created_at")
   updatedAt           DateTime            @updatedAt @map("updated_at")
 
   organization      Organization       @relation(fields: [organizationId], references: [id])
   contact           Contact            @relation(fields: [contactId], references: [id])
+  assignedUser      User?              @relation("ConversationAssignee", fields: [assignedUserId], references: [id], onDelete: SetNull)
   messages          Message[]
   aiRuns            AiRun[]
   prospectLeads     ProspectLead[]
@@ -459,6 +466,7 @@ model Conversation {
   @@index([organizationId])
   @@index([contactId])
   @@index([organizationId, stage])
+  @@index([assignedUserId])
   @@map("conversations")
 }
 

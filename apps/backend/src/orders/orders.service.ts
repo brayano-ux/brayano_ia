@@ -301,6 +301,7 @@ export async function applyAiOrder(
       notes: decision.notes,
       tag: `order-${context.conversationId}`,
       promo: decision.promo,
+      conversationId: context.conversationId,
     });
     return { ...describeOrderOutcome(decision), kind: "create" };
   } catch (error) {
@@ -321,7 +322,10 @@ export function notifyNewOrder(organizationId: string, order: {
   /** « depuis la boutique en ligne » : précisé dans le titre de la notification. */
   origin?: string | undefined;
   promo?: { code: string; discount: number | null } | null | undefined;
+  /** Conversation du client : s'il est confié à un employé, c'est lui qui est prévenu. */
+  conversationId?: string | null | undefined;
 }): void {
+  const routing = { conversationId: order.conversationId };
   void notifyOrganizationAdmins(organizationId, (organizationName) =>
     buildOrderEmail({
       organizationName,
@@ -330,8 +334,7 @@ export function notifyNewOrder(organizationId: string, order: {
       totalLabel: order.total !== null ? formatAmount(order.total) : null,
       address: order.address,
       notes: order.notes,
-    }),
-  );
+    }), routing);
   const orderTotal = order.total !== null ? ` · ${formatAmount(order.total)}` : "";
   notifyOwner(organizationId, {
     category: "orders",
@@ -339,7 +342,7 @@ export function notifyNewOrder(organizationId: string, order: {
     body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}${order.promo ? ` (code ${order.promo.code}${order.promo.discount !== null ? ` -${formatAmount(order.promo.discount)}` : ""})` : ""}. À confirmer.`,
     url: "#/commandes",
     tag: order.tag,
-  });
+  }, routing);
 }
 
 async function applyOrderCancellation(context: OrderContext): Promise<ActionOutcome> {
@@ -373,6 +376,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
         items,
         totalLabel: order?.total != null ? formatAmount(order.total) : null,
       }),
+      { conversationId: context.conversationId },
     );
     const who = customerLabel(context.contactName, context.contactPhone);
     notifyOwner(context.organizationId, {
@@ -383,7 +387,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
         : "La commande est déjà confirmée : répondez-lui pour décider ensemble.",
       url: "#/commandes",
       tag: `order-${context.conversationId}`,
-    });
+    }, { conversationId: context.conversationId });
   }
   return { ...describeOrderOutcome(decision), kind: decision.kind };
 }

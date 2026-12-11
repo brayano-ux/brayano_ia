@@ -105,7 +105,7 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
         ? `il ne reste que ${check.lines.map((line) => `${line.available} × ${line.name}`).join(", ")}`
         : "un article n'est plus disponible";
     await reply(context, message.fromJid, `Merci pour votre commande ${ref} ! Malheureusement, ${what}. Un responsable vous répond ici pour trouver une solution.`, { ...meta, actions: [{ type: "order", result: check.kind }] });
-    notifyNewOrder(organizationId, { customerName: cart.customerName, phone: phoneFromJid(message.fromJid), items, total: cart.total, address: cart.deliveryAddress, notes: `Panier ${ref} NON enregistré : ${what}. Répondez au client.`, tag: `shop-${ref}`, origin: "(à vérifier) depuis la boutique" });
+    notifyNewOrder(organizationId, { conversationId: context.conversation.id, customerName: cart.customerName, phone: phoneFromJid(message.fromJid), items, total: cart.total, address: cart.deliveryAddress, notes: `Panier ${ref} NON enregistré : ${what}. Répondez au client.`, tag: `shop-${ref}`, origin: "(à vérifier) depuis la boutique" });
     return true;
   }
 
@@ -153,7 +153,7 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
   await takeStockForOrder(organizationId, order.id, items);
   console.log(`🛍️ [shop:${organizationId}] Commande de la boutique enregistrée (réf. ${ref}).`);
   const promo = cart.promoCode ? { code: cart.promoCode, discount: cart.discount } : null;
-  notifyNewOrder(organizationId, { customerName: cart.customerName, phone, items, total: cart.total, address: cart.deliveryAddress, notes, tag: `order-${context.conversation.id}`, origin: "depuis la boutique", promo });
+  notifyNewOrder(organizationId, { conversationId: context.conversation.id, customerName: cart.customerName, phone, items, total: cart.total, address: cart.deliveryAddress, notes, tag: `order-${context.conversation.id}`, origin: "depuis la boutique", promo });
   await reply(context, message.fromJid, buildShopReceipt(ref, { items, total: cart.total, deliveryAddress: cart.deliveryAddress, promoCode: cart.promoCode, discount: cart.discount }), { ...meta, actions: [{ type: "order", result: "create" }] });
   return true;
 }

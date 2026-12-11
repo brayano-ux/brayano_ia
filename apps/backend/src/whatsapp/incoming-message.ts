@@ -256,6 +256,7 @@ async function reportReceivedMedia(input: {
         caption: input.caption,
         summary: received.summary,
       }),
+      { conversationId },
     );
     notifyOwner(organizationId, {
       category: "payments",
@@ -263,7 +264,7 @@ async function reportReceivedMedia(input: {
       body: "Vérifiez votre solde Orange Money / MTN MoMo avant de livrer.",
       url: conversationUrl(conversationId),
       tag: `payment-${conversationId}`,
-    });
+    }, { conversationId });
   } catch (error) {
     console.error(`❌ [org:${organizationId}] Signalement du fichier reçu ignoré :`, error);
   }
@@ -981,6 +982,7 @@ async function notifyHandoff(input: {
         recent: recent.reverse().map((message) => ({ author: message.author, text: message.content })),
         leadData: input.leadData,
       }),
+      { conversationId: input.conversationId },
     );
     notifyOwner(input.organizationId, {
       category: "conversations",
@@ -988,7 +990,7 @@ async function notifyHandoff(input: {
       body: `${describeHandoffReason(input.intent)} L'agent vous a passé la main : répondez-lui depuis la conversation.`,
       url: conversationUrl(input.conversationId),
       tag: `handoff-${input.conversationId}`,
-    });
+    }, { conversationId: input.conversationId });
   } catch (error) {
     console.error(`❌ [org:${input.organizationId}] Email de prise de relais ignoré :`, error);
   }

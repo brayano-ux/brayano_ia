@@ -3,7 +3,7 @@ import { lockScroll, trapFocus, unlockScroll } from "../ui/overlay.js";
 /**
  * Petite fenêtre de saisie (remplace window.prompt) : le mot de passe est masqué, le texte n'est jamais interprété comme du HTML.
  * Renvoie un objet { nom_du_champ: valeur }, ou null si l'utilisateur annule.
- * @param {{ title: string, intro?: string, confirmLabel?: string, fields: Array<{ name: string, label: string, type?: "text" | "password", minLength?: number, autocomplete?: string, inputMode?: string, placeholder?: string, value?: string }> }} options
+ * @param {{ title: string, intro?: string, confirmLabel?: string, fields: Array<{ name: string, label: string, type?: "text" | "password", required?: boolean, minLength?: number, autocomplete?: string, inputMode?: string, placeholder?: string, value?: string }> }} options
  */
 export function askFields({ title, intro = "", confirmLabel = "Valider", fields }) {
   return new Promise((resolve) => {
@@ -36,7 +36,7 @@ export function askFields({ title, intro = "", confirmLabel = "Valider", fields 
       const input = document.createElement("input");
       input.type = field.type === "password" ? "password" : "text";
       input.name = field.name;
-      input.required = true;
+      input.required = field.required !== false;
       if (field.minLength) input.minLength = field.minLength;
       if (field.autocomplete) input.autocomplete = field.autocomplete;
       if (field.inputMode) input.inputMode = field.inputMode;

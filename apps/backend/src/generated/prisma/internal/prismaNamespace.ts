@@ -4373,7 +4373,8 @@ export const UserScalarFieldEnum = {
   active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  pushPreferences: 'pushPreferences'
+  pushPreferences: 'pushPreferences',
+  whatsappNumber: 'whatsappNumber'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -4511,6 +4512,8 @@ export const ConversationScalarFieldEnum = {
   lastReadAt: 'lastReadAt',
   followUpCount: 'followUpCount',
   lastFollowUpAt: 'lastFollowUpAt',
+  assignedUserId: 'assignedUserId',
+  assignedAt: 'assignedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
