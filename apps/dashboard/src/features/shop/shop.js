@@ -288,7 +288,7 @@ async function onPromoSubmit(event) {
       }),
     });
     togglePromoForm(false);
-    showToast(`Code ${promoCode.code} créé.`, "success");
+    showToast(promoCode.statusQueued ? `Code ${promoCode.code} créé. Il sera publié sur votre statut WhatsApp dans 2 minutes.` : `Code ${promoCode.code} créé.`, "success");
     await loadPromos();
   } catch (error) {
     showToast(error.message, "error");

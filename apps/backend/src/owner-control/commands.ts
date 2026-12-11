@@ -10,6 +10,7 @@ import { selectCatalogForPrompt } from "../products/catalog-search.js";
 import { setProductStock } from "../products/stock.service.js";
 import { normalizePromoCode } from "../promos/promo-logic.js";
 import { createPromoCode, describePromoForOwner, listPromoCodes } from "../promos/promos.service.js";
+import { STATUS_LIMITS, postStatusNow, updateStatusSettings } from "../status/status.service.js";
 import {
   CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
 } from "./credit-commands.js";
@@ -49,6 +50,8 @@ const actionSchema = z.discriminatedUnion("type", [
   }),
   z.object({ type: z.literal("end_promo"), code: z.string().trim().min(1).max(40) }),
   z.object({ type: z.literal("list_promos") }),
+  z.object({ type: z.literal("post_status"), text: z.string().trim().max(700).nullish(), productId: productId.nullish() }),
+  z.object({ type: z.literal("set_auto_status"), enabled: z.boolean() }),
   z.object({ type: z.literal("set_price"), productId, price: z.string().trim().min(1).max(60) }),
   z.object({ type: z.literal("add_notice"), text: z.string().trim().min(1).max(400), endsOn: z.string().trim().nullish() }),
   z.object({ type: z.literal("remove_notice"), noticeId: z.string().min(1).max(80) }),
@@ -98,6 +101,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 💰 « la robe bleue passe à 15000 »
 📢 « promo -20 % sur tout ce weekend » · « on est fermé lundi »
 🎁 « crée le code NOEL10 à -10 % jusqu'au 31 décembre » · « mes codes promo » · « arrête le code NOEL10 »
+📣 « mets la robe rouge en statut » · « publie sur mon statut : arrivage demain » · « active le statut automatique »
 🗑️ « retire la promo » · « quelles annonces sont en cours ? »
 📊 « combien j'ai vendu aujourd'hui ? » · « bilan de la semaine »
 🛍️ « commandes à traiter » · « la commande de Paul part avec Jean » · « Paul est livré »
@@ -141,6 +145,8 @@ ACTIONS POSSIBLES
 - {"type":"stock_report"} : état du stock (« mon stock », « qu'est-ce qui va manquer ? », « combien il me reste de robes ? »).
 - {"type":"create_promo","code":"NOEL10","percentOff":10,"amountOff":null,"minTotal":null,"endsOn":"AAAA-MM-JJ" ou null,"maxUses":null,"oncePerCustomer":false} : CODE PROMO que les clients donnent en commandant (boutique ou conversation). Soit "percentOff" (1 à 90), soit "amountOff" (montant en FCFA), jamais les deux. "minTotal" = achat minimum ; "maxUses" = nombre de commandes maximum ; "oncePerCustomer" = une fois par client. Seulement quand le propriétaire parle d'un CODE ; une promo générale sans code est une annonce (add_notice).
 - {"type":"end_promo","code":"NOEL10"} : arrêter un code. {"type":"list_promos"} : voir les codes.
+- {"type":"post_status","text":"…" ou null,"productId":"…" ou null} : PUBLIER TOUT DE SUITE sur le statut WhatsApp de la boutique (« mets la robe rouge en statut », « publie sur mon statut : arrivage de sacs demain »). "productId" pour montrer un article avec sa photo ; "text" = le texte du statut, écrit pour les CLIENTS, court, avec 1 ou 2 emojis (null pour le texte automatique de l'article).
+- {"type":"set_auto_status","enabled":true} : statut automatique (chaque nouveau produit et chaque nouveau code promo est publié tout seul sur le statut) ; false pour l'arrêter.
 - {"type":"set_price","productId":"…","price":"15000"} : nouveau prix d'un article (garde la devise si le propriétaire en donne une).
 - {"type":"add_notice","text":"…","endsOn":"AAAA-MM-JJ" ou null} : annonce temporaire que l'agent dira aux clients (promotion, fermeture, nouveauté, retard de livraison…). Rédige "text" comme une information claire pour l'agent, à la 3e personne (« Promotion : -20 % sur tous les articles. »). "endsOn" = dernier jour inclus : « ce weekend » = le dimanche qui vient, « aujourd'hui » = ${context.today}, « demain » = ${addDays(context.today, 1)} ; null si aucune fin n'est dite.
 - {"type":"remove_notice","noticeId":"…"} / {"type":"clear_notices"} / {"type":"list_notices"}.
@@ -256,7 +262,7 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
           maxUses: action.maxUses || null,
           oncePerCustomer: action.oncePerCustomer ?? false,
         }, now);
-        return `🎁 Code créé : ${describePromoForOwner(promo)}.\nVos clients le donnent à l'agent en commandant, ou le saisissent dans votre boutique en ligne : la réduction est calculée toute seule.`;
+        return `🎁 Code créé : ${describePromoForOwner(promo)}.\nVos clients le donnent à l'agent en commandant, ou le saisissent dans votre boutique en ligne : la réduction est calculée toute seule.${promo.statusQueued ? "\n📣 Je le publie aussi sur votre statut WhatsApp dans 2 minutes." : ""}`;
       } catch (error) {
         return `⚠️ ${(error as Error).message}`;
       }
@@ -272,6 +278,23 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
       const promos = (await listPromoCodes(organizationId, now)).filter((promo) => promo.status === "active");
       if (!promos.length) return "🎁 Aucun code promo en cours. Écrivez par exemple « crée le code NOEL10 à -10 % jusqu'au 31 décembre ».";
       return `🎁 *Codes promo en cours*\n${promos.slice(0, 10).map((promo) => `• ${describePromoForOwner(promo)}`).join("\n")}`;
+    }
+    case "post_status": {
+      if (action.productId && !product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
+      if (!action.text?.trim() && !product) return "❓ Que voulez-vous publier ? Écrivez par exemple « publie sur mon statut : arrivage de sacs demain » ou « mets la robe rouge en statut ».";
+      try {
+        const post = await postStatusNow(organizationId, { text: action.text ?? null, productId: product?.id ?? null }, now);
+        const seen = post.audience ? ` (montré à ${post.audience} client${post.audience > 1 ? "s" : ""})` : "";
+        return `📣 Publié sur votre statut${seen}${product ? ` : *${product.name}*` : ""}.`;
+      } catch (error) {
+        return `⚠️ ${(error as Error).message}`;
+      }
+    }
+    case "set_auto_status": {
+      await updateStatusSettings(organizationId, { enabled: action.enabled });
+      return action.enabled
+        ? `📣 Statut automatique activé : chaque nouveau produit (avec sa photo) et chaque nouveau code promo sera publié sur votre statut, aux heures d'ouverture, ${STATUS_LIMITS.perDay} par jour au maximum.`
+        : "🔕 Statut automatique arrêté. Vous pouvez toujours publier à la demande : « mets la robe rouge en statut ».";
     }
     case "set_price": {
       if (!product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";

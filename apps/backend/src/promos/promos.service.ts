@@ -2,6 +2,7 @@ import { prisma } from "../database/client.js";
 import { formatDay, isValidDay, localToday } from "../owner-control/notices.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import { evaluatePromo, normalizePromoCode, PROMO_LIMITS, promoLabel, promoStatus, type PromoCheck } from "./promo-logic.js";
+import { queuePromoStatus } from "../status/status.service.js";
 
 /**
  * Codes promo de l'entreprise : création (tableau de bord ou WhatsApp), vérification au moment de la commande
@@ -59,14 +60,21 @@ export async function createPromoCode(organizationId: string, input: PromoInput,
   if ((await prisma.promoCode.count({ where: { organizationId } })) >= MAX_PROMO_CODES) {
     throw new ValidationError(`Vous avez déjà ${MAX_PROMO_CODES} codes. Supprimez-en un d'abord.`);
   }
+  let promo;
   try {
-    return await prisma.promoCode.create({
+    promo = await prisma.promoCode.create({
       data: { organizationId, code, percentOff, amountOff, minTotal: minTotal || null, endsOn, maxUses, oncePerCustomer: input.oncePerCustomer ?? false },
     });
   } catch (error) {
     if (isUniqueViolation(error)) throw new ValidationError(`Le code ${code} existe déjà.`);
     throw error;
   }
+  // Statut WhatsApp automatique : le nouveau code est montré à tous les clients (si le commerçant l'a activé).
+  const statusQueued = await queuePromoStatus(organizationId, promo.id, now).catch((error) => {
+    console.error(`❌ [org:${organizationId}] Statut du code promo non prévu :`, error);
+    return false;
+  });
+  return { ...promo, statusQueued };
 }
 
 export async function updatePromoCode(organizationId: string, id: string, input: { active?: boolean | undefined; endsOn?: string | null | undefined }) {

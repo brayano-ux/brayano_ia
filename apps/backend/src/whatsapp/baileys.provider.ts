@@ -6,6 +6,7 @@ import makeWASocket, {
   downloadMediaMessage,
   fetchLatestBaileysVersion,
   generateMessageID,
+  jidNormalizedUser,
   useMultiFileAuthState,
   type WASocket,
 } from "@whiskeysockets/baileys";
@@ -22,6 +23,7 @@ import type {
   IncomingWhatsAppMessage,
   WhatsAppConnectionStatus,
   WhatsAppProvider,
+  WhatsAppStatusContent,
 } from "./whatsapp.types.js";
 
 /** Au-delà, un fichier reçu n'est pas enregistré (photos WhatsApp : moins de 1 Mo ; documents : quelques Mo). */
@@ -438,6 +440,31 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     const payload: Record<string, unknown> = { document: data, mimetype: mimeType, fileName };
     if (caption?.trim()) payload.caption = caption.trim();
     await this.socket.sendMessage(jid, payload as any, { messageId });
+  }
+
+  async postStatus(content: WhatsAppStatusContent, audience: string[]): Promise<string> {
+    if (!this.socket) {
+      throw new Error("Le socket WhatsApp n'est pas connecté.");
+    }
+    // Le statut est chiffré pour chaque contact de la liste ; on y ajoute le numéro lui-même pour qu'il le voie aussi.
+    const own = this.socket.user?.id ? jidNormalizedUser(this.socket.user.id) : null;
+    const statusJidList = [...new Set([...audience, ...(own ? [own] : [])])];
+    const messageId = generateMessageID();
+    this.botSentIds.add(messageId);
+    if (content.imageUrl) {
+      const image = await loadImageForSending(content.imageUrl);
+      const payload: Record<string, unknown> = { image: image.data, mimetype: image.mimeType };
+      if (content.text.trim()) payload.caption = content.text.trim();
+      await this.socket.sendMessage("status@broadcast", payload as any, { messageId, statusJidList } as any);
+      return messageId;
+    }
+    await this.socket.sendMessage("status@broadcast", { text: content.text.trim() } as any, {
+      messageId,
+      statusJidList,
+      backgroundColor: content.backgroundColor ?? "#128C7E",
+      font: 1,
+    } as any);
+    return messageId;
   }
 
   async sendVoiceNote(jid: string, audio: Buffer, seconds: number): Promise<void> {

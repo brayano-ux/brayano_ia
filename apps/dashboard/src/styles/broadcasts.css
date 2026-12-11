@@ -48,8 +48,30 @@
 .bc-item-foot .progress { flex: 1 1 auto; }
 .bc-item-foot small { flex: none; color: var(--text-3); font-size: var(--text-xs); }
 
+/* Statut WhatsApp : publication automatique des nouveautés, publication à la demande, derniers statuts. */
+.status-section { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+.status-section[hidden] { display: none; }
+.status-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.status-kinds { border: 0; padding: 0; margin: 0; }
+.status-kinds.is-disabled { opacity: 0.55; }
+.status-form .form-actions { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.status-quota { color: var(--text-3); font-size: var(--text-xs); }
+.status-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.status-list:empty { display: none; }
+.status-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); align-items: start; }
+.status-thumb { width: 56px; height: 56px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-3); display: grid; place-items: center; color: var(--text-3); }
+.status-thumb.text-only { background: #128c7e; color: #fff; }
+.status-body { display: grid; gap: 6px; min-width: 0; }
+.status-meta { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.status-meta small { color: var(--text-3); font-size: var(--text-xs); }
+.status-meta .btn { margin-left: auto; }
+.status-what { font-size: var(--text-sm); font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-text { color: var(--text-2); font-size: var(--text-sm); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.status-text.is-placeholder { color: var(--text-3); font-style: italic; }
+.status-error { color: var(--text-3); font-size: var(--text-xs); }
+
 @media (max-width: 1023px) {
-  .broadcast-layout { grid-template-columns: minmax(0, 1fr); }
+  .broadcast-layout, .status-layout { grid-template-columns: minmax(0, 1fr); }
   .broadcast-side { position: static; }
 }
 @media (max-width: 767px) {
@@ -57,6 +79,8 @@
   .broadcast-step > :not(.step-head) { margin-left: 0; }
   .broadcast-step .form-actions .btn { width: 100%; }
   .bc-item { padding: var(--space-4); }
+  .status-form .form-actions .btn { width: 100%; }
+  .status-list { grid-template-columns: minmax(0, 1fr); }
   .bc-item-foot { flex-direction: column; align-items: stretch; gap: 6px; }
 }
 

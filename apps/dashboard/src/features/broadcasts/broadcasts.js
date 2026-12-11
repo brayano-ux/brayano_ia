@@ -4,6 +4,7 @@ import { formatDateTime } from "../../utils/format.js";
 import { getState } from "../../state/store.js";
 import { confirmDialog } from "../../ui/confirm.js";
 import { icon } from "../../ui/icons.js";
+import { initStatusPanel, loadStatusPanel } from "./status.js";
 
 /**
  * Messages groupés : audience filtrée par étiquette, aperçu du nombre de destinataires et des limites avant l'envoi,
@@ -127,7 +128,7 @@ export async function loadBroadcastsView() {
   const name = getState().organizationName || "Votre entreprise";
   $("#bc-preview-name").textContent = name;
   $("#bc-preview-avatar").textContent = name.trim().charAt(0).toUpperCase() || "B";
-  await loadBroadcasts();
+  await Promise.all([loadBroadcasts(), loadStatusPanel()]);
   await refreshPreview();
 }
 
@@ -198,6 +199,7 @@ async function confirmAndSend(payload) {
 }
 
 export function initBroadcasts() {
+  initStatusPanel();
   $("#broadcast-form").onsubmit = send;
   $("#bc-stages").addEventListener("change", schedulePreview);
   $("#bc-window").addEventListener("change", schedulePreview);

@@ -98,7 +98,9 @@ export const ModelName = {
   CreditEntry: 'CreditEntry',
   CreditReminder: 'CreditReminder',
   CreditSettings: 'CreditSettings',
-  PromoCode: 'PromoCode'
+  PromoCode: 'PromoCode',
+  StatusSettings: 'StatusSettings',
+  StatusPost: 'StatusPost'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -914,6 +916,39 @@ export const PromoCodeScalarFieldEnum = {
 } as const
 
 export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const StatusSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  newProducts: 'newProducts',
+  promos: 'promos',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StatusSettingsScalarFieldEnum = (typeof StatusSettingsScalarFieldEnum)[keyof typeof StatusSettingsScalarFieldEnum]
+
+
+export const StatusPostScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  productId: 'productId',
+  promoCodeId: 'promoCodeId',
+  text: 'text',
+  imageUrl: 'imageUrl',
+  messageId: 'messageId',
+  state: 'state',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  audience: 'audience',
+  error: 'error',
+  createdAt: 'createdAt'
+} as const
+
+export type StatusPostScalarFieldEnum = (typeof StatusPostScalarFieldEnum)[keyof typeof StatusPostScalarFieldEnum]
 
 
 export const SortOrder = {

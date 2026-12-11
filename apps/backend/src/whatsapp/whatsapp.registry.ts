@@ -19,6 +19,7 @@ import type {
   IncomingWhatsAppMessage,
   WhatsAppConnectionStatus,
   WhatsAppProvider,
+  WhatsAppStatusContent,
 } from "./whatsapp.types.js";
 
 // Une instance de provider par entreprise. Chaque organisation a sa propre
@@ -229,6 +230,14 @@ export async function sendWhatsAppDocumentForOrg(
   if (!provider || provider.getStatus() !== "CONNECTED") throw new WhatsAppNotConnectedError();
   if (!provider.sendDocument) throw new Error("Ce raccordement WhatsApp ne sait pas envoyer de documents.");
   await provider.sendDocument(jid, document.data, document.fileName, document.mimeType, document.caption);
+}
+
+/** Publie un statut WhatsApp depuis le numéro de l'entreprise, montré aux contacts de `audience`. */
+export async function postWhatsAppStatusForOrg(organizationId: string, content: WhatsAppStatusContent, audience: string[]): Promise<string> {
+  const provider = providers.get(organizationId);
+  if (!provider || provider.getStatus() !== "CONNECTED") throw new WhatsAppNotConnectedError();
+  if (!provider.postStatus) throw new Error("Ce raccordement WhatsApp ne sait pas publier de statut.");
+  return provider.postStatus(content, audience);
 }
 
 export async function sendWhatsAppMessageForOrg(

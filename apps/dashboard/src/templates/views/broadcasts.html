@@ -69,6 +69,45 @@
     </aside>
   </div>
 
+  <section class="status-section" id="status-section" aria-labelledby="status-title" hidden>
+    <h2 class="section-title" id="status-title">Statut WhatsApp</h2>
+    <div class="status-layout">
+      <div class="card card-pad stack status-auto">
+        <div class="setting-row">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+          <div class="setting-text">
+            <p class="setting-title">Statut automatique</p>
+            <p class="setting-desc">Votre agent publie vos nouveautés et vos codes promo sur le statut de votre numéro : la vitrine que vos clients regardent chaque jour.</p>
+          </div>
+          <label class="switch"><input id="status-enabled" type="checkbox" aria-label="Statut automatique" /><span class="switch-track" aria-hidden="true"></span></label>
+        </div>
+        <fieldset class="check-grid status-kinds" id="status-kinds">
+          <legend class="sr-only">Ce qui est publié automatiquement</legend>
+          <label class="check-card"><input type="checkbox" id="status-products" /><span>Chaque nouveau produit, avec sa photo</span></label>
+          <label class="check-card"><input type="checkbox" id="status-promos" /><span>Chaque nouveau code promo</span></label>
+        </fieldset>
+        <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Publié 10 minutes après l’ajout (le temps de mettre la photo), aux heures d’ouverture, <b id="status-per-day">5</b> statuts par jour au maximum. Vu par vos <b id="status-audience">500</b> clients les plus récents, jamais par ceux qui ont dit STOP. Un client qui répond au statut d’un produit : l’agent sait de quel article il parle.</span></p>
+      </div>
+      <form id="status-form" class="card card-pad stack status-form" novalidate>
+        <div class="pane-head"><h2>Publier maintenant</h2><p>Un produit avec sa photo, un texte, ou les deux.</p></div>
+        <label class="field">
+          <span class="field-label">Produit (facultatif)</span>
+          <select id="status-product"><option value="">Aucun : texte seul</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Texte</span>
+          <textarea id="status-text" rows="4" maxlength="700" placeholder="Ex. 📦 Arrivage de sacs demain matin ! Répondez à ce statut pour réserver le vôtre."></textarea>
+          <span class="agent-counter" id="status-hint">Avec un produit, laissez vide pour le texte préparé (nom, prix, lien de la boutique).</span>
+        </label>
+        <div class="form-actions">
+          <span id="status-quota" class="status-quota"></span>
+          <button type="submit" class="btn btn-primary" id="status-submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg>Publier sur mon statut</button>
+        </div>
+      </form>
+    </div>
+    <div id="status-list" class="status-list" aria-live="polite"></div>
+  </section>
+
   <section class="broadcast-history" aria-labelledby="bc-history-title">
     <h2 class="section-title" id="bc-history-title">Derniers envois</h2>
     <div id="bc-list" class="bc-list" aria-live="polite">

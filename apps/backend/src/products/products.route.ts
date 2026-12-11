@@ -11,6 +11,7 @@ import {
   updateProduct,
   verifyProductImageToken,
 } from "./products.service.js";
+import { queueProductStatus } from "../status/status.service.js";
 
 const createProductSchema = z.object({
   name: z.string().trim().min(1, "Le nom du produit est requis.").max(160),
@@ -42,7 +43,13 @@ export async function productsRoute(app: FastifyInstance) {
     const { orgId } = request.params as { orgId: string };
     const parsed = createProductSchema.safeParse(request.body);
     if (!parsed.success) throw new ValidationError(parsed.error.issues[0]?.message);
-    return { product: await createProduct(orgId, parsed.data) };
+    const product = await createProduct(orgId, parsed.data);
+    // Statut WhatsApp automatique : la nouveauté est publiée dans quelques minutes (le temps d'ajouter sa photo).
+    const statusQueued = await queueProductStatus(orgId, product.id).catch((error) => {
+      console.error(`❌ [org:${orgId}] Statut du nouveau produit non prévu :`, error);
+      return false;
+    });
+    return { product, statusQueued };
   });
 
   app.put("/organizations/:orgId/products/:productId", async (request) => {

@@ -16,6 +16,7 @@ import { ownerControlRoute } from "./owner-control/owner-control.route.js";
 import { creditsRoute } from "./credits/credits.route.js";
 import { shopRoute } from "./shop/shop.route.js";
 import { promosRoute } from "./promos/promos.route.js";
+import { statusRoute } from "./status/status.route.js";
 import { loyaltyRoute } from "./loyalty/loyalty.route.js";
 import { reviewsRoute } from "./reviews/reviews.route.js";
 import { referralsRoute } from "./referrals/referrals.route.js";
@@ -194,6 +195,7 @@ export async function buildServer(options: { restoreConnections?: boolean } = {}
   await app.register(creditsRoute);
   await app.register(shopRoute);
   await app.register(promosRoute);
+  await app.register(statusRoute);
   await app.register(loyaltyRoute);
   await app.register(reviewsRoute);
   await app.register(referralsRoute);

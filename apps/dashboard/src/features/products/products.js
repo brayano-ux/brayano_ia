@@ -262,7 +262,7 @@ async function saveProduct(event) {
 
     await closeForm();
     await loadProducts();
-    showToast(productId ? "Produit mis à jour." : "Produit ajouté au catalogue.", "success");
+    showToast(productId ? "Produit mis à jour." : result.statusQueued ? "Produit ajouté au catalogue. Il sera publié sur votre statut WhatsApp dans 10 minutes." : "Produit ajouté au catalogue.", "success");
   } catch (error) {
     showToast(error.message || "Impossible d’enregistrer le produit.", "error");
   } finally {

@@ -46,6 +46,8 @@ model Organization {
   shopSettings             ShopSettings?
   shopCarts                ShopCart[]
   promoCodes               PromoCode[]
+  statusSettings           StatusSettings?
+  statusPosts              StatusPost[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -1179,4 +1181,57 @@ model PromoCode {
 
   @@unique([organizationId, code])
   @@map("promo_codes")
+}
+
+/// Statut WhatsApp automatique : l'agent publie les nouveautés et les codes promo sur le statut du numéro de la boutique.
+model StatusSettings {
+  id             String   @id @default(uuid())
+  organizationId String   @unique @map("organization_id")
+  enabled        Boolean  @default(false)
+  /// Publier chaque nouveau produit (avec sa photo), quelques minutes après son ajout.
+  newProducts    Boolean  @default(true) @map("new_products")
+  /// Publier chaque nouveau code promo.
+  promos         Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("status_settings")
+}
+
+enum StatusPostState {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+/// Publication sur le statut WhatsApp : prévue (nouveau produit, code promo) ou publiée à la demande.
+model StatusPost {
+  id             String          @id @default(uuid())
+  organizationId String          @map("organization_id")
+  /// "product" | "promo" | "manual"
+  kind           String
+  productId      String?         @map("product_id")
+  promoCodeId    String?         @map("promo_code_id")
+  /// Texte publié (pour un produit ou un code, recalculé au moment de publier).
+  text           String
+  imageUrl       String?         @map("image_url")
+  /// Identifiant WhatsApp du statut publié : un client qui y répond parle de ce produit.
+  messageId      String?         @map("message_id")
+  state          StatusPostState @default(PENDING)
+  scheduledAt    DateTime        @map("scheduled_at")
+  sentAt         DateTime?       @map("sent_at")
+  /// Nombre de contacts à qui le statut a été montré.
+  audience       Int?
+  error          String?
+  createdAt      DateTime        @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([state, scheduledAt])
+  @@index([organizationId, createdAt])
+  @@index([messageId])
+  @@map("status_posts")
 }
