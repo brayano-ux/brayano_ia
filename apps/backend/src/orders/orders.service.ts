@@ -9,6 +9,17 @@ import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
 import { customerLabel } from "../notifications/push.service.js";
 import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
+import { describePromoRefusal, type PromoCheck } from "../promos/promo-logic.js";
+import { checkPromo, consumePromo, releasePromo } from "../promos/promos.service.js";
+
+/** Code refusé : l'agent l'explique et demande si le client veut commander quand même, sans le code. */
+function promoRefusalOutcome(check: Extract<PromoCheck, { ok: false }>) {
+  const text = describePromoRefusal(check);
+  return {
+    appendToReply: null,
+    replaceReply: `${text.fr} Voulez-vous que j'enregistre la commande sans ce code ? / ${text.en} Shall I record the order without it?`,
+  };
+}
 import {
   decideOrder,
   decideOrderCancellation,
@@ -164,6 +175,7 @@ Pour une commande, recueille naturellement, sans tout demander d'un coup :
 Règles :
 - Ne propose et n'enregistre jamais un produit absent du catalogue. Utilise l'identifiant exact (productId) du catalogue.
 - Ne donne jamais un prix qui n'est pas dans le catalogue. Ne calcule pas de remise.
+- Si le client donne un code promo, ajoute "promoCode":"…" dans "order", tel qu'il l'a écrit. Le serveur vérifie le code et calcule lui-même la réduction : n'annonce jamais une réduction ni un nouveau total toi-même, et n'invente jamais de code.
 - Avant d'enregistrer, récapitule la commande (produits, quantités, adresse) et attends la confirmation claire du client.
 - Quand le client a confirmé, renseigne le champ "order" : {"action":"create","items":[{"productId":"…","quantity":1}],"customerName":"…","address":"…","phone":"…","notes":"…"}. Le serveur vérifie et enregistre réellement la commande.
 - N'affirme « commande enregistrée » que si tu renseignes "order" dans cette même réponse. Sans "order", la commande n'est PAS enregistrée.
@@ -196,7 +208,13 @@ export async function previewAiOrder(
   }
   // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
   const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true } });
-  const decision = decideOrder({ request, catalog, fallbackName: "Client test", fallbackPhone: null });
+  let decision = decideOrder({ request, catalog, fallbackName: "Client test", fallbackPhone: null });
+  if (decision.kind === "create" && request.promoCode) {
+    // Simulation : le code est vérifié comme pour un vrai client, sans compter d'utilisation.
+    const check = await checkPromo(organizationId, { code: request.promoCode, subtotal: decision.total });
+    if (!check.ok) return { decision, outcome: { ...promoRefusalOutcome(check), kind: "promo_invalid" }, order: null };
+    decision = { ...decision, total: check.total ?? decision.total, promo: { code: check.code, discount: check.discount } };
+  }
   return {
     decision,
     outcome: { ...describeOrderOutcome(decision), kind: decision.kind },
@@ -219,7 +237,7 @@ export async function applyAiOrder(
       where: { organizationId: context.organizationId, active: true },
       select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true },
     });
-    const decision = decideOrder({
+    let decision = decideOrder({
       request,
       catalog,
       fallbackName: context.contactName,
@@ -242,6 +260,16 @@ export async function applyAiOrder(
       return { ...describeOrderOutcome({ kind: "already_created" }), kind: "already_created" };
     }
 
+    // Code promo : vérifié puis compté AVANT d'enregistrer ; refusé, la commande attend la réponse du client.
+    if (request.promoCode) {
+      const check = await checkPromo(context.organizationId, { code: request.promoCode, subtotal: decision.total, contactJid: context.contactJid, now });
+      if (!check.ok) return { ...promoRefusalOutcome(check), kind: "promo_invalid" };
+      if (!(await consumePromo(context.organizationId, check.code, { enforceLimit: true }))) {
+        return { ...promoRefusalOutcome({ ok: false, code: check.code, reason: "used_up" }), kind: "promo_invalid" };
+      }
+      decision = { ...decision, total: check.total ?? decision.total, promo: { code: check.code, discount: check.discount } };
+    }
+
     const created = await prisma.order.create({
       data: {
         organizationId: context.organizationId,
@@ -253,6 +281,8 @@ export async function applyAiOrder(
         notes: decision.notes,
         items: decision.items as unknown as object,
         total: decision.total,
+        promoCode: decision.promo?.code ?? null,
+        discount: decision.promo?.discount ?? null,
         source: "AI",
       },
     });
@@ -266,6 +296,7 @@ export async function applyAiOrder(
       address: decision.address,
       notes: decision.notes,
       tag: `order-${context.conversationId}`,
+      promo: decision.promo,
     });
     return { ...describeOrderOutcome(decision), kind: "create" };
   } catch (error) {
@@ -285,6 +316,7 @@ export function notifyNewOrder(organizationId: string, order: {
   tag: string;
   /** « depuis la boutique en ligne » : précisé dans le titre de la notification. */
   origin?: string | undefined;
+  promo?: { code: string; discount: number | null } | null | undefined;
 }): void {
   void notifyOrganizationAdmins(organizationId, (organizationName) =>
     buildOrderEmail({
@@ -300,7 +332,7 @@ export function notifyNewOrder(organizationId: string, order: {
   notifyOwner(organizationId, {
     category: "orders",
     title: `🛍️ Nouvelle commande${order.origin ? ` ${order.origin}` : ""} de ${customerLabel(order.customerName, order.phone)}`,
-    body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
+    body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}${order.promo ? ` (code ${order.promo.code}${order.promo.discount !== null ? ` -${formatAmount(order.promo.discount)}` : ""})` : ""}. À confirmer.`,
     url: "#/commandes",
     tag: order.tag,
   });
@@ -311,7 +343,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
     where: { organizationId: context.organizationId, contactJid: context.contactJid },
     orderBy: { createdAt: "desc" },
     take: 10,
-    select: { id: true, status: true, createdAt: true, items: true, total: true },
+    select: { id: true, status: true, createdAt: true, items: true, total: true, promoCode: true },
   });
   const decision = decideOrderCancellation(orders);
   if (decision.kind === "cancel") {
@@ -324,6 +356,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
       return { ...describeOrderOutcome({ kind: "cancel_too_late", orderId: decision.orderId, status: "CONFIRMED" }), kind: "cancel_too_late" };
     }
     await releaseStockForOrder(context.organizationId, decision.orderId);
+    await releasePromo(context.organizationId, orders.find((entry) => entry.id === decision.orderId)?.promoCode ?? null);
   }
   if (decision.kind === "cancel" || decision.kind === "cancel_too_late") {
     const order = orders.find((entry) => entry.id === decision.orderId);

@@ -8,6 +8,8 @@ import { addDays } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { selectCatalogForPrompt } from "../products/catalog-search.js";
 import { setProductStock } from "../products/stock.service.js";
+import { normalizePromoCode } from "../promos/promo-logic.js";
+import { createPromoCode, describePromoForOwner, listPromoCodes } from "../promos/promos.service.js";
 import {
   CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
 } from "./credit-commands.js";
@@ -35,6 +37,18 @@ const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("set_stock"), productId, available: z.boolean() }),
   z.object({ type: z.literal("set_quantity"), productId, quantity: z.coerce.number().int().min(0).max(1_000_000), mode: z.enum(["set", "add"]).catch("set") }),
   z.object({ type: z.literal("stock_report") }),
+  z.object({
+    type: z.literal("create_promo"),
+    code: z.string().trim().min(1).max(40),
+    percentOff: z.coerce.number().int().nullish(),
+    amountOff: z.coerce.number().int().nullish(),
+    minTotal: z.coerce.number().int().nullish(),
+    endsOn: z.string().trim().nullish(),
+    maxUses: z.coerce.number().int().nullish(),
+    oncePerCustomer: z.boolean().nullish(),
+  }),
+  z.object({ type: z.literal("end_promo"), code: z.string().trim().min(1).max(40) }),
+  z.object({ type: z.literal("list_promos") }),
   z.object({ type: z.literal("set_price"), productId, price: z.string().trim().min(1).max(60) }),
   z.object({ type: z.literal("add_notice"), text: z.string().trim().min(1).max(400), endsOn: z.string().trim().nullish() }),
   z.object({ type: z.literal("remove_notice"), noticeId: z.string().min(1).max(80) }),
@@ -83,6 +97,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 🔢 « il me reste 10 robes rouges » · « j'ai reçu 20 sacs » · « mon stock »
 💰 « la robe bleue passe à 15000 »
 📢 « promo -20 % sur tout ce weekend » · « on est fermé lundi »
+🎁 « crée le code NOEL10 à -10 % jusqu'au 31 décembre » · « mes codes promo » · « arrête le code NOEL10 »
 🗑️ « retire la promo » · « quelles annonces sont en cours ? »
 📊 « combien j'ai vendu aujourd'hui ? » · « bilan de la semaine »
 🛍️ « commandes à traiter » · « la commande de Paul part avec Jean » · « Paul est livré »
@@ -124,6 +139,8 @@ ACTIONS POSSIBLES
 - {"type":"set_stock","productId":"…","available":false} : article en rupture (available:false) ou de retour en stock (available:true).
 - {"type":"set_quantity","productId":"…","quantity":10,"mode":"set"} : le propriétaire donne la quantité qu'il a en stock (« il me reste 10 robes rouges », « j'ai 5 sacs »). "mode":"add" quand il en REÇOIT en plus (« j'ai reçu 20 robes », « ajoute 5 sacs au stock »). Le stock baisse ensuite tout seul à chaque commande.
 - {"type":"stock_report"} : état du stock (« mon stock », « qu'est-ce qui va manquer ? », « combien il me reste de robes ? »).
+- {"type":"create_promo","code":"NOEL10","percentOff":10,"amountOff":null,"minTotal":null,"endsOn":"AAAA-MM-JJ" ou null,"maxUses":null,"oncePerCustomer":false} : CODE PROMO que les clients donnent en commandant (boutique ou conversation). Soit "percentOff" (1 à 90), soit "amountOff" (montant en FCFA), jamais les deux. "minTotal" = achat minimum ; "maxUses" = nombre de commandes maximum ; "oncePerCustomer" = une fois par client. Seulement quand le propriétaire parle d'un CODE ; une promo générale sans code est une annonce (add_notice).
+- {"type":"end_promo","code":"NOEL10"} : arrêter un code. {"type":"list_promos"} : voir les codes.
 - {"type":"set_price","productId":"…","price":"15000"} : nouveau prix d'un article (garde la devise si le propriétaire en donne une).
 - {"type":"add_notice","text":"…","endsOn":"AAAA-MM-JJ" ou null} : annonce temporaire que l'agent dira aux clients (promotion, fermeture, nouveauté, retard de livraison…). Rédige "text" comme une information claire pour l'agent, à la 3e personne (« Promotion : -20 % sur tous les articles. »). "endsOn" = dernier jour inclus : « ce weekend » = le dimanche qui vient, « aujourd'hui » = ${context.today}, « demain » = ${addDays(context.today, 1)} ; null si aucune fin n'est dite.
 - {"type":"remove_notice","noticeId":"…"} / {"type":"clear_notices"} / {"type":"list_notices"}.
@@ -227,6 +244,35 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
     }
     case "stock_report":
       return stockReport(organizationId);
+    case "create_promo": {
+      const endsOn = action.endsOn && isValidDay(action.endsOn) ? action.endsOn : null;
+      try {
+        const promo = await createPromoCode(organizationId, {
+          code: action.code,
+          percentOff: action.percentOff || null,
+          amountOff: action.percentOff ? null : action.amountOff || null,
+          minTotal: action.minTotal || null,
+          endsOn,
+          maxUses: action.maxUses || null,
+          oncePerCustomer: action.oncePerCustomer ?? false,
+        }, now);
+        return `🎁 Code créé : ${describePromoForOwner(promo)}.\nVos clients le donnent à l'agent en commandant, ou le saisissent dans votre boutique en ligne : la réduction est calculée toute seule.`;
+      } catch (error) {
+        return `⚠️ ${(error as Error).message}`;
+      }
+    }
+    case "end_promo": {
+      const code = normalizePromoCode(action.code);
+      const promo = code ? await prisma.promoCode.findUnique({ where: { organizationId_code: { organizationId, code } } }) : null;
+      if (!promo) return `❓ Je ne trouve pas le code ${action.code}. Écrivez « mes codes promo » pour les voir.`;
+      await prisma.promoCode.update({ where: { id: promo.id }, data: { active: false } });
+      return `🛑 Code *${promo.code}* arrêté : il n'est plus accepté.`;
+    }
+    case "list_promos": {
+      const promos = (await listPromoCodes(organizationId, now)).filter((promo) => promo.status === "active");
+      if (!promos.length) return "🎁 Aucun code promo en cours. Écrivez par exemple « crée le code NOEL10 à -10 % jusqu'au 31 décembre ».";
+      return `🎁 *Codes promo en cours*\n${promos.slice(0, 10).map((promo) => `• ${describePromoForOwner(promo)}`).join("\n")}`;
+    }
     case "set_price": {
       if (!product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
       const price = normalizePrice(action.price);

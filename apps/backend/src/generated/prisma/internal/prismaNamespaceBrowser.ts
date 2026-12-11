@@ -97,7 +97,8 @@ export const ModelName = {
   CreditCustomer: 'CreditCustomer',
   CreditEntry: 'CreditEntry',
   CreditReminder: 'CreditReminder',
-  CreditSettings: 'CreditSettings'
+  CreditSettings: 'CreditSettings',
+  PromoCode: 'PromoCode'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -457,6 +458,8 @@ export const ShopCartScalarFieldEnum = {
   usedAt: 'usedAt',
   contactJid: 'contactJid',
   orderId: 'orderId',
+  promoCode: 'promoCode',
+  discount: 'discount',
   createdAt: 'createdAt'
 } as const
 
@@ -655,6 +658,8 @@ export const OrderScalarFieldEnum = {
   deliveredAt: 'deliveredAt',
   reviewRequestedAt: 'reviewRequestedAt',
   stockTaken: 'stockTaken',
+  promoCode: 'promoCode',
+  discount: 'discount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -888,6 +893,25 @@ export const CreditSettingsScalarFieldEnum = {
 } as const
 
 export type CreditSettingsScalarFieldEnum = (typeof CreditSettingsScalarFieldEnum)[keyof typeof CreditSettingsScalarFieldEnum]
+
+
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  code: 'code',
+  percentOff: 'percentOff',
+  amountOff: 'amountOff',
+  minTotal: 'minTotal',
+  endsOn: 'endsOn',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  oncePerCustomer: 'oncePerCustomer',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
 
 
 export const SortOrder = {

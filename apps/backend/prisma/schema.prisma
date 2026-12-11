@@ -45,6 +45,7 @@ model Organization {
   voiceNoteUsage           VoiceNoteUsage[]
   shopSettings             ShopSettings?
   shopCarts                ShopCart[]
+  promoCodes               PromoCode[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -513,6 +514,9 @@ model ShopCart {
   usedAt          DateTime? @map("used_at")
   contactJid      String?   @map("contact_jid")
   orderId         String?   @unique @map("order_id")
+  /// Code promo saisi dans la boutique et réduction déjà déduite de `total`.
+  promoCode       String?   @map("promo_code")
+  discount        Int?
   createdAt       DateTime  @default(now()) @map("created_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -804,6 +808,9 @@ model Order {
   reviewRequestedAt DateTime?       @map("review_requested_at")
   /// Quantités retirées du stock à l'enregistrement ([{productId, quantity}]) : remises en stock si la commande est annulée.
   stockTaken      Json?             @map("stock_taken")
+  /// Code promo appliqué (« NOEL10 ») et réduction en FCFA, déjà déduite de `total`. Réduction null : prix inconnus.
+  promoCode       String?           @map("promo_code")
+  discount        Int?
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
@@ -1140,4 +1147,32 @@ model CreditSettings {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@map("credit_settings")
+}
+
+/// Code promo (« NOEL10 » : -10 %) valable dans la boutique en ligne et en conversation avec l'agent.
+model PromoCode {
+  id              String   @id @default(uuid())
+  organizationId  String   @map("organization_id")
+  /// En majuscules, sans espaces (« NOEL10 »).
+  code            String
+  /// Soit un pourcentage (1 à 90), soit un montant fixe en FCFA.
+  percentOff      Int?     @map("percent_off")
+  amountOff       Int?     @map("amount_off")
+  /// Montant minimum de la commande pour en profiter.
+  minTotal        Int?     @map("min_total")
+  /// Dernier jour inclus (AAAA-MM-JJ, heure locale de l'entreprise) ; null : sans fin.
+  endsOn          String?  @map("ends_on")
+  /// Nombre maximum de commandes ; null : illimité.
+  maxUses         Int?     @map("max_uses")
+  usedCount       Int      @default(0) @map("used_count")
+  /// Une seule commande par client.
+  oncePerCustomer Boolean  @default(false) @map("once_per_customer")
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code])
+  @@map("promo_codes")
 }

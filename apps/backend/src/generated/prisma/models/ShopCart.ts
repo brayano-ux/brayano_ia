@@ -28,10 +28,12 @@ export type AggregateShopCart = {
 
 export type ShopCartAvgAggregateOutputType = {
   total: number | null
+  discount: number | null
 }
 
 export type ShopCartSumAggregateOutputType = {
   total: number | null
+  discount: number | null
 }
 
 export type ShopCartMinAggregateOutputType = {
@@ -47,6 +49,8 @@ export type ShopCartMinAggregateOutputType = {
   usedAt: Date | null
   contactJid: string | null
   orderId: string | null
+  promoCode: string | null
+  discount: number | null
   createdAt: Date | null
 }
 
@@ -63,6 +67,8 @@ export type ShopCartMaxAggregateOutputType = {
   usedAt: Date | null
   contactJid: string | null
   orderId: string | null
+  promoCode: string | null
+  discount: number | null
   createdAt: Date | null
 }
 
@@ -80,6 +86,8 @@ export type ShopCartCountAggregateOutputType = {
   usedAt: number
   contactJid: number
   orderId: number
+  promoCode: number
+  discount: number
   createdAt: number
   _all: number
 }
@@ -87,10 +95,12 @@ export type ShopCartCountAggregateOutputType = {
 
 export type ShopCartAvgAggregateInputType = {
   total?: true
+  discount?: true
 }
 
 export type ShopCartSumAggregateInputType = {
   total?: true
+  discount?: true
 }
 
 export type ShopCartMinAggregateInputType = {
@@ -106,6 +116,8 @@ export type ShopCartMinAggregateInputType = {
   usedAt?: true
   contactJid?: true
   orderId?: true
+  promoCode?: true
+  discount?: true
   createdAt?: true
 }
 
@@ -122,6 +134,8 @@ export type ShopCartMaxAggregateInputType = {
   usedAt?: true
   contactJid?: true
   orderId?: true
+  promoCode?: true
+  discount?: true
   createdAt?: true
 }
 
@@ -139,6 +153,8 @@ export type ShopCartCountAggregateInputType = {
   usedAt?: true
   contactJid?: true
   orderId?: true
+  promoCode?: true
+  discount?: true
   createdAt?: true
   _all?: true
 }
@@ -243,6 +259,8 @@ export type ShopCartGroupByOutputType = {
   usedAt: Date | null
   contactJid: string | null
   orderId: string | null
+  promoCode: string | null
+  discount: number | null
   createdAt: Date
   _count: ShopCartCountAggregateOutputType | null
   _avg: ShopCartAvgAggregateOutputType | null
@@ -283,6 +301,8 @@ export type ShopCartWhereInput = {
   usedAt?: Prisma.DateTimeNullableFilter<"ShopCart"> | Date | string | null
   contactJid?: Prisma.StringNullableFilter<"ShopCart"> | string | null
   orderId?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  promoCode?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  discount?: Prisma.IntNullableFilter<"ShopCart"> | number | null
   createdAt?: Prisma.DateTimeFilter<"ShopCart"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }
@@ -301,6 +321,8 @@ export type ShopCartOrderByWithRelationInput = {
   usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   contactJid?: Prisma.SortOrderInput | Prisma.SortOrder
   orderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  promoCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  discount?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
 }
@@ -323,6 +345,8 @@ export type ShopCartWhereUniqueInput = Prisma.AtLeast<{
   expiresAt?: Prisma.DateTimeFilter<"ShopCart"> | Date | string
   usedAt?: Prisma.DateTimeNullableFilter<"ShopCart"> | Date | string | null
   contactJid?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  promoCode?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  discount?: Prisma.IntNullableFilter<"ShopCart"> | number | null
   createdAt?: Prisma.DateTimeFilter<"ShopCart"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }, "id" | "orderId" | "organizationId_ref">
@@ -341,6 +365,8 @@ export type ShopCartOrderByWithAggregationInput = {
   usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   contactJid?: Prisma.SortOrderInput | Prisma.SortOrder
   orderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  promoCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  discount?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ShopCartCountOrderByAggregateInput
   _avg?: Prisma.ShopCartAvgOrderByAggregateInput
@@ -366,6 +392,8 @@ export type ShopCartScalarWhereWithAggregatesInput = {
   usedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShopCart"> | Date | string | null
   contactJid?: Prisma.StringNullableWithAggregatesFilter<"ShopCart"> | string | null
   orderId?: Prisma.StringNullableWithAggregatesFilter<"ShopCart"> | string | null
+  promoCode?: Prisma.StringNullableWithAggregatesFilter<"ShopCart"> | string | null
+  discount?: Prisma.IntNullableWithAggregatesFilter<"ShopCart"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShopCart"> | Date | string
 }
 
@@ -382,6 +410,8 @@ export type ShopCartCreateInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutShopCartsInput
 }
@@ -400,6 +430,8 @@ export type ShopCartUncheckedCreateInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
 }
 
@@ -416,6 +448,8 @@ export type ShopCartUpdateInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutShopCartsNestedInput
 }
@@ -434,6 +468,8 @@ export type ShopCartUncheckedUpdateInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -451,6 +487,8 @@ export type ShopCartCreateManyInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
 }
 
@@ -467,6 +505,8 @@ export type ShopCartUpdateManyMutationInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -484,6 +524,8 @@ export type ShopCartUncheckedUpdateManyInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -516,11 +558,14 @@ export type ShopCartCountOrderByAggregateInput = {
   usedAt?: Prisma.SortOrder
   contactJid?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
+  promoCode?: Prisma.SortOrder
+  discount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type ShopCartAvgOrderByAggregateInput = {
   total?: Prisma.SortOrder
+  discount?: Prisma.SortOrder
 }
 
 export type ShopCartMaxOrderByAggregateInput = {
@@ -536,6 +581,8 @@ export type ShopCartMaxOrderByAggregateInput = {
   usedAt?: Prisma.SortOrder
   contactJid?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
+  promoCode?: Prisma.SortOrder
+  discount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -552,11 +599,14 @@ export type ShopCartMinOrderByAggregateInput = {
   usedAt?: Prisma.SortOrder
   contactJid?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
+  promoCode?: Prisma.SortOrder
+  discount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type ShopCartSumOrderByAggregateInput = {
   total?: Prisma.SortOrder
+  discount?: Prisma.SortOrder
 }
 
 export type ShopCartCreateNestedManyWithoutOrganizationInput = {
@@ -614,6 +664,8 @@ export type ShopCartCreateWithoutOrganizationInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
 }
 
@@ -630,6 +682,8 @@ export type ShopCartUncheckedCreateWithoutOrganizationInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
 }
 
@@ -676,6 +730,8 @@ export type ShopCartScalarWhereInput = {
   usedAt?: Prisma.DateTimeNullableFilter<"ShopCart"> | Date | string | null
   contactJid?: Prisma.StringNullableFilter<"ShopCart"> | string | null
   orderId?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  promoCode?: Prisma.StringNullableFilter<"ShopCart"> | string | null
+  discount?: Prisma.IntNullableFilter<"ShopCart"> | number | null
   createdAt?: Prisma.DateTimeFilter<"ShopCart"> | Date | string
 }
 
@@ -692,6 +748,8 @@ export type ShopCartCreateManyOrganizationInput = {
   usedAt?: Date | string | null
   contactJid?: string | null
   orderId?: string | null
+  promoCode?: string | null
+  discount?: number | null
   createdAt?: Date | string
 }
 
@@ -708,6 +766,8 @@ export type ShopCartUpdateWithoutOrganizationInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -724,6 +784,8 @@ export type ShopCartUncheckedUpdateWithoutOrganizationInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -740,6 +802,8 @@ export type ShopCartUncheckedUpdateManyWithoutOrganizationInput = {
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contactJid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promoCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -759,6 +823,8 @@ export type ShopCartSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   usedAt?: boolean
   contactJid?: boolean
   orderId?: boolean
+  promoCode?: boolean
+  discount?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopCart"]>
@@ -777,6 +843,8 @@ export type ShopCartSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   usedAt?: boolean
   contactJid?: boolean
   orderId?: boolean
+  promoCode?: boolean
+  discount?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopCart"]>
@@ -795,6 +863,8 @@ export type ShopCartSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   usedAt?: boolean
   contactJid?: boolean
   orderId?: boolean
+  promoCode?: boolean
+  discount?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shopCart"]>
@@ -813,10 +883,12 @@ export type ShopCartSelectScalar = {
   usedAt?: boolean
   contactJid?: boolean
   orderId?: boolean
+  promoCode?: boolean
+  discount?: boolean
   createdAt?: boolean
 }
 
-export type ShopCartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "ref" | "viewToken" | "items" | "total" | "customerName" | "deliveryAddress" | "notes" | "expiresAt" | "usedAt" | "contactJid" | "orderId" | "createdAt", ExtArgs["result"]["shopCart"]>
+export type ShopCartOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "ref" | "viewToken" | "items" | "total" | "customerName" | "deliveryAddress" | "notes" | "expiresAt" | "usedAt" | "contactJid" | "orderId" | "promoCode" | "discount" | "createdAt", ExtArgs["result"]["shopCart"]>
 export type ShopCartInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -852,6 +924,11 @@ export type $ShopCartPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     usedAt: Date | null
     contactJid: string | null
     orderId: string | null
+    /**
+     * Code promo saisi dans la boutique et réduction déjà déduite de `total`.
+     */
+    promoCode: string | null
+    discount: number | null
     createdAt: Date
   }, ExtArgs["result"]["shopCart"]>
   composites: {}
@@ -1290,6 +1367,8 @@ export interface ShopCartFieldRefs {
   readonly usedAt: Prisma.FieldRef<"ShopCart", 'DateTime'>
   readonly contactJid: Prisma.FieldRef<"ShopCart", 'String'>
   readonly orderId: Prisma.FieldRef<"ShopCart", 'String'>
+  readonly promoCode: Prisma.FieldRef<"ShopCart", 'String'>
+  readonly discount: Prisma.FieldRef<"ShopCart", 'Int'>
   readonly createdAt: Prisma.FieldRef<"ShopCart", 'DateTime'>
 }
     

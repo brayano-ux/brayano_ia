@@ -130,6 +130,7 @@ function orderMarkup(order) {
         </ul>
         <div class="order-facts">
           <p class="order-fact">${icon("map-pin", "icon-sm")}<span>${escapeHtml(order.deliveryAddress)}</span></p>
+          ${order.promoCode ? `<p class="order-fact">${icon("gift", "icon-sm")}<span>Code <b>${escapeHtml(order.promoCode)}</b>${order.discount !== null && order.discount !== undefined ? ` : -${escapeHtml(formatMoney(order.discount))} (déjà déduit du total)` : " : réduction à appliquer"}</span></p>` : ""}
           ${order.notes ? `<p class="order-fact">${icon("sticky-note", "icon-sm")}<span>${escapeHtml(order.notes)}</span></p>` : ""}
           ${courierMarkup(order)}
           ${order.loyalty && !order.loyalty.available ? loyaltyMarkup(order) : ""}

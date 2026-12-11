@@ -5,6 +5,7 @@ import { NotFoundError, ValidationError } from "../shared/errors.js";
 import { formatWhatsAppNumber, normalizeWhatsAppNumber } from "../shared/phone.js";
 import { REVIEW_REQUEST_LINE } from "../reviews/reviews.service.js";
 import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
+import { consumePromo, releasePromo } from "../promos/promos.service.js";
 import { formatAmount } from "./order-logic.js";
 
 /**
@@ -148,8 +149,14 @@ export async function changeOrderStatus(
     include: { courier: { select: { id: true, name: true, phone: true } } },
   });
   // Annulée : les articles retournent en stock ; réactivée : ils en sortent à nouveau.
-  if (changed && input.status === "CANCELLED") await releaseStockForOrder(organizationId, orderId);
-  if (changed && found.status === "CANCELLED") await takeStockForOrder(organizationId, orderId, order.items);
+  if (changed && input.status === "CANCELLED") {
+    await releaseStockForOrder(organizationId, orderId);
+    await releasePromo(organizationId, found.promoCode);
+  }
+  if (changed && found.status === "CANCELLED") {
+    await takeStockForOrder(organizationId, orderId, order.items);
+    if (found.promoCode) await consumePromo(organizationId, found.promoCode, { enforceLimit: false }).catch(() => false);
+  }
 
   let customerNotified = false;
   // Annulée par le propriétaire (le client qui annule lui-même passe par l'agent, qui lui répond déjà).

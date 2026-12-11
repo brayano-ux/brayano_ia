@@ -281,3 +281,8 @@ export type CreditReminder = Prisma.CreditReminderModel
  * 
  */
 export type CreditSettings = Prisma.CreditSettingsModel
+/**
+ * Model PromoCode
+ * Code promo (« NOEL10 » : -10 %) valable dans la boutique en ligne et en conversation avec l'agent.
+ */
+export type PromoCode = Prisma.PromoCodeModel

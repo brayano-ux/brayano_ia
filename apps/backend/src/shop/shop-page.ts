@@ -41,6 +41,8 @@ export interface ShopPageData {
   phone: string | null;
   /** Avis des clients (moyenne et derniers commentaires), s'il y en a. */
   reviews?: { average: number; count: number; latest: Array<{ name: string; rating: number; comment: string | null }> } | null;
+  /** Au moins un code promo en cours : le champ « Code promo » apparaît dans le formulaire. */
+  promoEnabled?: boolean;
 }
 
 function starsText(rating: number): string {
@@ -107,7 +109,7 @@ input:focus,textarea:focus{outline:none;border-color:#128c7e;box-shadow:0 0 0 3p
 .bar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}.summary{font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:700;background:#25d366;color:#06301a;text-decoration:none;cursor:pointer}
 .btn[disabled]{opacity:.55}.error{color:#b42318;font-weight:600;margin:0}.empty{padding:32px 16px;text-align:center}
-.lines{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}.ref{font-family:ui-monospace,monospace;font-weight:700;font-size:18px}
+.lines{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}.promo{color:#128c7e;font-weight:600;margin:0 0 6px}.ref{font-family:ui-monospace,monospace;font-weight:700;font-size:18px}
 footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px 16px 140px}
 .reviews{padding:16px 16px 0}.reviews .score{margin:12px 0 0;font-size:15px}.stars{color:#f5a524;letter-spacing:1px}
 .reviews ul{list-style:none;padding:0;margin:10px 0 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -151,7 +153,7 @@ var form=document.getElementById('order');var err=document.getElementById('error
 document.getElementById('go').addEventListener('click',function(){form.scrollIntoView({behavior:'smooth'});var f=form.querySelector('input');if(f)f.focus({preventScroll:true});});
 form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var items=Object.keys(q).filter(function(k){return q[k]>0;}).map(function(k){return{productId:k,quantity:q[k]};});
 if(!items.length){err.textContent='Choisissez au moins un article (appuyez sur +).';return;}busy=true;btn.disabled=true;err.textContent='';
-var base=location.pathname.replace(/\\/$/,'');var data={items:items,name:form.name.value,address:form.address.value,notes:form.notes.value,website:form.website.value};
+var base=location.pathname.replace(/\\/$/,'');var data={items:items,name:form.name.value,address:form.address.value,notes:form.notes.value,promo:form.promo?form.promo.value:'',website:form.website.value};
 fetch(base+'/panier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b};});})
 .then(function(res){if(res.ok&&res.b.ref){location.assign(base+'/panier/'+encodeURIComponent(res.b.ref)+'?k='+encodeURIComponent(res.b.token));return;}throw new Error(res.b.message||'Panier non créé. Réessayez.');})
 .catch(function(x){err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:'Connexion impossible. Vérifiez votre réseau et réessayez.';busy=false;btn.disabled=false;});});refresh();})();`;
@@ -194,6 +196,7 @@ ${data.deliveryInfo ? `<p class="muted">🚚 ${escapeHtml(data.deliveryInfo)}</p
   <label>Votre nom<input name="name" autocomplete="name" maxlength="80" required></label>
   <label>Quartier ou adresse de livraison<input name="address" autocomplete="street-address" maxlength="200" required placeholder="Ex. Akwa, près de la pharmacie"></label>
   <label><span>Précision <span class="muted">(facultatif)</span></span><textarea name="notes" rows="2" maxlength="300" placeholder="Taille, couleur, heure de passage…"></textarea></label>
+  ${data.promoEnabled ? '<label><span>Code promo <span class="muted">(facultatif)</span></span><input name="promo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. NOEL10"></label>' : ""}
   <div class="trap" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="error" id="error" role="alert"></p>
   <button class="btn" id="submit" type="submit">Commander sur WhatsApp</button>
@@ -211,6 +214,8 @@ export function renderCartPage(input: {
   ref: string;
   items: OrderLine[];
   total: number | null;
+  promoCode?: string | null;
+  discount?: number | null;
   deliveryAddress: string;
   whatsappLink: string | null;
   used: boolean;
@@ -230,6 +235,7 @@ export function renderCartPage(input: {
     nonce,
     body: `<header><div class="wrap"><h1>Votre panier est prêt</h1><p class="muted">${escapeHtml(input.shopName)}</p></div></header>
 <main class="wrap"><section class="panel"><ul class="lines">${lines}</ul>
+${input.promoCode ? `<p class="promo">🎁 Code ${escapeHtml(input.promoCode)}${input.discount != null ? ` : -${escapeHtml(formatAmount(input.discount))}` : " : réduction appliquée par la boutique"}</p>` : ""}
 ${input.total !== null ? `<strong>Total : ${escapeHtml(formatAmount(input.total))}</strong>` : '<strong>Total à confirmer par la boutique</strong>'}
 <p class="muted">📍 ${escapeHtml(input.deliveryAddress)}</p>${action}
 <p><a href="${escapeHtml(input.shopUrl)}">← Retour à la boutique</a></p></section></main>`,

@@ -20,6 +20,8 @@ const orderCreateSchema = z.object({
   phone: z.string().trim().max(40).optional(),
   address: z.string().trim().max(400).optional(),
   notes: z.string().trim().max(500).optional(),
+  /** Code promo donné par le client, tel quel : le serveur le vérifie et calcule la réduction. */
+  promoCode: z.string().trim().max(40).optional(),
 });
 
 /** Annulation de la dernière commande du client : le serveur retrouve la commande lui-même. */
@@ -67,6 +69,8 @@ export type OrderDecision =
       address: string;
       phone: string | null;
       notes: string | null;
+      /** Code promo appliqué (total déjà réduit). */
+      promo?: { code: string; discount: number | null } | undefined;
     }
   | { kind: "missing"; fields: Array<"address" | "customerName"> }
   | { kind: "unknown_product" }
@@ -193,7 +197,7 @@ export function describeOrderOutcome(
       return {
         appendToReply: `✅ Commande enregistrée / Order recorded :\n${decision.items
           .map((line) => `• ${line.quantity} × ${line.name}`)
-          .join("\n")}${decision.total !== null ? `\nTotal : ${formatAmount(decision.total)}` : ""}\n📍 ${decision.address}`,
+          .join("\n")}${decision.promo ? `\n🎁 Code ${decision.promo.code} : ${decision.promo.discount !== null ? `-${formatAmount(decision.promo.discount)}` : "réduction appliquée par la boutique"}` : ""}${decision.total !== null ? `\nTotal : ${formatAmount(decision.total)}` : ""}\n📍 ${decision.address}`,
         replaceReply: null,
       };
     case "already_created":

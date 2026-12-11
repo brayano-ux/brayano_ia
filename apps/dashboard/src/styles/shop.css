@@ -20,3 +20,24 @@
 .review-comment { margin-top: 4px !important; color: var(--muted); }
 .referral-card { display: grid; gap: 14px; }
 .referral-card .setting-title { font-size: 1rem; margin: 0; }
+
+/* Codes promo */
+.promo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.promo-head .btn { flex: none; }
+.promo-form { display: grid; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); }
+.promo-value { display: flex; gap: var(--space-2); }
+.promo-value input { flex: 1; min-width: 0; }
+.promo-value select { flex: none; width: auto; }
+.promo-once { align-self: end; }
+.promo-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.promo-item { display: flex; align-items: center; gap: var(--space-3); padding: 12px 0; border-top: 1px solid var(--border-soft); }
+.promo-item:first-child { border-top: 0; }
+.promo-item.is-off { opacity: .6; }
+.promo-code { font-family: var(--font-mono, ui-monospace, monospace); font-weight: 700; letter-spacing: .02em; }
+.promo-meta { margin: 2px 0 0; color: var(--text-3); font-size: var(--text-sm); }
+.promo-actions { display: flex; gap: 4px; flex: none; }
+@media (max-width: 560px) {
+  .promo-head { flex-direction: column; }
+  .promo-item { flex-wrap: wrap; }
+  .promo-actions { width: 100%; justify-content: flex-end; }
+}
