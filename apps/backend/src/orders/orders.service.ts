@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { prisma } from "../database/client.js";
+import { notifyOwner } from "../owner-control/owner-alerts.js";
 import { NotFoundError } from "../shared/errors.js";
 import { loyaltyStatuses } from "../loyalty/loyalty.service.js";
 import { changeOrderStatus, type OrderStatusValue } from "./delivery.service.js";
 import { setPaymentCheckPending } from "../conversations/conversations.service.js";
 import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
-import { customerLabel, notifyOrganizationPush } from "../notifications/push.service.js";
+import { customerLabel } from "../notifications/push.service.js";
 import {
   decideOrder,
   decideOrderCancellation,
@@ -294,7 +295,7 @@ export function notifyNewOrder(organizationId: string, order: {
     }),
   );
   const orderTotal = order.total !== null ? ` · ${formatAmount(order.total)}` : "";
-  void notifyOrganizationPush(organizationId, {
+  notifyOwner(organizationId, {
     category: "orders",
     title: `🛍️ Nouvelle commande${order.origin ? ` ${order.origin}` : ""} de ${customerLabel(order.customerName, order.phone)}`,
     body: `${order.items.map((item) => `${item.quantity} × ${item.name}`).join(", ")}${orderTotal}. À confirmer.`,
@@ -334,7 +335,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
       }),
     );
     const who = customerLabel(context.contactName, context.contactPhone);
-    void notifyOrganizationPush(context.organizationId, {
+    notifyOwner(context.organizationId, {
       category: "orders",
       title: decision.kind === "cancel" ? `❌ Commande annulée par ${who}` : `⚠️ ${who} veut annuler sa commande`,
       body: decision.kind === "cancel"

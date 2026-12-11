@@ -47,6 +47,16 @@ async function findOrCreateConversation(organizationId: string, contactId: strin
 }
 
 /**
+ * Conversation d'un client dont le propriétaire a donné le numéro (rendez-vous pris pour lui) : créée s'il n'a encore
+ * jamais écrit, pour qu'il puisse recevoir la confirmation et les rappels là où il répondra.
+ */
+export async function ensureConversationForJid(organizationId: string, whatsappJid: string) {
+  const contact = await findOrCreateContact(organizationId, whatsappJid);
+  const conversation = await findOrCreateConversation(organizationId, contact.id);
+  return { contactId: contact.id, conversationId: conversation.id };
+}
+
+/**
  * Point d'entrée appelé par whatsapp.registry.ts quand un message texte arrive.
  * Ce module ne connaît rien de Baileys — uniquement des données déjà normalisées.
  */

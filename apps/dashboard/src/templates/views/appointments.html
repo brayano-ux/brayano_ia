@@ -40,9 +40,17 @@
           <span class="icon-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span>
           <div class="setting-text">
             <p class="setting-title">Rappel au client la veille</p>
-            <p class="setting-desc">Le client reçoit un message WhatsApp la veille de son rendez-vous. S’il ne peut pas venir, il répond et l’agent déplace ou annule. Moins d’oublis, moins de places vides.</p>
+            <p class="setting-desc">Le client reçoit un message WhatsApp la veille. Il répond <b>OUI</b> pour confirmer ou <b>ANNULER</b> pour libérer le créneau (vous êtes prévenu). Moins d’oublis, moins de places vides.</p>
           </div>
           <label class="switch"><input id="agenda-reminders" type="checkbox" aria-label="Rappel au client la veille" /><span class="switch-track" aria-hidden="true"></span></label>
+        </div>
+        <div class="setting-row">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span>
+          <div class="setting-text">
+            <p class="setting-title">Petit rappel 2 h avant</p>
+            <p class="setting-desc">Le jour même, environ deux heures avant : « à tout à l’heure ». Pas envoyé si le rendez-vous vient d’être pris.</p>
+          </div>
+          <label class="switch"><input id="agenda-same-day" type="checkbox" aria-label="Petit rappel 2 h avant" /><span class="switch-track" aria-hidden="true"></span></label>
         </div>
       </section>
 
@@ -107,7 +115,7 @@
         </div>
         <label class="field"><span class="field-label">Nom du client <span class="optional">facultatif</span></span><input id="appt-name" type="text" maxlength="160" placeholder="Ex. Nadège Mballa" /></label>
         <label class="field"><span class="field-label">Téléphone <span class="optional">facultatif</span></span><input id="appt-phone" type="tel" maxlength="40" placeholder="Ex. 677 88 90 23" /></label>
-        <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Le créneau doit être libre et dans vos horaires. L’agent ne le proposera plus à un autre client.</span></p>
+        <p class="tip"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Le créneau doit être libre et dans vos horaires. Avec son numéro, le client reçoit la confirmation sur WhatsApp, puis les rappels.</span></p>
       </div>
       <footer class="drawer-footer">
         <button type="button" class="btn btn-secondary" data-drawer-close>Annuler</button>

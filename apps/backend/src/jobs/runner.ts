@@ -6,6 +6,7 @@ import { cleanupShopCarts } from "../shop/cart.service.js";
 import { checkExpiringSubscriptions } from "../billing/subscription.service.js";
 import { runFollowUps } from "./follow-ups.js";
 import { runDailyReports } from "../owner-control/daily-report.job.js";
+import { runMorningDigests } from "../owner-control/morning-digest.job.js";
 import { runCreditReminders } from "../credits/credit-reminders.job.js";
 import { runWinbacks } from "../loyalty/winback.job.js";
 import { runAppointmentReminders } from "../appointments/appointment-reminders.job.js";
@@ -61,6 +62,12 @@ async function tick() {
       return 0;
     });
     if (reports) console.log(`📊 Bilan du soir envoyé pour ${reports} entreprise(s).`);
+
+    const digests = await runMorningDigests(whatsappBroadcastDeps).catch((error) => {
+      console.error("❌ Résumés du matin impossibles :", error);
+      return 0;
+    });
+    if (digests) console.log(`☀️ Résumé du matin envoyé pour ${digests} entreprise(s).`);
 
     if (Date.now() - lastCleanupAt > DAY_MS) {
       lastCleanupAt = Date.now();

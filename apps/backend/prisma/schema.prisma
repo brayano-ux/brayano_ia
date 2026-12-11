@@ -707,6 +707,8 @@ model AppointmentSettings {
   closedDates      Json?    @map("closed_dates")
   serviceLabel     String?  @map("service_label")
   remindersEnabled Boolean  @default(true) @map("reminders_enabled")
+  /// Second petit rappel le jour même, environ 2 h avant.
+  sameDayReminder  Boolean  @default(true) @map("same_day_reminder")
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 
@@ -729,6 +731,10 @@ model Appointment {
   status         AppointmentStatus @default(BOOKED)
   source         AppointmentSource @default(AI)
   reminderSentAt DateTime?         @map("reminder_sent_at")
+  /// Rappel du jour même (environ 2 h avant).
+  sameDayReminderSentAt DateTime?  @map("same_day_reminder_sent_at")
+  /// Le client a répondu « OUI » au rappel.
+  confirmedAt    DateTime?         @map("confirmed_at")
   createdAt      DateTime          @default(now()) @map("created_at")
   updatedAt      DateTime          @updatedAt @map("updated_at")
 
@@ -1009,6 +1015,12 @@ model OwnerControlSettings {
   dailyReportLastDay String?  @map("daily_report_last_day")
   /// Questions sans réponse du dernier bilan, numérotées : « 2 : la livraison coûte 1 000 F » y répond.
   lastReportQuestions Json?   @map("last_report_questions")
+  /// Alertes WhatsApp au propriétaire : nouvelle commande, rendez-vous, client qui attend…
+  ownerAlertsEnabled Boolean  @default(true) @map("owner_alerts_enabled")
+  /// Résumé du matin : rendez-vous du jour, commandes à livrer, clients qui attendent.
+  morningDigestEnabled Boolean @default(true) @map("morning_digest_enabled")
+  morningDigestHour  Int      @default(7) @map("morning_digest_hour")
+  morningDigestLastDay String? @map("morning_digest_last_day")
   updatedAt          DateTime @updatedAt @map("updated_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)

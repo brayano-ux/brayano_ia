@@ -73,6 +73,7 @@ function renderClosedDates() {
 function fillSettingsForm() {
   $("#agenda-enabled").checked = Boolean(settings.enabled);
   $("#agenda-reminders").checked = settings.remindersEnabled !== false;
+  $("#agenda-same-day").checked = settings.sameDayReminder !== false;
   $("#agenda-service").value = settings.serviceLabel || "";
   $("#agenda-slot").value = settings.slotMinutes;
   $("#agenda-buffer").value = settings.bufferMinutes;
@@ -89,7 +90,7 @@ function fillSettingsForm() {
 
 function agendaSnapshot() {
   return JSON.stringify([
-    $("#agenda-enabled").checked, $("#agenda-reminders").checked, $("#agenda-service").value, $("#agenda-slot").value, $("#agenda-buffer").value,
+    $("#agenda-enabled").checked, $("#agenda-reminders").checked, $("#agenda-same-day").checked, $("#agenda-service").value, $("#agenda-slot").value, $("#agenda-buffer").value,
     $("#agenda-capacity").value, $("#agenda-notice").value, $("#agenda-horizon").value, $("#agenda-timezone").value,
     readWorkingHours(), closedDates,
   ]);
@@ -134,6 +135,7 @@ async function saveSettings(event) {
       body: JSON.stringify({
         enabled: $("#agenda-enabled").checked,
         remindersEnabled: $("#agenda-reminders").checked,
+        sameDayReminder: $("#agenda-same-day").checked,
         serviceLabel: $("#agenda-service").value.trim() || null,
         slotMinutes: Number($("#agenda-slot").value),
         bufferMinutes: Number($("#agenda-buffer").value),
@@ -187,7 +189,9 @@ function appointmentMarkup(appointment) {
         <small class="truncate">${escapeHtml(meta)}</small>
         <span class="appointment-source">${icon(appointment.source === "AI" ? "sparkles" : "user", "icon-xs")}${appointment.source === "AI" ? "Pris par l’agent" : "Ajouté à la main"}</span>
       </div>
-      <span class="badge ${APPOINTMENT_STATUS_TONES[appointment.status] || "neutral"} appointment-status">${escapeHtml(APPOINTMENT_STATUS_LABELS[appointment.status] || appointment.status)}</span>
+      ${appointment.status === "BOOKED" && appointment.confirmedAt
+        ? `<span class="badge success appointment-status" title="Le client a répondu OUI au rappel">${icon("check", "icon-xs")}Confirmé par le client</span>`
+        : `<span class="badge ${APPOINTMENT_STATUS_TONES[appointment.status] || "neutral"} appointment-status">${escapeHtml(APPOINTMENT_STATUS_LABELS[appointment.status] || appointment.status)}</span>`}
       ${appointment.status === "BOOKED" ? `
         <div class="appointment-actions">
           <button type="button" class="btn btn-sm btn-secondary" data-appt="${escapeHtml(appointment.id)}" data-status="DONE">${icon("check")}Terminé</button>
@@ -236,12 +240,13 @@ function renderAppointments() {
 
 async function changeStatus(id, status) {
   if (status === "CANCELLED") {
-    const confirmed = await confirmDialog({ title: "Annuler ce rendez-vous ?", message: "Le créneau redeviendra libre et l'agent pourra le proposer à un autre client. Pensez à prévenir la personne concernée.", confirmLabel: "Annuler le rendez-vous", cancelLabel: "Garder le rendez-vous", tone: "danger" });
+    const confirmed = await confirmDialog({ title: "Annuler ce rendez-vous ?", message: "Le créneau redeviendra libre et l'agent pourra le proposer à un autre client. Si le client est joignable sur WhatsApp, il reçoit un message d'annulation.", confirmLabel: "Annuler le rendez-vous", cancelLabel: "Garder le rendez-vous", tone: "danger" });
     if (!confirmed) return;
   }
   try {
-    await api(`${base()}/${id}`, { method: "PUT", body: JSON.stringify({ status }) });
-    showToast(status === "DONE" ? "Rendez-vous marqué comme terminé." : status === "NO_SHOW" ? "Client noté absent." : "Rendez-vous annulé.", "success");
+    const result = await api(`${base()}/${id}`, { method: "PUT", body: JSON.stringify({ status }) });
+    const done = status === "DONE" ? "Rendez-vous marqué comme terminé." : status === "NO_SHOW" ? "Client noté absent." : "Rendez-vous annulé.";
+    showToast(result?.appointment?.customerNotified ? `${done} Le client a été prévenu sur WhatsApp.` : status === "CANCELLED" ? `${done} Pensez à prévenir le client.` : done, "success");
     await loadAppointments();
   } catch (error) {
     showToast(error.message || "Mise à jour impossible.", "error");
@@ -260,7 +265,7 @@ async function addManual(event) {
   button.disabled = true;
   button.classList.add("is-loading");
   try {
-    await api(base(), {
+    const result = await api(base(), {
       method: "POST",
       body: JSON.stringify({
         date: $("#appt-date").value,
@@ -273,7 +278,7 @@ async function addManual(event) {
     await closeDrawer($("#appointment-drawer"), { force: true });
     setTab("agenda");
     await loadAppointments();
-    showToast("Rendez-vous enregistré.", "success");
+    showToast(result?.appointment?.customerNotified ? "Rendez-vous enregistré. Le client a reçu la confirmation sur WhatsApp." : "Rendez-vous enregistré.", "success");
   } catch (error) {
     showToast(error.message || "Impossible d’enregistrer le rendez-vous.", "error");
   } finally {

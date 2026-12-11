@@ -94,7 +94,7 @@ describe.skipIf(!integrationEnabled)("API complète (HTTP, base réelle)", () =>
       expect((await app.inject({ method: "POST", url: `${base}/managers`, headers: authed(token), payload: { whatsappNumber: "abc" } })).statusCode).toBe(400);
 
       const settings = await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { selfChatEnabled: true, dailyReportHour: 21 } });
-      expect(settings.json().settings).toEqual({ selfChatEnabled: true, dailyReportEnabled: true, dailyReportHour: 21 });
+      expect(settings.json().settings).toEqual({ selfChatEnabled: true, dailyReportEnabled: true, dailyReportHour: 21, ownerAlertsEnabled: true, morningDigestEnabled: true, morningDigestHour: 7 });
       expect((await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { dailyReportHour: 3 } })).statusCode).toBe(400);
       expect((await app.inject({ method: "PUT", url: `${base}/settings`, headers: authed(token), payload: { autre: true } })).statusCode).toBe(400);
 

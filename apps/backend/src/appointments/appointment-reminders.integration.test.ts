@@ -2,6 +2,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { AIProvider } from "../ai/ai.types.js";
 import { setBillingEnforcedForTests } from "../billing/subscription.service.js";
 import { prisma } from "../database/client.js";
+import { setWhatsAppSenderForTests } from "../notifications/customer-message.js";
 import { answerOwnerMessage, resetOwnerCommandStateForTests, setOwnerCommandProvidersForTests } from "../owner-control/commands.js";
 import { createTestOrganization, disconnectTestDatabase, integrationEnabled, resetDatabase } from "../test-support/integration.js";
 import { buildAppointmentReminderText, isReminderDue, runAppointmentReminders } from "./appointment-reminders.job.js";
@@ -35,7 +36,8 @@ describe("rappel de rendez-vous : règles", () => {
     expect(text).toContain("Salon Belle");
     expect(text).toContain("(tresses)");
     expect(text).toContain("10:00");
-    expect(text).toContain("répondez simplement");
+    expect(text).toContain("Répondez *OUI*");
+    expect(text).toContain("*ANNULER*");
   });
 });
 
@@ -57,7 +59,15 @@ describe.skipIf(!integrationEnabled)("rendez-vous : rappels et commandes WhatsAp
     resetOwnerCommandStateForTests();
     setBillingEnforcedForTests(false);
   });
-  afterEach(() => setOwnerCommandProvidersForTests(null));
+  const toClient: string[] = [];
+  beforeEach(() => {
+    toClient.length = 0;
+    setWhatsAppSenderForTests({ isConnected: () => true, send: async (_org, _jid, text) => { toClient.push(text); } });
+  });
+  afterEach(() => {
+    setOwnerCommandProvidersForTests(null);
+    setWhatsAppSenderForTests(null);
+  });
   afterAll(async () => { await disconnectTestDatabase(); });
 
   async function setup(options: { enabled?: boolean } = {}) {
@@ -145,13 +155,15 @@ describe.skipIf(!integrationEnabled)("rendez-vous : rappels et commandes WhatsAp
 
   const ask = (organizationId: string, text: string) => answerOwnerMessage(organizationId, OWNER_JID, text, NOW, OWNER_JID);
 
-  it("« mets Awa demain à 10 h » : rendez-vous noté et relié à sa conversation (rappel la veille)", async () => {
+  it("« mets Awa demain à 10 h » : rendez-vous noté, relié à sa conversation, et Awa est prévenue", async () => {
     const { organization, conversation } = await setup();
     scriptInterpreter([{ actions: [{ type: "book_appointment", customer: "Awa", date: "2026-12-11", time: "10:00", phone: "690112233", service: null }], message: null }]);
 
     const answer = await ask(organization.id, "mets Awa 690112233 demain à 10h");
     expect(answer).toContain("Rendez-vous noté");
-    expect(answer).toContain("rappel la veille");
+    expect(answer).toContain("prévenu sur WhatsApp");
+    expect(toClient.at(-1)).toContain("est noté");
+    expect(toClient.at(-1)).toContain("rappel la veille");
     const created = await prisma.appointment.findFirstOrThrow({ where: { organizationId: organization.id } });
     expect(created.startsAt.toISOString()).toBe("2026-12-11T09:00:00.000Z");
     expect(created.conversationId).toBe(conversation.id);
@@ -182,13 +194,16 @@ describe.skipIf(!integrationEnabled)("rendez-vous : rappels et commandes WhatsAp
     expect(list).toContain("10:00 — *Awa* (tresses)");
 
     scriptInterpreter([{ actions: [{ type: "move_appointment", customer: "awa", fromDate: null, date: "2026-12-11", time: "11:00" }], message: null }]);
-    expect(await ask(organization.id, "déplace Awa à 11h")).toContain("déplacé");
+    expect(await ask(organization.id, "déplace Awa à 11h")).toContain("Le client a été prévenu");
+    expect(toClient.at(-1)).toContain("déplacé");
+    expect(toClient.at(-1)).toContain("11:00");
     const moved = await prisma.appointment.findUniqueOrThrow({ where: { id: appointment.id } });
     expect(moved.startsAt.toISOString()).toBe("2026-12-11T10:00:00.000Z");
     expect(moved.reminderSentAt).toBeNull();
 
     scriptInterpreter([{ actions: [{ type: "cancel_appointment", customer: "Awa", date: null }], message: null }]);
     expect(await ask(organization.id, "annule le rdv de Awa")).toContain("annulé");
+    expect(toClient.at(-1)).toContain("est annulé");
     expect((await prisma.appointment.findUniqueOrThrow({ where: { id: appointment.id } })).status).toBe("CANCELLED");
 
     scriptInterpreter([{ actions: [{ type: "cancel_appointment", customer: "Awa", date: null }], message: null }]);

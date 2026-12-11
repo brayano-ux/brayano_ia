@@ -38,6 +38,8 @@ export type AppointmentMinAggregateOutputType = {
   status: $Enums.AppointmentStatus | null
   source: $Enums.AppointmentSource | null
   reminderSentAt: Date | null
+  sameDayReminderSentAt: Date | null
+  confirmedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,8 @@ export type AppointmentMaxAggregateOutputType = {
   status: $Enums.AppointmentStatus | null
   source: $Enums.AppointmentSource | null
   reminderSentAt: Date | null
+  sameDayReminderSentAt: Date | null
+  confirmedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +78,8 @@ export type AppointmentCountAggregateOutputType = {
   status: number
   source: number
   reminderSentAt: number
+  sameDayReminderSentAt: number
+  confirmedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -94,6 +100,8 @@ export type AppointmentMinAggregateInputType = {
   status?: true
   source?: true
   reminderSentAt?: true
+  sameDayReminderSentAt?: true
+  confirmedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +120,8 @@ export type AppointmentMaxAggregateInputType = {
   status?: true
   source?: true
   reminderSentAt?: true
+  sameDayReminderSentAt?: true
+  confirmedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +140,8 @@ export type AppointmentCountAggregateInputType = {
   status?: true
   source?: true
   reminderSentAt?: true
+  sameDayReminderSentAt?: true
+  confirmedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -221,6 +233,8 @@ export type AppointmentGroupByOutputType = {
   status: $Enums.AppointmentStatus
   source: $Enums.AppointmentSource
   reminderSentAt: Date | null
+  sameDayReminderSentAt: Date | null
+  confirmedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: AppointmentCountAggregateOutputType | null
@@ -260,6 +274,8 @@ export type AppointmentWhereInput = {
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFilter<"Appointment"> | $Enums.AppointmentSource
   reminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  sameDayReminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  confirmedAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -279,6 +295,8 @@ export type AppointmentOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   source?: Prisma.SortOrder
   reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sameDayReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -301,6 +319,8 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFilter<"Appointment"> | $Enums.AppointmentSource
   reminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  sameDayReminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  confirmedAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -320,6 +340,8 @@ export type AppointmentOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   source?: Prisma.SortOrder
   reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sameDayReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AppointmentCountOrderByAggregateInput
@@ -344,6 +366,8 @@ export type AppointmentScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumAppointmentStatusWithAggregatesFilter<"Appointment"> | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceWithAggregatesFilter<"Appointment"> | $Enums.AppointmentSource
   reminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
+  sameDayReminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
+  confirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Appointment"> | Date | string
 }
@@ -361,6 +385,8 @@ export type AppointmentCreateInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentsInput
@@ -380,6 +406,8 @@ export type AppointmentUncheckedCreateInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -397,6 +425,8 @@ export type AppointmentUpdateInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput
@@ -416,6 +446,8 @@ export type AppointmentUncheckedUpdateInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -434,6 +466,8 @@ export type AppointmentCreateManyInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -451,6 +485,8 @@ export type AppointmentUpdateManyMutationInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -469,6 +505,8 @@ export type AppointmentUncheckedUpdateManyInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -497,6 +535,8 @@ export type AppointmentCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   source?: Prisma.SortOrder
   reminderSentAt?: Prisma.SortOrder
+  sameDayReminderSentAt?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -515,6 +555,8 @@ export type AppointmentMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   source?: Prisma.SortOrder
   reminderSentAt?: Prisma.SortOrder
+  sameDayReminderSentAt?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -533,6 +575,8 @@ export type AppointmentMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   source?: Prisma.SortOrder
   reminderSentAt?: Prisma.SortOrder
+  sameDayReminderSentAt?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -600,6 +644,8 @@ export type AppointmentCreateWithoutOrganizationInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -617,6 +663,8 @@ export type AppointmentUncheckedCreateWithoutOrganizationInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -664,6 +712,8 @@ export type AppointmentScalarWhereInput = {
   status?: Prisma.EnumAppointmentStatusFilter<"Appointment"> | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFilter<"Appointment"> | $Enums.AppointmentSource
   reminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  sameDayReminderSentAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
+  confirmedAt?: Prisma.DateTimeNullableFilter<"Appointment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
 }
@@ -681,6 +731,8 @@ export type AppointmentCreateManyOrganizationInput = {
   status?: $Enums.AppointmentStatus
   source?: $Enums.AppointmentSource
   reminderSentAt?: Date | string | null
+  sameDayReminderSentAt?: Date | string | null
+  confirmedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -698,6 +750,8 @@ export type AppointmentUpdateWithoutOrganizationInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -715,6 +769,8 @@ export type AppointmentUncheckedUpdateWithoutOrganizationInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -732,6 +788,8 @@ export type AppointmentUncheckedUpdateManyWithoutOrganizationInput = {
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
   source?: Prisma.EnumAppointmentSourceFieldUpdateOperationsInput | $Enums.AppointmentSource
   reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sameDayReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -752,6 +810,8 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   status?: boolean
   source?: boolean
   reminderSentAt?: boolean
+  sameDayReminderSentAt?: boolean
+  confirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -771,6 +831,8 @@ export type AppointmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   source?: boolean
   reminderSentAt?: boolean
+  sameDayReminderSentAt?: boolean
+  confirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -790,6 +852,8 @@ export type AppointmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   source?: boolean
   reminderSentAt?: boolean
+  sameDayReminderSentAt?: boolean
+  confirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -809,11 +873,13 @@ export type AppointmentSelectScalar = {
   status?: boolean
   source?: boolean
   reminderSentAt?: boolean
+  sameDayReminderSentAt?: boolean
+  confirmedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactName" | "contactPhone" | "contactJid" | "service" | "notes" | "startsAt" | "endsAt" | "status" | "source" | "reminderSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
+export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactName" | "contactPhone" | "contactJid" | "service" | "notes" | "startsAt" | "endsAt" | "status" | "source" | "reminderSentAt" | "sameDayReminderSentAt" | "confirmedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["appointment"]>
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -843,6 +909,14 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     status: $Enums.AppointmentStatus
     source: $Enums.AppointmentSource
     reminderSentAt: Date | null
+    /**
+     * Rappel du jour même (environ 2 h avant).
+     */
+    sameDayReminderSentAt: Date | null
+    /**
+     * Le client a répondu « OUI » au rappel.
+     */
+    confirmedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["appointment"]>
@@ -1282,6 +1356,8 @@ export interface AppointmentFieldRefs {
   readonly status: Prisma.FieldRef<"Appointment", 'AppointmentStatus'>
   readonly source: Prisma.FieldRef<"Appointment", 'AppointmentSource'>
   readonly reminderSentAt: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly sameDayReminderSentAt: Prisma.FieldRef<"Appointment", 'DateTime'>
+  readonly confirmedAt: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Appointment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Appointment", 'DateTime'>
 }

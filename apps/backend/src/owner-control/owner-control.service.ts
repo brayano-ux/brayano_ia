@@ -12,6 +12,7 @@ import { formatWhatsAppNumber, normalizeWhatsAppNumber, sameWhatsAppNumber } fro
 
 export const MAX_MANAGER_NUMBERS = 5;
 export const REPORT_HOURS = { min: 6, max: 23 } as const;
+export const MORNING_HOURS = { min: 5, max: 12 } as const;
 
 export interface ManagerNumberView {
   id: string;
@@ -73,13 +74,26 @@ export async function getOwnerControlSettings(organizationId: string) {
     dailyReportEnabled: row?.dailyReportEnabled ?? true,
     dailyReportHour: row?.dailyReportHour ?? 20,
     dailyReportLastDay: row?.dailyReportLastDay ?? null,
+    ownerAlertsEnabled: row?.ownerAlertsEnabled ?? true,
+    morningDigestEnabled: row?.morningDigestEnabled ?? true,
+    morningDigestHour: row?.morningDigestHour ?? 7,
   };
 }
 
 export async function updateOwnerControlSettings(
   organizationId: string,
-  changes: { selfChatEnabled?: boolean | undefined; dailyReportEnabled?: boolean | undefined; dailyReportHour?: number | undefined },
+  changes: {
+    selfChatEnabled?: boolean | undefined;
+    dailyReportEnabled?: boolean | undefined;
+    dailyReportHour?: number | undefined;
+    ownerAlertsEnabled?: boolean | undefined;
+    morningDigestEnabled?: boolean | undefined;
+    morningDigestHour?: number | undefined;
+  },
 ) {
+  if (changes.morningDigestHour !== undefined && (!Number.isInteger(changes.morningDigestHour) || changes.morningDigestHour < MORNING_HOURS.min || changes.morningDigestHour > MORNING_HOURS.max)) {
+    throw new ValidationError(`Choisissez une heure entre ${MORNING_HOURS.min} h et ${MORNING_HOURS.max} h.`);
+  }
   if (changes.dailyReportHour !== undefined && (!Number.isInteger(changes.dailyReportHour) || changes.dailyReportHour < REPORT_HOURS.min || changes.dailyReportHour > REPORT_HOURS.max)) {
     throw new ValidationError(`Choisissez une heure entre ${REPORT_HOURS.min} h et ${REPORT_HOURS.max} h.`);
   }
@@ -87,6 +101,9 @@ export async function updateOwnerControlSettings(
     ...(changes.selfChatEnabled !== undefined ? { selfChatEnabled: changes.selfChatEnabled } : {}),
     ...(changes.dailyReportEnabled !== undefined ? { dailyReportEnabled: changes.dailyReportEnabled } : {}),
     ...(changes.dailyReportHour !== undefined ? { dailyReportHour: changes.dailyReportHour } : {}),
+    ...(changes.ownerAlertsEnabled !== undefined ? { ownerAlertsEnabled: changes.ownerAlertsEnabled } : {}),
+    ...(changes.morningDigestEnabled !== undefined ? { morningDigestEnabled: changes.morningDigestEnabled } : {}),
+    ...(changes.morningDigestHour !== undefined ? { morningDigestHour: changes.morningDigestHour } : {}),
   };
   await prisma.ownerControlSettings.upsert({ where: { organizationId }, update: data, create: { organizationId, ...data } });
   return getOwnerControlSettings(organizationId);
