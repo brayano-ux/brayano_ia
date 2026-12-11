@@ -17,6 +17,8 @@ const createProductSchema = z.object({
   description: z.string().trim().min(1, "La description du produit est requise.").max(3000),
   category: z.string().trim().max(120).optional().or(z.literal("")),
   price: z.string().trim().max(80).optional().or(z.literal("")),
+  stockQuantity: z.number().int().min(0).max(1_000_000).nullish(),
+  lowStockAlert: z.number().int().min(0).max(10_000).optional(),
 });
 
 const updateProductSchema = z.object({
@@ -26,6 +28,8 @@ const updateProductSchema = z.object({
   price: z.string().trim().max(80).optional(),
   active: z.boolean().optional(),
   outOfStock: z.boolean().optional(),
+  stockQuantity: z.number().int().min(0).max(1_000_000).nullable().optional(),
+  lowStockAlert: z.number().int().min(0).max(10_000).optional(),
 }).refine((input) => Object.keys(input).length > 0, "Aucune modification fournie.");
 
 export async function productsRoute(app: FastifyInstance) {

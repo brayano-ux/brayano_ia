@@ -4055,6 +4055,8 @@ export const ProductScalarFieldEnum = {
   imageUrl: 'imageUrl',
   active: 'active',
   outOfStock: 'outOfStock',
+  stockQuantity: 'stockQuantity',
+  lowStockAlert: 'lowStockAlert',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4516,6 +4518,7 @@ export const OrderScalarFieldEnum = {
   shippedAt: 'shippedAt',
   deliveredAt: 'deliveredAt',
   reviewRequestedAt: 'reviewRequestedAt',
+  stockTaken: 'stockTaken',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -80,6 +80,7 @@ export async function createShopCart(organizationId: string, catalog: CatalogPro
   const decision = decideOrder({ request: { action: "create", items, customerName, address, notes }, catalog });
   if (decision.kind === "unknown_product") throw new ValidationError("Un article n'est plus disponible. Actualisez la page puis refaites votre panier.");
   if (decision.kind === "out_of_stock") throw new ValidationError(`Plus en stock : ${decision.names.join(", ")}. Retirez-le de votre panier.`);
+  if (decision.kind === "not_enough_stock") throw new ValidationError(`Il ne reste que ${decision.lines.map((line) => `${line.available} × ${line.name}`).join(", ")}. Réduisez la quantité.`);
   if (decision.kind === "missing") {
     throw new ValidationError(decision.fields.includes("customerName") && decision.fields.includes("address")
       ? "Indiquez votre nom et votre quartier de livraison."

@@ -8,6 +8,7 @@ import { setPaymentCheckPending } from "../conversations/conversations.service.j
 import type { ActionOutcome } from "../appointments/appointments.service.js";
 import { buildOrderCancellationEmail, buildOrderEmail, notifyOrganizationAdmins } from "../notifications/owner-notifications.js";
 import { customerLabel } from "../notifications/push.service.js";
+import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
 import {
   decideOrder,
   decideOrderCancellation,
@@ -194,7 +195,7 @@ export async function previewAiOrder(
     return { decision, outcome: { ...describeOrderOutcome(decision), kind: decision.kind }, order: null as null | { items: Array<{ quantity: number; name: string }>; total: number | null; address: string } };
   }
   // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
-  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true } });
+  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true } });
   const decision = decideOrder({ request, catalog, fallbackName: "Client test", fallbackPhone: null });
   return {
     decision,
@@ -216,7 +217,7 @@ export async function applyAiOrder(
     // Un article en rupture ne peut pas être commandé (le serveur le refuse même si l'IA s'y trompe).
     const catalog = await prisma.product.findMany({
       where: { organizationId: context.organizationId, active: true },
-      select: { id: true, name: true, price: true, outOfStock: true },
+      select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true },
     });
     const decision = decideOrder({
       request,
@@ -241,7 +242,7 @@ export async function applyAiOrder(
       return { ...describeOrderOutcome({ kind: "already_created" }), kind: "already_created" };
     }
 
-    await prisma.order.create({
+    const created = await prisma.order.create({
       data: {
         organizationId: context.organizationId,
         conversationId: context.conversationId,
@@ -255,6 +256,7 @@ export async function applyAiOrder(
         source: "AI",
       },
     });
+    await takeStockForOrder(context.organizationId, created.id, decision.items);
 
     notifyNewOrder(context.organizationId, {
       customerName: decision.customerName,
@@ -321,6 +323,7 @@ async function applyOrderCancellation(context: OrderContext): Promise<ActionOutc
     if (updated.count === 0) {
       return { ...describeOrderOutcome({ kind: "cancel_too_late", orderId: decision.orderId, status: "CONFIRMED" }), kind: "cancel_too_late" };
     }
+    await releaseStockForOrder(context.organizationId, decision.orderId);
   }
   if (decision.kind === "cancel" || decision.kind === "cancel_too_late") {
     const order = orders.find((entry) => entry.id === decision.orderId);

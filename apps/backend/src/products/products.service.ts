@@ -103,7 +103,7 @@ export async function listProducts(organizationId: string) {
 export async function listProductsForAssistant(organizationId: string) {
   const products = await prisma.product.findMany({
     where: { organizationId, active: true },
-    select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true, outOfStock: true },
+    select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true, outOfStock: true, stockQuantity: true },
     orderBy: { updatedAt: "desc" },
     take: CATALOG_MAX_PRODUCTS,
   });
@@ -115,7 +115,14 @@ export async function listProductsForAssistant(organizationId: string) {
 
 export async function createProduct(
   organizationId: string,
-  input: { name: string; description: string; category?: string | undefined; price?: string | undefined },
+  input: {
+    name: string;
+    description: string;
+    category?: string | undefined;
+    price?: string | undefined;
+    stockQuantity?: number | null | undefined;
+    lowStockAlert?: number | undefined;
+  },
 ) {
   return prisma.product.create({
     data: {
@@ -124,6 +131,8 @@ export async function createProduct(
       description: input.description.trim(),
       category: input.category?.trim() || null,
       price: input.price?.trim() || null,
+      ...(input.stockQuantity != null ? { stockQuantity: input.stockQuantity, outOfStock: input.stockQuantity === 0 } : {}),
+      ...(input.lowStockAlert !== undefined ? { lowStockAlert: input.lowStockAlert } : {}),
     },
   });
 }
@@ -138,6 +147,9 @@ export async function updateProduct(
     price?: string | undefined;
     active?: boolean | undefined;
     outOfStock?: boolean | undefined;
+    /** Quantité en stock ; null : ne plus compter. Une quantité donnée fixe aussi la rupture (0) ou la disponibilité. */
+    stockQuantity?: number | null | undefined;
+    lowStockAlert?: number | undefined;
   },
 ) {
   const product = await prisma.product.findFirst({ where: { id: productId, organizationId } });
@@ -151,7 +163,12 @@ export async function updateProduct(
       ...(input.category !== undefined ? { category: input.category.trim() || null } : {}),
       ...(input.price !== undefined ? { price: input.price.trim() || null } : {}),
       ...(input.active !== undefined ? { active: input.active } : {}),
+      ...(input.stockQuantity !== undefined ? { stockQuantity: input.stockQuantity } : {}),
+      // « De nouveau disponible » alors que le stock compté est à 0 : on arrête de compter (sinon il resterait invendable).
+      ...(input.outOfStock === false && input.stockQuantity === undefined && product.stockQuantity === 0 ? { stockQuantity: null } : {}),
+      ...(typeof input.stockQuantity === "number" && input.outOfStock === undefined ? { outOfStock: input.stockQuantity === 0 } : {}),
       ...(input.outOfStock !== undefined ? { outOfStock: input.outOfStock } : {}),
+      ...(input.lowStockAlert !== undefined ? { lowStockAlert: input.lowStockAlert } : {}),
     },
   });
 }

@@ -14,6 +14,20 @@ export interface ShopPageProduct {
   price: string | null;
   imageUrl: string | null;
   outOfStock: boolean;
+  /** Stock suivi : la quantité commandable est plafonnée, et « Plus que N » s'affiche quand il en reste peu. */
+  stockQuantity?: number | null;
+  lowStockAlert?: number;
+}
+
+/** « Plus que 2 » : seulement quand il en reste peu (seuil d'alerte de l'article, au moins 1, au plus 5). */
+export function fewLeftLabel(product: Pick<ShopPageProduct, "stockQuantity" | "lowStockAlert">): string | null {
+  const left = product.stockQuantity;
+  if (left == null || left <= 0) return null;
+  return left <= Math.min(5, Math.max(1, product.lowStockAlert ?? 3)) ? `Plus que ${left}` : null;
+}
+
+function isSoldOut(product: Pick<ShopPageProduct, "outOfStock" | "stockQuantity">) {
+  return product.outOfStock || product.stockQuantity === 0;
 }
 
 export interface ShopPageData {
@@ -78,7 +92,7 @@ h1{margin:0;font-size:22px;letter-spacing:-.01em}header .muted{margin:2px 0 0}
 .card.picked{box-shadow:0 0 0 2px #128c7e,0 6px 20px -10px rgba(18,140,126,.4)}.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f0efeb;display:block}
 .noimg{aspect-ratio:1;background:linear-gradient(135deg,#f3f1ec,#e9efee);display:flex;align-items:center;justify-content:center;font-size:40px}
 .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}.name{font-weight:600;font-size:15px}
-.price{font-weight:700;color:#128c7e}.desc{font-size:13px;color:#5b6475}.out{font-size:13px;color:#b42318;font-weight:600}
+.price{font-weight:700;color:#128c7e}.desc{font-size:13px;color:#5b6475}.out{font-size:13px;color:#b42318;font-weight:600}.few{font-size:12px;color:#b54708;font-weight:600}
 .qty{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
 .qty button{width:40px;height:40px;border-radius:50%;border:1px solid #e1e4e8;cursor:pointer;background:#fff;font-size:22px;line-height:1;color:#14171f}
 .qty button.plus{background:#128c7e;border-color:#128c7e;color:#fff}.qty output{min-width:24px;text-align:center;font-weight:700}
@@ -103,13 +117,16 @@ footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px 16px 140px}
 function productCard(product: ShopPageProduct): string {
   const image = safeImage(product.imageUrl);
   const price = parsePrice(product.price);
-  return `<article class="card" data-id="${escapeHtml(product.id)}" data-price="${price ?? ""}">
+  const fewLeft = fewLeftLabel(product);
+  const max = product.stockQuantity != null && product.stockQuantity > 0 ? Math.min(99, product.stockQuantity) : null;
+  return `<article class="card" data-id="${escapeHtml(product.id)}" data-price="${price ?? ""}"${max !== null ? ` data-max="${max}"` : ""}>
   ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">` : '<div class="noimg" aria-hidden="true">🛍️</div>'}
   <div class="body">
     <span class="name">${escapeHtml(cutText(product.name, 80))}</span>
     ${product.price ? `<span class="price">${escapeHtml(cutText(product.price, 40))}</span>` : '<span class="muted">Prix sur demande</span>'}
     ${product.description ? `<span class="desc">${escapeHtml(cutText(product.description, 120))}</span>` : ""}
-    ${product.outOfStock
+    ${fewLeft && !isSoldOut(product) ? `<span class="few">${escapeHtml(fewLeft)}</span>` : ""}
+    ${isSoldOut(product)
       ? '<span class="out">En rupture de stock</span>'
       : `<div class="qty"><button type="button" class="minus" aria-label="Retirer un ${escapeHtml(cutText(product.name, 40))}">−</button><output aria-live="polite">0</output><button type="button" class="plus" aria-label="Ajouter un ${escapeHtml(cutText(product.name, 40))}">+</button></div>`}
   </div>
@@ -129,7 +146,7 @@ const SHOP_SCRIPT = `
 (function(){var q={};var cards=document.querySelectorAll('.card[data-id]');var fmt=new Intl.NumberFormat('fr-FR');
 function refresh(){var n=0,t=0,unknown=false;cards.forEach(function(c){var k=q[c.dataset.id]||0;var o=c.querySelector('output');if(o)o.textContent=k;c.classList.toggle('picked',k>0);if(k>0){n+=k;if(c.dataset.price)t+=Number(c.dataset.price)*k;else unknown=true;}});
 document.getElementById('summary').textContent=n?(n+' article'+(n>1?'s':'')+(unknown?' · total à confirmer':' · '+fmt.format(t).replace(/\\u202f|\\u00a0/g,' ')+' FCFA')):'Votre panier est vide';}
-cards.forEach(function(c){var id=c.dataset.id;var p=c.querySelector('.plus'),m=c.querySelector('.minus');if(p)p.addEventListener('click',function(){q[id]=Math.min(99,(q[id]||0)+1);refresh();});if(m)m.addEventListener('click',function(){q[id]=Math.max(0,(q[id]||0)-1);refresh();});});
+cards.forEach(function(c){var id=c.dataset.id;var p=c.querySelector('.plus'),m=c.querySelector('.minus');var max=Number(c.dataset.max)||99;if(p)p.addEventListener('click',function(){q[id]=Math.min(max,(q[id]||0)+1);refresh();});if(m)m.addEventListener('click',function(){q[id]=Math.max(0,(q[id]||0)-1);refresh();});});
 var form=document.getElementById('order');var err=document.getElementById('error');var btn=document.getElementById('submit');var busy=false;
 document.getElementById('go').addEventListener('click',function(){form.scrollIntoView({behavior:'smooth'});var f=form.querySelector('input');if(f)f.focus({preventScroll:true});});
 form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var items=Object.keys(q).filter(function(k){return q[k]>0;}).map(function(k){return{productId:k,quantity:q[k]};});
@@ -140,7 +157,7 @@ fetch(base+'/panier',{method:'POST',headers:{'Content-Type':'application/json'},
 .catch(function(x){err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:'Connexion impossible. Vérifiez votre réseau et réessayez.';busy=false;btn.disabled=false;});});refresh();})();`;
 
 export function renderShopPage(data: ShopPageData, nonce: string): string {
-  const orderable = data.products.filter((product) => !product.outOfStock);
+  const orderable = data.products.filter((product) => !isSoldOut(product));
   const firstImage = data.products.map((product) => safeImage(product.imageUrl)).find(Boolean);
   const description = data.description || `Commandez chez ${data.shopName} en quelques secondes, livraison et paiement à la réception.`;
   const meta = `

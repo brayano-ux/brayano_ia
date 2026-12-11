@@ -106,6 +106,7 @@ export type OrderCountAggregateOutputType = {
   shippedAt: number
   deliveredAt: number
   reviewRequestedAt: number
+  stockTaken: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -192,6 +193,7 @@ export type OrderCountAggregateInputType = {
   shippedAt?: true
   deliveredAt?: true
   reviewRequestedAt?: true
+  stockTaken?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -305,6 +307,7 @@ export type OrderGroupByOutputType = {
   shippedAt: Date | null
   deliveredAt: Date | null
   reviewRequestedAt: Date | null
+  stockTaken: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -354,6 +357,7 @@ export type OrderWhereInput = {
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  stockTaken?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -383,6 +387,7 @@ export type OrderOrderByWithRelationInput = {
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockTaken?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -415,6 +420,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  stockTaken?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -444,6 +450,7 @@ export type OrderOrderByWithAggregationInput = {
   shippedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockTaken?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -478,6 +485,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   shippedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   reviewRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  stockTaken?: Prisma.JsonNullableWithAggregatesFilter<"Order">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -502,6 +510,7 @@ export type OrderCreateInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
@@ -531,6 +540,7 @@ export type OrderUncheckedCreateInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
@@ -556,6 +566,7 @@ export type OrderUpdateInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
@@ -585,6 +596,7 @@ export type OrderUncheckedUpdateInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
@@ -612,6 +624,7 @@ export type OrderCreateManyInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -636,6 +649,7 @@ export type OrderUpdateManyMutationInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -662,6 +676,7 @@ export type OrderUncheckedUpdateManyInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -698,6 +713,7 @@ export type OrderCountOrderByAggregateInput = {
   shippedAt?: Prisma.SortOrder
   deliveredAt?: Prisma.SortOrder
   reviewRequestedAt?: Prisma.SortOrder
+  stockTaken?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -891,6 +907,7 @@ export type OrderCreateWithoutOrganizationInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   courier?: Prisma.CourierCreateNestedOneWithoutOrdersInput
@@ -918,6 +935,7 @@ export type OrderUncheckedCreateWithoutOrganizationInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
@@ -974,6 +992,7 @@ export type OrderScalarWhereInput = {
   shippedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   deliveredAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   reviewRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  stockTaken?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
@@ -998,6 +1017,7 @@ export type OrderCreateWithoutReviewInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
@@ -1026,6 +1046,7 @@ export type OrderUncheckedCreateWithoutReviewInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1066,6 +1087,7 @@ export type OrderUpdateWithoutReviewInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
@@ -1094,6 +1116,7 @@ export type OrderUncheckedUpdateWithoutReviewInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1118,6 +1141,7 @@ export type OrderCreateWithoutCourierInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrdersInput
@@ -1145,6 +1169,7 @@ export type OrderUncheckedCreateWithoutCourierInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   review?: Prisma.ReviewUncheckedCreateNestedOneWithoutOrderInput
@@ -1197,6 +1222,7 @@ export type OrderCreateManyOrganizationInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1221,6 +1247,7 @@ export type OrderUpdateWithoutOrganizationInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   courier?: Prisma.CourierUpdateOneWithoutOrdersNestedInput
@@ -1248,6 +1275,7 @@ export type OrderUncheckedUpdateWithoutOrganizationInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
@@ -1274,6 +1302,7 @@ export type OrderUncheckedUpdateManyWithoutOrganizationInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1299,6 +1328,7 @@ export type OrderCreateManyCourierInput = {
   shippedAt?: Date | string | null
   deliveredAt?: Date | string | null
   reviewRequestedAt?: Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1323,6 +1353,7 @@ export type OrderUpdateWithoutCourierInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrdersNestedInput
@@ -1350,6 +1381,7 @@ export type OrderUncheckedUpdateWithoutCourierInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.ReviewUncheckedUpdateOneWithoutOrderNestedInput
@@ -1376,6 +1408,7 @@ export type OrderUncheckedUpdateManyWithoutCourierInput = {
   shippedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reviewRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stockTaken?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1404,6 +1437,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   shippedAt?: boolean
   deliveredAt?: boolean
   reviewRequestedAt?: boolean
+  stockTaken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1433,6 +1467,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   shippedAt?: boolean
   deliveredAt?: boolean
   reviewRequestedAt?: boolean
+  stockTaken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1461,6 +1496,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   shippedAt?: boolean
   deliveredAt?: boolean
   reviewRequestedAt?: boolean
+  stockTaken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1489,11 +1525,12 @@ export type OrderSelectScalar = {
   shippedAt?: boolean
   deliveredAt?: boolean
   reviewRequestedAt?: boolean
+  stockTaken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactJid" | "customerName" | "customerPhone" | "deliveryAddress" | "notes" | "items" | "total" | "status" | "paymentStatus" | "paymentMethod" | "paymentNote" | "paidAt" | "source" | "shopRef" | "courierId" | "shippedAt" | "deliveredAt" | "reviewRequestedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "conversationId" | "contactJid" | "customerName" | "customerPhone" | "deliveryAddress" | "notes" | "items" | "total" | "status" | "paymentStatus" | "paymentMethod" | "paymentNote" | "paidAt" | "source" | "shopRef" | "courierId" | "shippedAt" | "deliveredAt" | "reviewRequestedAt" | "stockTaken" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   courier?: boolean | Prisma.Order$courierArgs<ExtArgs>
@@ -1540,6 +1577,10 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     shippedAt: Date | null
     deliveredAt: Date | null
     reviewRequestedAt: Date | null
+    /**
+     * Quantités retirées du stock à l'enregistrement ([{productId, quantity}]) : remises en stock si la commande est annulée.
+     */
+    stockTaken: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -1989,6 +2030,7 @@ export interface OrderFieldRefs {
   readonly shippedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly deliveredAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly reviewRequestedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly stockTaken: Prisma.FieldRef<"Order", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }

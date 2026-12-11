@@ -127,6 +127,10 @@ model Product {
   active         Boolean  @default(true)
   /// En rupture : l'agent connaît l'article mais dit qu'il n'est pas disponible et ne le vend pas.
   outOfStock     Boolean  @default(false) @map("out_of_stock")
+  /// Quantité en stock (null : stock non suivi). Baisse à chaque commande ; à 0, l'article passe en rupture tout seul.
+  stockQuantity  Int?     @map("stock_quantity")
+  /// Le propriétaire est prévenu sur WhatsApp quand il en reste ce nombre ou moins.
+  lowStockAlert  Int      @default(3) @map("low_stock_alert")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -798,6 +802,8 @@ model Order {
   shippedAt       DateTime?         @map("shipped_at")
   deliveredAt     DateTime?         @map("delivered_at")
   reviewRequestedAt DateTime?       @map("review_requested_at")
+  /// Quantités retirées du stock à l'enregistrement ([{productId, quantity}]) : remises en stock si la commande est annulée.
+  stockTaken      Json?             @map("stock_taken")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 

@@ -4,6 +4,7 @@ import { recordOutboundMessage } from "../conversations/conversations.service.js
 import { prisma } from "../database/client.js";
 import { decideOrder, formatAmount, orderSignature, type OrderLine } from "../orders/order-logic.js";
 import { notifyNewOrder } from "../orders/orders.service.js";
+import { takeStockForOrder } from "../products/stock.service.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "../whatsapp/whatsapp.types.js";
 import { publicShopUrl } from "./shop.service.js";
 import { findShopRef } from "./shop-rules.js";
@@ -89,13 +90,17 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
 
   const items = cart.items as unknown as OrderLine[];
   // Le catalogue a pu changer depuis le panier (article retiré ou en rupture) : on vérifie avant d'enregistrer.
-  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true } });
+  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true } });
   const check = decideOrder({
     request: { action: "create", items: items.map((line) => ({ productId: line.productId, quantity: line.quantity })), customerName: cart.customerName, address: cart.deliveryAddress },
     catalog,
   });
   if (check.kind !== "create") {
-    const what = check.kind === "out_of_stock" ? `${check.names.join(", ")} n'est plus en stock` : "un article n'est plus disponible";
+    const what = check.kind === "out_of_stock"
+      ? `${check.names.join(", ")} n'est plus en stock`
+      : check.kind === "not_enough_stock"
+        ? `il ne reste que ${check.lines.map((line) => `${line.available} × ${line.name}`).join(", ")}`
+        : "un article n'est plus disponible";
     await reply(context, message.fromJid, `Merci pour votre commande ${ref} ! Malheureusement, ${what}. Un responsable vous répond ici pour trouver une solution.`, { ...meta, actions: [{ type: "order", result: check.kind }] });
     notifyNewOrder(organizationId, { customerName: cart.customerName, phone: phoneFromJid(message.fromJid), items, total: cart.total, address: cart.deliveryAddress, notes: `Panier ${ref} NON enregistré : ${what}. Répondez au client.`, tag: `shop-${ref}`, origin: "(à vérifier) depuis la boutique" });
     return true;
@@ -131,6 +136,7 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
     },
   });
   await prisma.shopCart.update({ where: { id: cart.id }, data: { orderId: order.id } });
+  await takeStockForOrder(organizationId, order.id, items);
   console.log(`🛍️ [shop:${organizationId}] Commande de la boutique enregistrée (réf. ${ref}).`);
   notifyNewOrder(organizationId, { customerName: cart.customerName, phone, items, total: cart.total, address: cart.deliveryAddress, notes: cart.notes, tag: `order-${context.conversation.id}`, origin: "depuis la boutique" });
   await reply(context, message.fromJid, buildShopReceipt(ref, { items, total: cart.total, deliveryAddress: cart.deliveryAddress }), { ...meta, actions: [{ type: "order", result: "create" }] });

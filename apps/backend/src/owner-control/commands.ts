@@ -7,6 +7,7 @@ import { createCorrection } from "../ai/corrections.service.js";
 import { addDays } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { selectCatalogForPrompt } from "../products/catalog-search.js";
+import { setProductStock } from "../products/stock.service.js";
 import {
   CREDIT_ACTION_TYPES, CREDIT_PROMPT, type CreditAction, creditActionSchemas, executeCreditAction, forgetCreditUndo, handleCreditShortcut, resetCreditCommandStateForTests,
 } from "./credit-commands.js";
@@ -32,6 +33,8 @@ const MEMORY_TTL_MS = 30 * 60_000;
 const productId = z.string().min(1).max(80);
 const actionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("set_stock"), productId, available: z.boolean() }),
+  z.object({ type: z.literal("set_quantity"), productId, quantity: z.coerce.number().int().min(0).max(1_000_000), mode: z.enum(["set", "add"]).catch("set") }),
+  z.object({ type: z.literal("stock_report") }),
   z.object({ type: z.literal("set_price"), productId, price: z.string().trim().min(1).max(60) }),
   z.object({ type: z.literal("add_notice"), text: z.string().trim().min(1).max(400), endsOn: z.string().trim().nullish() }),
   z.object({ type: z.literal("remove_notice"), noticeId: z.string().min(1).max(80) }),
@@ -77,6 +80,7 @@ export const HELP_TEXT = `🤖 *Pilotez votre agent par WhatsApp*
 Écrivez (ou dites en vocal) ce que vous voulez, avec vos mots. Par exemple :
 
 📦 « rupture robe rouge » · « la robe rouge est revenue »
+🔢 « il me reste 10 robes rouges » · « j'ai reçu 20 sacs » · « mon stock »
 💰 « la robe bleue passe à 15000 »
 📢 « promo -20 % sur tout ce weekend » · « on est fermé lundi »
 🗑️ « retire la promo » · « quelles annonces sont en cours ? »
@@ -97,20 +101,29 @@ export function isHelpRequest(text: string) {
 interface CommandContext {
   today: string;
   agentEnabled: boolean;
-  products: Array<{ id: string; name: string; price: string | null; category: string | null; outOfStock: boolean }>;
+  products: Array<{ id: string; name: string; price: string | null; category: string | null; outOfStock: boolean; stockQuantity?: number | null }>;
   notices: Array<{ id: string; text: string; endsOn: string | null }>;
   questions: Array<{ n: number; question: string | null; missing: string }>;
 }
 
 export function buildInterpreterPrompt(context: CommandContext): string {
   const weekday = formatDay(context.today);
-  const products = context.products.map((product) => ({ id: product.id, name: product.name, price: product.price, category: product.category, ...(product.outOfStock ? { enRupture: true } : {}) }));
+  const products = context.products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    category: product.category,
+    ...(product.outOfStock ? { enRupture: true } : {}),
+    ...(product.stockQuantity != null ? { stock: product.stockQuantity } : {}),
+  }));
   return `Tu traduis les messages WhatsApp du PROPRIÉTAIRE d'une entreprise en actions sur son agent commercial. Le propriétaire écrit en français simple, parfois en pidgin ou en anglais, avec des fautes ; ses vocaux arrivent transcrits.
 
 Aujourd'hui : ${weekday} (${context.today}). Agent actuellement : ${context.agentEnabled ? "actif" : "EN PAUSE"}.
 
 ACTIONS POSSIBLES
 - {"type":"set_stock","productId":"…","available":false} : article en rupture (available:false) ou de retour en stock (available:true).
+- {"type":"set_quantity","productId":"…","quantity":10,"mode":"set"} : le propriétaire donne la quantité qu'il a en stock (« il me reste 10 robes rouges », « j'ai 5 sacs »). "mode":"add" quand il en REÇOIT en plus (« j'ai reçu 20 robes », « ajoute 5 sacs au stock »). Le stock baisse ensuite tout seul à chaque commande.
+- {"type":"stock_report"} : état du stock (« mon stock », « qu'est-ce qui va manquer ? », « combien il me reste de robes ? »).
 - {"type":"set_price","productId":"…","price":"15000"} : nouveau prix d'un article (garde la devise si le propriétaire en donne une).
 - {"type":"add_notice","text":"…","endsOn":"AAAA-MM-JJ" ou null} : annonce temporaire que l'agent dira aux clients (promotion, fermeture, nouveauté, retard de livraison…). Rédige "text" comme une information claire pour l'agent, à la 3e personne (« Promotion : -20 % sur tous les articles. »). "endsOn" = dernier jour inclus : « ce weekend » = le dimanche qui vient, « aujourd'hui » = ${context.today}, « demain » = ${addDays(context.today, 1)} ; null si aucune fin n'est dite.
 - {"type":"remove_notice","noticeId":"…"} / {"type":"clear_notices"} / {"type":"list_notices"}.
@@ -195,11 +208,25 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
   switch (action.type) {
     case "set_stock": {
       if (!product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
-      await prisma.product.updateMany({ where: { id: product.id, organizationId }, data: { outOfStock: !action.available } });
+      // Revenu alors que son stock compté est à 0 : on arrête de compter (sinon il resterait invendable).
+      const stoppedCounting = action.available && product.stockQuantity === 0;
+      await prisma.product.updateMany({ where: { id: product.id, organizationId }, data: { outOfStock: !action.available, ...(stoppedCounting ? { stockQuantity: null } : {}) } });
       return action.available
-        ? `✅ *${product.name}* : de nouveau disponible. Votre agent peut le vendre.`
+        ? `✅ *${product.name}* : de nouveau disponible. Votre agent peut le vendre.${stoppedCounting ? ` Dites-moi combien vous en avez (« il me reste 10 ${product.name} ») pour que je recompte le stock.` : ""}`
         : `✅ *${product.name}* : en rupture. Votre agent dira aux clients qu'il n'est pas disponible et ne prendra pas de commande.`;
     }
+    case "set_quantity": {
+      if (!product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
+      const result = await setProductStock(organizationId, product.id, { quantity: action.quantity, mode: action.mode });
+      if (!result) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
+      if (result.after === 0) return `✅ *${product.name}* : 0 en stock, en rupture. Votre agent ne le vend plus.`;
+      const counted = action.mode === "add" && result.before !== null
+        ? `+${action.quantity} → *${result.after}* en stock.`
+        : `*${result.after}* en stock.`;
+      return `✅ *${product.name}* : ${counted}${result.before === null ? " Je baisse le stock à chaque commande et je vous préviens quand il en reste peu." : ""}`;
+    }
+    case "stock_report":
+      return stockReport(organizationId);
     case "set_price": {
       if (!product) return "❓ Je n'ai pas trouvé cet article. Écrivez son nom comme dans votre catalogue.";
       const price = normalizePrice(action.price);
@@ -271,6 +298,22 @@ async function executeAction(organizationId: string, action: OwnerAction, contex
   }
 }
 
+async function stockReport(organizationId: string): Promise<string> {
+  const tracked = await prisma.product.findMany({
+    where: { organizationId, active: true, stockQuantity: { not: null } },
+    select: { name: true, stockQuantity: true, lowStockAlert: true },
+    orderBy: { stockQuantity: "asc" },
+    take: 15,
+  });
+  if (!tracked.length) return "📦 Vous ne comptez encore aucun stock. Écrivez par exemple « il me reste 10 robes rouges » : je baisserai le stock à chaque commande et vous préviendrai quand il en reste peu.";
+  const total = await prisma.product.count({ where: { organizationId, active: true, stockQuantity: { not: null } } });
+  const lines = tracked.map((product) => {
+    const left = product.stockQuantity ?? 0;
+    return `• ${product.name} : ${left === 0 ? "épuisé 🚫" : `${left}${left <= product.lowStockAlert ? " ⚠️" : ""}`}`;
+  });
+  return `📦 *Votre stock* (les plus bas d'abord)\n${lines.join("\n")}${total > tracked.length ? `\n… et ${total - tracked.length} autre${total - tracked.length > 1 ? "s" : ""} dans le tableau de bord.` : ""}`;
+}
+
 async function teach(organizationId: string, action: Extract<OwnerAction, { type: "teach" }>, questions: CommandContext["questions"]): Promise<string> {
   const fromReport = action.questionNumber ? questions.find((question) => question.n === action.questionNumber) : undefined;
   if (action.questionNumber && !fromReport) return `❓ Je ne trouve pas la question n° ${action.questionNumber} du dernier bilan.`;
@@ -302,7 +345,7 @@ async function loadContext(organizationId: string, text: string, now: Date): Pro
     prisma.aiSettings.findUnique({ where: { organizationId }, select: { aiEnabled: true } }),
     prisma.product.findMany({
       where: { organizationId, active: true },
-      select: { id: true, name: true, description: true, category: true, price: true, outOfStock: true },
+      select: { id: true, name: true, description: true, category: true, price: true, outOfStock: true, stockQuantity: true },
       orderBy: { updatedAt: "desc" },
       take: 500,
     }),
@@ -313,7 +356,7 @@ async function loadContext(organizationId: string, text: string, now: Date): Pro
   return {
     today,
     agentEnabled: settings?.aiEnabled ?? true,
-    products: candidates.map(({ id, name, price, category, outOfStock }) => ({ id, name, price, category, outOfStock })),
+    products: candidates.map(({ id, name, price, category, outOfStock, stockQuantity }) => ({ id, name, price, category, outOfStock, stockQuantity: stockQuantity ?? null })),
     notices: notices.map(({ id, text: noticeText, endsOn }) => ({ id, text: noticeText, endsOn })),
     questions,
   };

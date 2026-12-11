@@ -20,7 +20,12 @@ export interface CatalogProduct {
   price: string | null;
   /** En rupture : l'article existe mais n'est pas disponible en ce moment. */
   outOfStock?: boolean;
+  /** Quantité en stock quand elle est suivie. */
+  stockQuantity?: number | null;
 }
+
+/** En dessous, l'agent voit la quantité restante (« plus que 3 ») pour ne pas promettre davantage. */
+export const LOW_STOCK_SHOWN = 10;
 
 export interface CatalogQuery {
   text: string;
@@ -114,7 +119,9 @@ export function buildCatalogIndexSection(others: CatalogProduct[], maxChars = CA
   const byCategory = new Map<string, string[]>();
   for (const product of others) {
     const category = product.category?.trim() || "Divers";
-    const details = [product.price?.trim(), product.outOfStock ? "EN RUPTURE" : null].filter(Boolean).join(", ");
+    const soldOut = product.outOfStock || product.stockQuantity === 0;
+    const fewLeft = !soldOut && product.stockQuantity != null && product.stockQuantity <= LOW_STOCK_SHOWN ? `plus que ${product.stockQuantity}` : null;
+    const details = [product.price?.trim(), soldOut ? "EN RUPTURE" : fewLeft].filter(Boolean).join(", ");
     const label = details ? `${product.name.trim()} (${details})` : product.name.trim();
     byCategory.set(category, [...(byCategory.get(category) ?? []), label]);
   }
