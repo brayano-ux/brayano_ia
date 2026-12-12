@@ -137,7 +137,7 @@ export async function loadPublicShop(slug: string) {
       where: { organizationId: settings.organizationId, active: true },
       orderBy: [{ outOfStock: "asc" }, { createdAt: "desc" }],
       take: 200,
-      select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true, outOfStock: true },
+      select: { id: true, name: true, description: true, category: true, price: true, imageUrl: true, outOfStock: true, stockQuantity: true, lowStockAlert: true },
     }),
     resolveShopNumber(settings.organizationId),
   ]);

@@ -97,7 +97,10 @@ export const ModelName = {
   CreditCustomer: 'CreditCustomer',
   CreditEntry: 'CreditEntry',
   CreditReminder: 'CreditReminder',
-  CreditSettings: 'CreditSettings'
+  CreditSettings: 'CreditSettings',
+  PromoCode: 'PromoCode',
+  StatusSettings: 'StatusSettings',
+  StatusPost: 'StatusPost'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -191,6 +194,8 @@ export const ProductScalarFieldEnum = {
   imageUrl: 'imageUrl',
   active: 'active',
   outOfStock: 'outOfStock',
+  stockQuantity: 'stockQuantity',
+  lowStockAlert: 'lowStockAlert',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -282,7 +287,8 @@ export const UserScalarFieldEnum = {
   active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  pushPreferences: 'pushPreferences'
+  pushPreferences: 'pushPreferences',
+  whatsappNumber: 'whatsappNumber'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -420,6 +426,8 @@ export const ConversationScalarFieldEnum = {
   lastReadAt: 'lastReadAt',
   followUpCount: 'followUpCount',
   lastFollowUpAt: 'lastFollowUpAt',
+  assignedUserId: 'assignedUserId',
+  assignedAt: 'assignedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -455,6 +463,8 @@ export const ShopCartScalarFieldEnum = {
   usedAt: 'usedAt',
   contactJid: 'contactJid',
   orderId: 'orderId',
+  promoCode: 'promoCode',
+  discount: 'discount',
   createdAt: 'createdAt'
 } as const
 
@@ -623,6 +633,7 @@ export const OrderSettingsScalarFieldEnum = {
   enabled: 'enabled',
   customerUpdates: 'customerUpdates',
   reviewRequests: 'reviewRequests',
+  receipts: 'receipts',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -652,6 +663,10 @@ export const OrderScalarFieldEnum = {
   shippedAt: 'shippedAt',
   deliveredAt: 'deliveredAt',
   reviewRequestedAt: 'reviewRequestedAt',
+  stockTaken: 'stockTaken',
+  promoCode: 'promoCode',
+  discount: 'discount',
+  receiptSentAt: 'receiptSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -885,6 +900,58 @@ export const CreditSettingsScalarFieldEnum = {
 } as const
 
 export type CreditSettingsScalarFieldEnum = (typeof CreditSettingsScalarFieldEnum)[keyof typeof CreditSettingsScalarFieldEnum]
+
+
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  code: 'code',
+  percentOff: 'percentOff',
+  amountOff: 'amountOff',
+  minTotal: 'minTotal',
+  endsOn: 'endsOn',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  oncePerCustomer: 'oncePerCustomer',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const StatusSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  newProducts: 'newProducts',
+  promos: 'promos',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StatusSettingsScalarFieldEnum = (typeof StatusSettingsScalarFieldEnum)[keyof typeof StatusSettingsScalarFieldEnum]
+
+
+export const StatusPostScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  productId: 'productId',
+  promoCodeId: 'promoCodeId',
+  text: 'text',
+  imageUrl: 'imageUrl',
+  messageId: 'messageId',
+  state: 'state',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  audience: 'audience',
+  error: 'error',
+  createdAt: 'createdAt'
+} as const
+
+export type StatusPostScalarFieldEnum = (typeof StatusPostScalarFieldEnum)[keyof typeof StatusPostScalarFieldEnum]
 
 
 export const SortOrder = {

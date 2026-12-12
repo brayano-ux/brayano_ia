@@ -2,6 +2,7 @@ import { api } from "../../services/api.js";
 import { getState } from "../../state/store.js";
 import { $, escapeHtml, showToast } from "../../utils/dom.js";
 import { icon } from "../../ui/icons.js";
+import { confirmDialog } from "../../ui/confirm.js";
 import { registerLeaveGuard } from "../navigation/navigation.js";
 
 /**
@@ -80,6 +81,7 @@ export async function loadShop() {
     // Des modifications en cours ne sont jamais écrasées par un rechargement de la page.
     if (!hasUnsavedChanges()) fillForm();
     void loadReviews();
+    void loadPromos();
   } catch (error) {
     showToast(error.message, "error");
   }
@@ -182,7 +184,123 @@ async function loadReviews() {
   }
 }
 
+/* ------------------------------------------------------------ codes promo */
+const promoBase = () => `/organizations/${getState().organizationId}/promo-codes`;
+const PROMO_STATUS = {
+  active: { label: "En cours", tone: "success" },
+  paused: { label: "Arrêté", tone: "neutral" },
+  expired: { label: "Terminé", tone: "neutral" },
+  used_up: { label: "Épuisé", tone: "warning" },
+};
+const shortDay = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+
+function promoMeta(promo) {
+  return [
+    promo.minTotal ? `dès ${formatNumber(promo.minTotal)} FCFA` : null,
+    promo.endsOn ? `jusqu’au ${shortDay(promo.endsOn)}` : "sans date de fin",
+    promo.maxUses ? `${promo.usedCount}/${promo.maxUses} utilisations` : `${promo.usedCount} utilisation${promo.usedCount > 1 ? "s" : ""}`,
+    promo.oncePerCustomer ? "une fois par client" : null,
+  ].filter(Boolean).join(" · ");
+}
+
+async function loadPromos() {
+  const box = $("#promo-list");
+  if (!box) return;
+  try {
+    const { promoCodes } = await api(promoBase());
+    if (!promoCodes.length) {
+      box.innerHTML = `<p class="muted">Aucun code pour l’instant. Exemple : <b>NOEL10</b> pour -10 % jusqu’au 31 décembre.</p>`;
+      return;
+    }
+    box.innerHTML = `<ul class="promo-list">${promoCodes.map((promo) => {
+      const status = PROMO_STATUS[promo.status] || PROMO_STATUS.active;
+      const canToggle = promo.status === "active" || promo.status === "paused";
+      return `<li class="promo-item${promo.status === "active" ? "" : " is-off"}">
+        <div class="grow">
+          <p><span class="promo-code">${escapeHtml(promo.code)}</span> · <strong>${escapeHtml(promo.label)}</strong> <span class="badge ${status.tone}">${status.label}</span></p>
+          <p class="promo-meta">${escapeHtml(promoMeta(promo))}</p>
+        </div>
+        <div class="promo-actions">
+          ${canToggle ? `<button type="button" class="btn btn-ghost btn-sm" data-promo-toggle="${escapeHtml(promo.id)}" data-active="${promo.active ? "1" : ""}">${icon(promo.active ? "pause" : "play", "icon-sm")}${promo.active ? "Arrêter" : "Relancer"}</button>` : ""}
+          <button type="button" class="btn-icon btn-sm btn-ghost" data-promo-delete="${escapeHtml(promo.id)}" data-code="${escapeHtml(promo.code)}" aria-label="Supprimer le code ${escapeHtml(promo.code)}">${icon("trash", "icon-sm")}</button>
+        </div>
+      </li>`;
+    }).join("")}</ul>`;
+    box.querySelectorAll("[data-promo-toggle]").forEach((button) => {
+      button.onclick = async () => {
+        try {
+          await api(`${promoBase()}/${button.dataset.promoToggle}`, { method: "PUT", body: JSON.stringify({ active: !button.dataset.active }) });
+          showToast(button.dataset.active ? "Code arrêté : il n’est plus accepté." : "Code relancé.", "success");
+          await loadPromos();
+        } catch (error) {
+          showToast(error.message, "error");
+        }
+      };
+    });
+    box.querySelectorAll("[data-promo-delete]").forEach((button) => {
+      button.onclick = async () => {
+        const confirmed = await confirmDialog({ title: `Supprimer le code ${button.dataset.code} ?`, message: "Il ne sera plus accepté. Les commandes déjà passées avec ce code ne changent pas.", confirmLabel: "Supprimer", tone: "danger", iconName: "trash" });
+        if (!confirmed) return;
+        try {
+          await api(`${promoBase()}/${button.dataset.promoDelete}`, { method: "DELETE" });
+          showToast("Code supprimé.", "success");
+          await loadPromos();
+        } catch (error) {
+          showToast(error.message, "error");
+        }
+      };
+    });
+  } catch {
+    box.innerHTML = `<p class="muted">Codes promo indisponibles pour le moment.</p>`;
+  }
+}
+
+function togglePromoForm(open) {
+  const form = $("#promo-form");
+  form.classList.toggle("hidden", !open);
+  $("#promo-add").classList.toggle("hidden", open);
+  if (open) {
+    form.reset();
+    $("#promo-code").focus();
+  }
+}
+
+async function onPromoSubmit(event) {
+  event.preventDefault();
+  const kind = $("#promo-kind").value;
+  const value = Number($("#promo-value").value);
+  const number = (selector) => ($(selector).value.trim() === "" ? null : Math.floor(Number($(selector).value)));
+  if (!$("#promo-code").value.trim()) return showToast("Écrivez le code (ex. NOEL10).", "error");
+  if (!Number.isFinite(value) || value < 1) return showToast("Indiquez la réduction (ex. 10 %).", "error");
+  const button = $("#promo-save");
+  button.disabled = true;
+  try {
+    const { promoCode } = await api(promoBase(), {
+      method: "POST",
+      body: JSON.stringify({
+        code: $("#promo-code").value.trim(),
+        percentOff: kind === "percent" ? Math.floor(value) : null,
+        amountOff: kind === "amount" ? Math.floor(value) : null,
+        endsOn: $("#promo-ends").value || null,
+        maxUses: number("#promo-max"),
+        minTotal: number("#promo-min"),
+        oncePerCustomer: $("#promo-once").checked,
+      }),
+    });
+    togglePromoForm(false);
+    showToast(promoCode.statusQueued ? `Code ${promoCode.code} créé. Il sera publié sur votre statut WhatsApp dans 2 minutes.` : `Code ${promoCode.code} créé.`, "success");
+    await loadPromos();
+  } catch (error) {
+    showToast(error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
 export function initShop() {
+  $("#promo-add").addEventListener("click", () => togglePromoForm(true));
+  $("#promo-cancel").addEventListener("click", () => togglePromoForm(false));
+  $("#promo-form").addEventListener("submit", (event) => void onPromoSubmit(event));
   $("#shop-enabled").addEventListener("change", (event) => void onToggle(event));
   $("#shop-form").addEventListener("submit", (event) => void onSubmit(event));
   $("#shop-copy").addEventListener("click", () => void copyLink());

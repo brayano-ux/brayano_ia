@@ -23,20 +23,35 @@ function visibleProducts() {
   return products.filter((product) => {
     if (categoryFilter === "__inactive") { if (product.active) return false; }
     else if (categoryFilter === "__out") { if (!product.outOfStock || !product.active) return false; }
+    else if (categoryFilter === "__low") { if (!isLowStock(product)) return false; }
     else if (categoryFilter && (product.category || "") !== categoryFilter) return false;
     if (!needle) return true;
     return normalize(`${product.name} ${product.category || ""} ${product.description || ""}`).includes(needle);
   });
 }
 
+/** Stock compté, à son seuil d'alerte ou en dessous (mais pas encore épuisé : ceux-là sont « En rupture »). */
+function isLowStock(product) {
+  return product.active && !product.outOfStock && product.stockQuantity != null && product.stockQuantity <= product.lowStockAlert;
+}
+
+function stockBadge(product) {
+  if (!product.active || product.outOfStock || product.stockQuantity == null) return "";
+  return isLowStock(product)
+    ? `<span class="badge warning product-card-stock">Plus que ${product.stockQuantity}</span>`
+    : `<span class="badge neutral product-card-stock">${product.stockQuantity} en stock</span>`;
+}
+
 function renderCategories() {
   const categories = [...new Set(products.map((product) => product.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
   const inactive = products.filter((product) => !product.active).length;
   const outOfStock = products.filter((product) => product.active && product.outOfStock).length;
+  const lowStock = products.filter(isLowStock).length;
   const box = $("#products-categories");
   // Sans catégorie, ni produit désactivé ou en rupture, la rangée de filtres n'apporterait rien.
-  box.classList.toggle("hidden", !categories.length && !inactive && !outOfStock);
+  box.classList.toggle("hidden", !categories.length && !inactive && !outOfStock && !lowStock);
   const chips = [{ value: "", label: "Tous", count: products.length }, ...categories.map((category) => ({ value: category, label: category, count: products.filter((product) => product.category === category).length }))];
+  if (lowStock) chips.push({ value: "__low", label: "Stock bas", count: lowStock });
   if (outOfStock) chips.push({ value: "__out", label: "En rupture", count: outOfStock });
   if (inactive) chips.push({ value: "__inactive", label: "Désactivés", count: inactive });
   if (!chips.some((chip) => chip.value === categoryFilter)) categoryFilter = "";
@@ -73,7 +88,7 @@ function cardMarkup(product) {
             </div>
           </div>
         </div>
-        <p class="product-card-price">${product.price ? escapeHtml(product.price) : '<span class="subtle">Prix non indiqué</span>'}</p>
+        <p class="product-card-price">${product.price ? escapeHtml(product.price) : '<span class="subtle">Prix non indiqué</span>'}${stockBadge(product)}</p>
         <p class="product-card-description">${escapeHtml(product.description)}</p>
         ${product.category ? `<span class="badge neutral product-card-category">${escapeHtml(product.category)}</span>` : ""}
       </div>
@@ -130,7 +145,7 @@ function showImagePreview(source) {
 }
 
 function snapshotForm() {
-  return JSON.stringify([$("#product-name").value, $("#product-description").value, $("#product-category").value, $("#product-price").value, $("#product-active").checked, $("#product-image-file").files?.length || 0]);
+  return JSON.stringify([$("#product-name").value, $("#product-description").value, $("#product-category").value, $("#product-price").value, $("#product-stock").value, $("#product-stock-alert").value, $("#product-active").checked, $("#product-image-file").files?.length || 0]);
 }
 
 function resetProductForm() {
@@ -138,6 +153,7 @@ function resetProductForm() {
   $("#product-form").reset();
   $("#product-id").value = "";
   $("#product-active").checked = true;
+  $("#product-stock-alert").value = "3";
   $("#product-active-label").classList.add("hidden");
   $("#product-form-title").textContent = "Ajouter un produit";
   $("#save-product").textContent = "Ajouter au catalogue";
@@ -171,6 +187,8 @@ function startProductEdit(productId) {
   $("#product-description").value = product.description;
   $("#product-category").value = product.category || "";
   $("#product-price").value = product.price || "";
+  $("#product-stock").value = product.stockQuantity ?? "";
+  $("#product-stock-alert").value = String(product.lowStockAlert ?? 3);
   $("#product-active").checked = product.active;
   $("#product-active-label").classList.remove("hidden");
   $("#product-form-title").textContent = "Modifier le produit";
@@ -202,12 +220,20 @@ async function saveProduct(event) {
     return;
   }
 
+  const stockText = $("#product-stock").value.trim();
+  const alertText = $("#product-stock-alert").value.trim();
   const body = {
     name: $("#product-name").value.trim(),
     description: $("#product-description").value.trim(),
     category: $("#product-category").value.trim(),
     price: $("#product-price").value.trim(),
+    stockQuantity: stockText === "" ? null : Math.max(0, Math.floor(Number(stockText))),
+    ...(alertText === "" ? {} : { lowStockAlert: Math.max(0, Math.floor(Number(alertText))) }),
   };
+  if (Number.isNaN(body.stockQuantity) || Number.isNaN(body.lowStockAlert)) {
+    showToast("Indiquez la quantité en chiffres (ou laissez vide).", "error");
+    return;
+  }
   saveButton.disabled = true;
   saveButton.classList.add("is-loading");
 
@@ -236,7 +262,7 @@ async function saveProduct(event) {
 
     await closeForm();
     await loadProducts();
-    showToast(productId ? "Produit mis à jour." : "Produit ajouté au catalogue.", "success");
+    showToast(productId ? "Produit mis à jour." : result.statusQueued ? "Produit ajouté au catalogue. Il sera publié sur votre statut WhatsApp dans 10 minutes." : "Produit ajouté au catalogue.", "success");
   } catch (error) {
     showToast(error.message || "Impossible d’enregistrer le produit.", "error");
   } finally {

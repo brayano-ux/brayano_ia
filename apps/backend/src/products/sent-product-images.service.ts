@@ -21,7 +21,10 @@ export async function findLatestSentProductId(conversationId: string): Promise<s
 /** Produit dont la photo correspond à ce message WhatsApp, s'il y en a un. */
 export async function findProductIdForSentImage(whatsappMessageId: string): Promise<string | null> {
   const row = await prisma.sentProductImage.findUnique({ where: { whatsappMessageId }, select: { productId: true } });
-  return row?.productId ?? null;
+  if (row) return row.productId;
+  // Le client répond au statut WhatsApp d'un produit (voir status/status.service.ts).
+  const status = await prisma.statusPost.findFirst({ where: { messageId: whatsappMessageId, productId: { not: null } }, select: { productId: true } });
+  return status?.productId ?? null;
 }
 
 /** Produits dont une photo a été envoyée récemment dans cette conversation (du plus récent au plus ancien, sans doublon). */

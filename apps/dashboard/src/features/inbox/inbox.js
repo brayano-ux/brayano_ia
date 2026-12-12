@@ -12,6 +12,7 @@ import { readRoute, setRouteDetail } from "../navigation/navigation.js";
 import { avatarMarkup } from "../../ui/avatar.js";
 import { icon } from "../../ui/icons.js";
 import { setUnreadCount } from "../../ui/page-title.js";
+import { readSession } from "../../services/storage.js";
 
 /**
  * Conversations : liste légère (dernier message seulement) mise à jour toute seule, filtres de suivi, fil de
@@ -37,6 +38,12 @@ let listSignature = "";
 const seenIncoming = new Map();
 let firstListLoaded = false;
 let refreshCallback = async () => {};
+/** Membres de l'équipe à qui confier un client (propriétaire seulement ; un employé ne voit pas l'équipe). */
+let teamMembers = [];
+let teamLoadedAt = 0;
+const TEAM_REFRESH_MS = 5 * 60_000;
+const myUserId = () => readSession()?.userId || null;
+const isAgentSession = () => readSession()?.role === "AGENT";
 
 const orgBase = () => `/organizations/${getState().organizationId}`;
 const isCompact = () => window.matchMedia("(max-width: 1023px)").matches;
@@ -70,6 +77,7 @@ function filteredConversations() {
   return getState().conversations
     .filter((item) => {
       if (stageFilter === "TO_HANDLE") { if (!needsAttention(item)) return false; }
+      else if (stageFilter === "MINE") { if (!item.assignedUserId || item.assignedUserId !== myUserId()) return false; }
       else if (stageFilter === "FROM_AD") { if (!item.startedFromAd) return false; }
       else if (stageFilter && item.stage !== stageFilter) return false;
       if (!needle) return true;
@@ -84,10 +92,13 @@ function renderStageFilters() {
   const { conversations } = getState();
   const toHandle = conversations.filter(needsAttention).length;
   const fromAd = conversations.filter((item) => item.startedFromAd).length;
+  const me = myUserId();
+  const mine = me ? conversations.filter((item) => item.assignedUserId === me).length : 0;
   const counts = Object.fromEntries(STAGES.map((stage) => [stage, conversations.filter((item) => item.stage === stage).length]));
   const chips = [
     { value: "", label: "Toutes", count: conversations.length },
     { value: "TO_HANDLE", label: "À traiter", count: toHandle },
+    ...(mine || stageFilter === "MINE" ? [{ value: "MINE", label: "À moi", count: mine }] : []),
     ...STAGES.map((stage) => ({ value: stage, label: STAGE_LABELS[stage], count: counts[stage] })),
     ...(fromAd ? [{ value: "FROM_AD", label: "Publicité", count: fromAd }] : []),
   ];
@@ -136,7 +147,7 @@ export function renderInbox() {
 
 function signatureOf(conversations) {
   return conversations
-    .map((item) => `${item.id}|${item.lastMessageAt}|${item.status}|${item.aiEnabled}|${item.stage}|${item.unread}|${item.paymentCheckPending}|${item.messageCount}`)
+    .map((item) => `${item.id}|${item.lastMessageAt}|${item.status}|${item.aiEnabled}|${item.stage}|${item.unread}|${item.paymentCheckPending}|${item.messageCount}|${item.assignedUserId || ""}`)
     .join(";");
 }
 
@@ -170,8 +181,20 @@ function announceNewMessages(conversations) {
 }
 
 /** Charge la liste. `silent` : rafraîchissement automatique (aucun message d'erreur, aucun saut d'écran). */
+async function loadTeamMembers() {
+  if (isAgentSession() || Date.now() - teamLoadedAt < TEAM_REFRESH_MS) return;
+  teamLoadedAt = Date.now();
+  try {
+    const { members } = await api(`${orgBase()}/team`);
+    teamMembers = (members || []).filter((member) => member.active !== false);
+  } catch {
+    teamMembers = [];
+  }
+}
+
 export async function loadInbox({ silent = false } = {}) {
   if (!getState().organizationId) return;
+  void loadTeamMembers();
   try {
     const { conversations } = await api(`${orgBase()}/conversations`);
     setState({ conversations });
@@ -199,7 +222,7 @@ export async function loadInbox({ silent = false } = {}) {
     if (selectedId && isInboxVisible()) {
       const current = conversations.find((item) => item.id === selectedId);
       const opened = openedVersion;
-      if (current && opened && (String(current.lastMessageAt) !== String(opened.lastMessageAt) || current.status !== opened.status || current.aiEnabled !== opened.aiEnabled || current.stage !== opened.stage || current.paymentCheckPending !== opened.paymentCheckPending)) {
+      if (current && opened && (String(current.lastMessageAt) !== String(opened.lastMessageAt) || current.status !== opened.status || current.aiEnabled !== opened.aiEnabled || current.stage !== opened.stage || current.paymentCheckPending !== opened.paymentCheckPending || (current.assignedUserId || null) !== (opened.assignedUserId || null))) {
         await openConversation(selectedId, { refresh: true });
       }
     }
@@ -263,6 +286,7 @@ function senderLabel(message) {
   if (kind === "appointment_update") return { iconName: "calendar", text: "Rendez-vous : client prévenu" };
   if (kind === "appointment_reply") return { iconName: "calendar", text: "Réponse au rappel" };
   if (kind === "order_update") return { iconName: "truck", text: "Suivi de commande" };
+  if (kind === "order_receipt") return { iconName: "receipt", text: "Reçu envoyé" };
   if (kind === "review_thanks") return { iconName: "star", text: "Remerciement pour l’avis" };
   if (kind === "winback") return { iconName: "repeat", text: "Relance client inactif" };
   if (message.author === "HUMAN") return { iconName: "user", text: message.aiMeta?.sentBy || "Vous" };
@@ -411,6 +435,33 @@ function appointmentsMarkup(appointments) {
 }
 
 /** Fiche du client : coordonnées, suivi, informations collectées, commandes, rendez-vous, préférences. */
+/**
+ * « Confié à » : le propriétaire choisit qui reçoit les alertes de ce client ; un employé peut le prendre
+ * (« Je m'en occupe ») ou le rendre, et voit à qui il est confié.
+ */
+function assigneeMarkup(conversation) {
+  const me = myUserId();
+  const assigned = conversation.assignedUser || null;
+  const hint = `<small class="info-hint">Les alertes de ce client (commandes, paiements, demandes à parler à une personne) vont à la personne choisie, à la place du propriétaire.</small>`;
+  if (!isAgentSession()) {
+    const members = [...teamMembers];
+    if (assigned && !members.some((member) => member.id === assigned.id)) members.push({ id: assigned.id, name: assigned.name, role: "AGENT" });
+    if (members.length <= 1 && !assigned) {
+      return `<div class="info-field"><span class="info-label">Confié à</span><p class="info-hint">Ajoutez un employé (Réglages → Équipe) pour lui confier des clients : il recevra leurs alertes à votre place.</p></div>`;
+    }
+    const options = [`<option value="">Personne : vous recevez les alertes</option>`]
+      .concat(members.map((member) => `<option value="${escapeHtml(member.id)}" ${assigned?.id === member.id ? "selected" : ""}>${escapeHtml(member.name)}${member.id === me ? " (vous)" : member.role === "ADMIN" ? " (propriétaire)" : ""}</option>`));
+    return `<label class="info-field"><span class="info-label">Confié à</span><select id="assignee-select" aria-label="Membre de l'équipe à qui confier ce client">${options.join("")}</select>${hint}</label>`;
+  }
+  if (!assigned) {
+    return `<div class="info-field"><span class="info-label">Confié à</span><p class="info-hint">Personne pour l'instant.</p><button type="button" class="btn btn-sm btn-secondary" data-assign-self>${icon("user-check")}Je m'en occupe</button></div>`;
+  }
+  if (assigned.id === me) {
+    return `<div class="info-field"><span class="info-label">Confié à</span><p class="info-assignee">${icon("user-check", "icon-sm")}<b>Vous</b> : vous recevez ses alertes.</p><button type="button" class="btn btn-sm btn-ghost" data-assign-release>Rendre ce client</button></div>`;
+  }
+  return `<div class="info-field"><span class="info-label">Confié à</span><p class="info-assignee">${icon("user", "icon-sm")}<b>${escapeHtml(assigned.name)}</b></p></div>`;
+}
+
 function infoMarkup(conversation) {
   const name = contactName(conversation.contact);
   const isPhone = conversation.contact?.whatsappJid?.endsWith("@s.whatsapp.net");
@@ -442,6 +493,7 @@ function infoMarkup(conversation) {
         <label class="info-field"><span class="info-label">Étape du client</span>
           <select id="stage-select" aria-label="Étape de suivi du client">${stageOptions(conversation)}</select>
         </label>
+        ${assigneeMarkup(conversation)}
         ${interestMarkup(conversation)}
       </section>
 
@@ -652,6 +704,12 @@ function bindInfo(conversation) {
   if (stage) stage.onchange = (event) => changeStage(id, event.target.value);
   const optOut = $("#toggle-optout");
   if (optOut) optOut.onchange = () => toggleOptOut(id, optOut.checked);
+  const assignee = $("#assignee-select");
+  if (assignee) assignee.onchange = (event) => assign(id, event.target.value || null);
+  const take = $("[data-assign-self]", $("#detail-info"));
+  if (take) take.onclick = () => assign(id, myUserId());
+  const release = $("[data-assign-release]", $("#detail-info"));
+  if (release) release.onclick = () => assign(id, null);
   const close = $("#close-info");
   if (close) close.onclick = () => setInfoOpen(false);
   const copy = $("#copy-phone");
@@ -715,6 +773,22 @@ async function changeStage(id, stage) {
     showToast(error.message, "error");
   }
   $("#stage-select")?.blur();
+  await refreshAndReopen(id);
+}
+
+async function assign(id, userId) {
+  try {
+    const { assignment } = await api(`${orgBase()}/conversations/${id}/assignee`, { method: "PUT", body: JSON.stringify({ userId }) });
+    const name = assignment.assignedUser?.name;
+    const message = !userId
+      ? isAgentSession() ? "Client rendu : le propriétaire recevra de nouveau ses alertes." : "Plus confié à personne : vous recevez de nouveau ses alertes."
+      : userId === myUserId() ? "C'est noté : vous recevez désormais les alertes de ce client." : `Client confié à ${name} : ses alertes lui sont envoyées à votre place.`;
+    showToast(message, "success");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+  // La fiche n'est pas redessinée tant que le curseur y reste (voir openConversation) : on le sort.
+  if ($("#detail-info")?.contains(document.activeElement)) document.activeElement.blur();
   await refreshAndReopen(id);
 }
 

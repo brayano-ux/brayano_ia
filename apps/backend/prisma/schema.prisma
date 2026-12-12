@@ -45,6 +45,9 @@ model Organization {
   voiceNoteUsage           VoiceNoteUsage[]
   shopSettings             ShopSettings?
   shopCarts                ShopCart[]
+  promoCodes               PromoCode[]
+  statusSettings           StatusSettings?
+  statusPosts              StatusPost[]
   broadcasts               Broadcast[]
   billingPayments          BillingPayment[]
   billingSubscription      BillingSubscription?
@@ -127,6 +130,10 @@ model Product {
   active         Boolean  @default(true)
   /// En rupture : l'agent connaît l'article mais dit qu'il n'est pas disponible et ne le vend pas.
   outOfStock     Boolean  @default(false) @map("out_of_stock")
+  /// Quantité en stock (null : stock non suivi). Baisse à chaque commande ; à 0, l'article passe en rupture tout seul.
+  stockQuantity  Int?     @map("stock_quantity")
+  /// Le propriétaire est prévenu sur WhatsApp quand il en reste ce nombre ou moins.
+  lowStockAlert  Int      @default(3) @map("low_stock_alert")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -254,10 +261,13 @@ model User {
 
   /// Notifications sur le téléphone : catégories coupées par la personne (absent = tout reçu).
   pushPreferences Json? @map("push_preferences")
+  /// Numéro WhatsApp personnel (chiffres, indicatif compris) : reçoit les alertes des conversations confiées.
+  whatsappNumber  String? @map("whatsapp_number")
 
-  organization      Organization       @relation(fields: [organizationId], references: [id])
-  sessions          Session[]
-  pushSubscriptions PushSubscription[]
+  organization          Organization       @relation(fields: [organizationId], references: [id])
+  sessions              Session[]
+  pushSubscriptions     PushSubscription[]
+  assignedConversations Conversation[]     @relation("ConversationAssignee")
 
   @@index([organizationId])
   @@map("users")
@@ -439,11 +449,15 @@ model Conversation {
   lastReadAt          DateTime?           @map("last_read_at")
   followUpCount       Int                 @default(0) @map("follow_up_count")
   lastFollowUpAt      DateTime?           @map("last_follow_up_at")
+  /// Membre de l'équipe à qui le client est confié : il reçoit les alertes de cette conversation à la place du propriétaire.
+  assignedUserId      String?             @map("assigned_user_id")
+  assignedAt          DateTime?           @map("assigned_at")
   createdAt           DateTime            @default(now()) @map("created_at")
   updatedAt           DateTime            @updatedAt @map("updated_at")
 
   organization      Organization       @relation(fields: [organizationId], references: [id])
   contact           Contact            @relation(fields: [contactId], references: [id])
+  assignedUser      User?              @relation("ConversationAssignee", fields: [assignedUserId], references: [id], onDelete: SetNull)
   messages          Message[]
   aiRuns            AiRun[]
   prospectLeads     ProspectLead[]
@@ -452,6 +466,7 @@ model Conversation {
   @@index([organizationId])
   @@index([contactId])
   @@index([organizationId, stage])
+  @@index([assignedUserId])
   @@map("conversations")
 }
 
@@ -509,6 +524,9 @@ model ShopCart {
   usedAt          DateTime? @map("used_at")
   contactJid      String?   @map("contact_jid")
   orderId         String?   @unique @map("order_id")
+  /// Code promo saisi dans la boutique et réduction déjà déduite de `total`.
+  promoCode       String?   @map("promo_code")
+  discount        Int?
   createdAt       DateTime  @default(now()) @map("created_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -767,6 +785,8 @@ model OrderSettings {
   customerUpdates Boolean  @default(true) @map("customer_updates")
   /// Après la livraison, le client est invité à noter sa commande de 1 à 5.
   reviewRequests  Boolean  @default(true) @map("review_requests")
+  /// Reçu PDF envoyé au client sur WhatsApp quand la commande est payée ou livrée.
+  receipts        Boolean  @default(true)
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
@@ -798,6 +818,13 @@ model Order {
   shippedAt       DateTime?         @map("shipped_at")
   deliveredAt     DateTime?         @map("delivered_at")
   reviewRequestedAt DateTime?       @map("review_requested_at")
+  /// Quantités retirées du stock à l'enregistrement ([{productId, quantity}]) : remises en stock si la commande est annulée.
+  stockTaken      Json?             @map("stock_taken")
+  /// Code promo appliqué (« NOEL10 ») et réduction en FCFA, déjà déduite de `total`. Réduction null : prix inconnus.
+  promoCode       String?           @map("promo_code")
+  discount        Int?
+  /// Reçu PDF envoyé au client (une seule fois automatiquement ; le propriétaire peut le renvoyer).
+  receiptSentAt   DateTime?         @map("receipt_sent_at")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
@@ -1134,4 +1161,85 @@ model CreditSettings {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@map("credit_settings")
+}
+
+/// Code promo (« NOEL10 » : -10 %) valable dans la boutique en ligne et en conversation avec l'agent.
+model PromoCode {
+  id              String   @id @default(uuid())
+  organizationId  String   @map("organization_id")
+  /// En majuscules, sans espaces (« NOEL10 »).
+  code            String
+  /// Soit un pourcentage (1 à 90), soit un montant fixe en FCFA.
+  percentOff      Int?     @map("percent_off")
+  amountOff       Int?     @map("amount_off")
+  /// Montant minimum de la commande pour en profiter.
+  minTotal        Int?     @map("min_total")
+  /// Dernier jour inclus (AAAA-MM-JJ, heure locale de l'entreprise) ; null : sans fin.
+  endsOn          String?  @map("ends_on")
+  /// Nombre maximum de commandes ; null : illimité.
+  maxUses         Int?     @map("max_uses")
+  usedCount       Int      @default(0) @map("used_count")
+  /// Une seule commande par client.
+  oncePerCustomer Boolean  @default(false) @map("once_per_customer")
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code])
+  @@map("promo_codes")
+}
+
+/// Statut WhatsApp automatique : l'agent publie les nouveautés et les codes promo sur le statut du numéro de la boutique.
+model StatusSettings {
+  id             String   @id @default(uuid())
+  organizationId String   @unique @map("organization_id")
+  enabled        Boolean  @default(false)
+  /// Publier chaque nouveau produit (avec sa photo), quelques minutes après son ajout.
+  newProducts    Boolean  @default(true) @map("new_products")
+  /// Publier chaque nouveau code promo.
+  promos         Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("status_settings")
+}
+
+enum StatusPostState {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+/// Publication sur le statut WhatsApp : prévue (nouveau produit, code promo) ou publiée à la demande.
+model StatusPost {
+  id             String          @id @default(uuid())
+  organizationId String          @map("organization_id")
+  /// "product" | "promo" | "manual"
+  kind           String
+  productId      String?         @map("product_id")
+  promoCodeId    String?         @map("promo_code_id")
+  /// Texte publié (pour un produit ou un code, recalculé au moment de publier).
+  text           String
+  imageUrl       String?         @map("image_url")
+  /// Identifiant WhatsApp du statut publié : un client qui y répond parle de ce produit.
+  messageId      String?         @map("message_id")
+  state          StatusPostState @default(PENDING)
+  scheduledAt    DateTime        @map("scheduled_at")
+  sentAt         DateTime?       @map("sent_at")
+  /// Nombre de contacts à qui le statut a été montré.
+  audience       Int?
+  error          String?
+  createdAt      DateTime        @default(now()) @map("created_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([state, scheduledAt])
+  @@index([organizationId, createdAt])
+  @@index([messageId])
+  @@map("status_posts")
 }

@@ -397,6 +397,7 @@ export async function applyAiBooking(
           whenLabel,
           service: ("service" in decision ? decision.service : undefined) || agenda.serviceLabel,
         }),
+        { conversationId: context.conversationId },
       );
       const who = customerLabel(context.contactName, context.contactPhone);
       const service = ("service" in decision ? decision.service : undefined) || agenda.serviceLabel;
@@ -406,7 +407,7 @@ export async function applyAiBooking(
         body: [whenLabel, service].filter(Boolean).join(" · ") || "Voir le détail dans vos rendez-vous.",
         url: "#/rendez-vous",
         tag: `appointment-${context.conversationId}`,
-      });
+      }, { conversationId: context.conversationId });
     }
     return { ...describeBookingOutcome(decision, agenda.config.timezone), kind: decision.kind };
   } catch (error) {

@@ -4,6 +4,9 @@ import { recordOutboundMessage } from "../conversations/conversations.service.js
 import { prisma } from "../database/client.js";
 import { decideOrder, formatAmount, orderSignature, type OrderLine } from "../orders/order-logic.js";
 import { notifyNewOrder } from "../orders/orders.service.js";
+import { takeStockForOrder } from "../products/stock.service.js";
+import { promoLine } from "../promos/promo-logic.js";
+import { consumePromo } from "../promos/promos.service.js";
 import type { IncomingWhatsAppMessage, WhatsAppProvider } from "../whatsapp/whatsapp.types.js";
 import { publicShopUrl } from "./shop.service.js";
 import { findShopRef } from "./shop-rules.js";
@@ -28,10 +31,11 @@ function phoneFromJid(jid: string): string | null {
   return jid.endsWith("@s.whatsapp.net") ? jid.split("@")[0] ?? null : null;
 }
 
-export function buildShopReceipt(ref: string, order: { items: OrderLine[]; total: number | null; deliveryAddress: string }): string {
+export function buildShopReceipt(ref: string, order: { items: OrderLine[]; total: number | null; deliveryAddress: string; promoCode?: string | null; discount?: number | null }): string {
   return [
     `✅ Commande ${ref} bien reçue, merci !`,
     ...order.items.map((line) => `• ${line.quantity} × ${line.name}`),
+    ...(order.promoCode ? [promoLine({ code: order.promoCode, discount: order.discount ?? null })] : []),
     ...(order.total !== null ? [`Total : ${formatAmount(order.total)}`] : []),
     `📍 ${order.deliveryAddress}`,
     "Nous vous recontactons très vite pour confirmer la livraison.",
@@ -89,15 +93,19 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
 
   const items = cart.items as unknown as OrderLine[];
   // Le catalogue a pu changer depuis le panier (article retiré ou en rupture) : on vérifie avant d'enregistrer.
-  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true } });
+  const catalog = await prisma.product.findMany({ where: { organizationId, active: true }, select: { id: true, name: true, price: true, outOfStock: true, stockQuantity: true } });
   const check = decideOrder({
     request: { action: "create", items: items.map((line) => ({ productId: line.productId, quantity: line.quantity })), customerName: cart.customerName, address: cart.deliveryAddress },
     catalog,
   });
   if (check.kind !== "create") {
-    const what = check.kind === "out_of_stock" ? `${check.names.join(", ")} n'est plus en stock` : "un article n'est plus disponible";
+    const what = check.kind === "out_of_stock"
+      ? `${check.names.join(", ")} n'est plus en stock`
+      : check.kind === "not_enough_stock"
+        ? `il ne reste que ${check.lines.map((line) => `${line.available} × ${line.name}`).join(", ")}`
+        : "un article n'est plus disponible";
     await reply(context, message.fromJid, `Merci pour votre commande ${ref} ! Malheureusement, ${what}. Un responsable vous répond ici pour trouver une solution.`, { ...meta, actions: [{ type: "order", result: check.kind }] });
-    notifyNewOrder(organizationId, { customerName: cart.customerName, phone: phoneFromJid(message.fromJid), items, total: cart.total, address: cart.deliveryAddress, notes: `Panier ${ref} NON enregistré : ${what}. Répondez au client.`, tag: `shop-${ref}`, origin: "(à vérifier) depuis la boutique" });
+    notifyNewOrder(organizationId, { conversationId: context.conversation.id, customerName: cart.customerName, phone: phoneFromJid(message.fromJid), items, total: cart.total, address: cart.deliveryAddress, notes: `Panier ${ref} NON enregistré : ${what}. Répondez au client.`, tag: `shop-${ref}`, origin: "(à vérifier) depuis la boutique" });
     return true;
   }
 
@@ -115,6 +123,15 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
   }
 
   const phone = phoneFromJid(message.fromJid);
+  // Code promo du panier : promis au client, il est honoré ; un code « une fois par client » déjà utilisé est signalé au propriétaire.
+  let notes = cart.notes;
+  if (cart.promoCode) {
+    const reused = await prisma.promoCode.findUnique({ where: { organizationId_code: { organizationId, code: cart.promoCode } }, select: { oncePerCustomer: true } });
+    if (reused?.oncePerCustomer && (await prisma.order.count({ where: { organizationId, contactJid: message.fromJid, promoCode: cart.promoCode, status: { not: "CANCELLED" } } })) > 0) {
+      notes = [notes, `⚠️ Le code ${cart.promoCode} avait déjà été utilisé par ce client.`].filter(Boolean).join(" ");
+    }
+    await consumePromo(organizationId, cart.promoCode, { enforceLimit: false }).catch(() => false);
+  }
   const order = await prisma.order.create({
     data: {
       organizationId,
@@ -123,17 +140,21 @@ export async function tryClaimShopOrder(context: ClaimContext, message: Incoming
       customerName: cart.customerName,
       customerPhone: phone,
       deliveryAddress: cart.deliveryAddress,
-      notes: cart.notes,
+      notes,
       items: cart.items as object,
       total: cart.total,
+      promoCode: cart.promoCode,
+      discount: cart.discount,
       shopRef: ref,
       source: "AI",
     },
   });
   await prisma.shopCart.update({ where: { id: cart.id }, data: { orderId: order.id } });
+  await takeStockForOrder(organizationId, order.id, items);
   console.log(`🛍️ [shop:${organizationId}] Commande de la boutique enregistrée (réf. ${ref}).`);
-  notifyNewOrder(organizationId, { customerName: cart.customerName, phone, items, total: cart.total, address: cart.deliveryAddress, notes: cart.notes, tag: `order-${context.conversation.id}`, origin: "depuis la boutique" });
-  await reply(context, message.fromJid, buildShopReceipt(ref, { items, total: cart.total, deliveryAddress: cart.deliveryAddress }), { ...meta, actions: [{ type: "order", result: "create" }] });
+  const promo = cart.promoCode ? { code: cart.promoCode, discount: cart.discount } : null;
+  notifyNewOrder(organizationId, { conversationId: context.conversation.id, customerName: cart.customerName, phone, items, total: cart.total, address: cart.deliveryAddress, notes, tag: `order-${context.conversation.id}`, origin: "depuis la boutique", promo });
+  await reply(context, message.fromJid, buildShopReceipt(ref, { items, total: cart.total, deliveryAddress: cart.deliveryAddress, promoCode: cart.promoCode, discount: cart.discount }), { ...meta, actions: [{ type: "order", result: "create" }] });
   return true;
 }
 

@@ -1,6 +1,8 @@
 import { prisma } from "../database/client.js";
 import { AppError, ValidationError } from "../shared/errors.js";
 import { decideOrder, formatAmount, type CatalogProduct, type OrderLine } from "../orders/order-logic.js";
+import { describePromoRefusal } from "../promos/promo-logic.js";
+import { checkPromo } from "../promos/promos.service.js";
 import { cleanVisitorText, cutText, generateShopRef, generateViewToken, waLink } from "./shop-rules.js";
 
 /**
@@ -30,6 +32,8 @@ export interface CartBody {
   name?: unknown;
   address?: unknown;
   notes?: unknown;
+  /** Code promo saisi par le visiteur (facultatif). */
+  promo?: unknown;
   /** Champ piège invisible : rempli seulement par un robot. */
   website?: unknown;
 }
@@ -49,11 +53,12 @@ export function readCartItems(raw: unknown): Array<{ productId: string; quantity
 }
 
 /** Message prérempli que le client envoie sur WhatsApp : la référence d'abord (c'est elle que le serveur lit). */
-export function buildCartMessage(cart: { ref: string; items: OrderLine[]; total: number | null; customerName: string; deliveryAddress: string }): string {
+export function buildCartMessage(cart: { ref: string; items: OrderLine[]; total: number | null; customerName: string; deliveryAddress: string; promoCode?: string | null; discount?: number | null }): string {
   const lines = cart.items.map((line) => `• ${line.quantity} × ${cutText(line.name, 40)}`);
   return [
     `Commande ${cart.ref}`,
     ...lines,
+    ...(cart.promoCode ? [`Code promo ${cart.promoCode}${cart.discount != null ? ` : -${formatAmount(cart.discount)}` : ""}`] : []),
     ...(cart.total !== null ? [`Total : ${formatAmount(cart.total)}`] : []),
     `Livraison : ${cutText(cart.deliveryAddress, 80)}`,
     `Nom : ${cutText(cart.customerName, 40)}`,
@@ -80,6 +85,7 @@ export async function createShopCart(organizationId: string, catalog: CatalogPro
   const decision = decideOrder({ request: { action: "create", items, customerName, address, notes }, catalog });
   if (decision.kind === "unknown_product") throw new ValidationError("Un article n'est plus disponible. Actualisez la page puis refaites votre panier.");
   if (decision.kind === "out_of_stock") throw new ValidationError(`Plus en stock : ${decision.names.join(", ")}. Retirez-le de votre panier.`);
+  if (decision.kind === "not_enough_stock") throw new ValidationError(`Il ne reste que ${decision.lines.map((line) => `${line.available} × ${line.name}`).join(", ")}. Réduisez la quantité.`);
   if (decision.kind === "missing") {
     throw new ValidationError(decision.fields.includes("customerName") && decision.fields.includes("address")
       ? "Indiquez votre nom et votre quartier de livraison."
@@ -87,6 +93,15 @@ export async function createShopCart(organizationId: string, catalog: CatalogPro
   }
   if (decision.kind !== "create") throw new ValidationError("Panier invalide.");
   if (decision.total !== null && decision.total > CART_LIMITS.maxTotal) throw new ValidationError("Le total de ce panier est trop élevé. Contactez directement la boutique sur WhatsApp.");
+
+  // Code promo : vérifié maintenant (le visiteur voit tout de suite s'il est refusé), compté quand la commande arrive.
+  const promoText = cleanVisitorText(body.promo, 30);
+  let promo: { code: string; discount: number | null; total: number | null } | null = null;
+  if (promoText) {
+    const check = await checkPromo(organizationId, { code: promoText, subtotal: decision.total, now });
+    if (!check.ok) throw new ValidationError(describePromoRefusal(check).fr);
+    promo = check;
+  }
 
   const open = await prisma.shopCart.count({ where: { organizationId, usedAt: null, expiresAt: { gt: now } } });
   if (open >= CART_LIMITS.openPerShop) throw new AppError("Trop de paniers en attente sur cette boutique. Réessayez plus tard.", 429, "RATE_LIMITED");
@@ -99,7 +114,9 @@ export async function createShopCart(organizationId: string, catalog: CatalogPro
           ref: generateShopRef(),
           viewToken: generateViewToken(),
           items: decision.items as unknown as object,
-          total: decision.total,
+          total: promo ? promo.total ?? decision.total : decision.total,
+          promoCode: promo?.code ?? null,
+          discount: promo?.discount ?? null,
           customerName: decision.customerName,
           deliveryAddress: decision.address,
           notes: decision.notes,

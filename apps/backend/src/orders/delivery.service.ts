@@ -4,6 +4,9 @@ import { prisma } from "../database/client.js";
 import { NotFoundError, ValidationError } from "../shared/errors.js";
 import { formatWhatsAppNumber, normalizeWhatsAppNumber } from "../shared/phone.js";
 import { REVIEW_REQUEST_LINE } from "../reviews/reviews.service.js";
+import { releaseStockForOrder, takeStockForOrder } from "../products/stock.service.js";
+import { consumePromo, releasePromo } from "../promos/promos.service.js";
+import { sendOrderReceipt } from "./receipt.service.js";
 import { formatAmount } from "./order-logic.js";
 
 /**
@@ -146,6 +149,15 @@ export async function changeOrderStatus(
     },
     include: { courier: { select: { id: true, name: true, phone: true } } },
   });
+  // Annulée : les articles retournent en stock ; réactivée : ils en sortent à nouveau.
+  if (changed && input.status === "CANCELLED") {
+    await releaseStockForOrder(organizationId, orderId);
+    await releasePromo(organizationId, found.promoCode);
+  }
+  if (changed && found.status === "CANCELLED") {
+    await takeStockForOrder(organizationId, orderId, order.items);
+    if (found.promoCode) await consumePromo(organizationId, found.promoCode, { enforceLimit: false }).catch(() => false);
+  }
 
   let customerNotified = false;
   // Annulée par le propriétaire (le client qui annule lui-même passe par l'agent, qui lui répond déjà).
@@ -172,7 +184,9 @@ export async function changeOrderStatus(
       if (customerNotified && askReview) await prisma.order.update({ where: { id: orderId }, data: { reviewRequestedAt: now } });
     }
   }
-  return { order, customerNotified };
+  // Livrée : le reçu part juste après le message « livrée » (une seule fois, s'il n'est pas déjà parti au paiement).
+  const receiptSent = changed && input.status === "DELIVERED" ? await sendOrderReceipt(organizationId, orderId, "delivered", now) : false;
+  return { order, customerNotified, receiptSent };
 }
 
 /** Commande en cours la plus récente d'un client nommé par le propriétaire (« la commande de Paul »). */

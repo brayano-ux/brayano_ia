@@ -9,6 +9,7 @@ import { runDailyReports } from "../owner-control/daily-report.job.js";
 import { runMorningDigests } from "../owner-control/morning-digest.job.js";
 import { runCreditReminders } from "../credits/credit-reminders.job.js";
 import { runWinbacks } from "../loyalty/winback.job.js";
+import { runStatusPosts } from "../status/status.service.js";
 import { runAppointmentReminders } from "../appointments/appointment-reminders.job.js";
 import { runWhatsAppConnectReminders } from "../notifications/whatsapp-connect-reminders.js";
 
@@ -55,6 +56,13 @@ async function tick() {
       return 0;
     });
     if (winbacks) console.log(`💌 ${winbacks} client(s) inactif(s) relancé(s).`);
+
+    // Statut WhatsApp automatique : nouveautés et codes promo prévus (si le commerçant l'a activé).
+    const statuses = await runStatusPosts().catch((error) => {
+      console.error("❌ Publication des statuts WhatsApp impossible :", error);
+      return 0;
+    });
+    if (statuses) console.log(`📣 ${statuses} statut(s) WhatsApp publié(s).`);
 
     // Bilan du soir sur WhatsApp, à l'heure choisie par chaque entreprise.
     const reports = await runDailyReports(whatsappBroadcastDeps).catch((error) => {

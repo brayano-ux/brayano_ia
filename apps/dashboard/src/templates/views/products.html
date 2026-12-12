@@ -73,6 +73,19 @@
           </label>
         </div>
 
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Quantité en stock <span class="optional">facultatif</span></span>
+            <input id="product-stock" type="number" inputmode="numeric" min="0" max="1000000" step="1" placeholder="Ex. 12" />
+            <span class="hint">Baisse toute seule à chaque commande. Vide : pas de comptage.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Me prévenir quand il en reste</span>
+            <input id="product-stock-alert" type="number" inputmode="numeric" min="0" max="10000" step="1" value="3" />
+            <span class="hint">Alerte sur WhatsApp. À 0, l’article passe en rupture.</span>
+          </label>
+        </div>
+
         <label id="product-active-label" class="switch product-active-label hidden">
           <input id="product-active" type="checkbox" checked />
           <span class="switch-track" aria-hidden="true"></span>

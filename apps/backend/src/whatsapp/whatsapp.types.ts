@@ -73,8 +73,15 @@ export interface WhatsAppProvider {
   /** Renvoie l'identifiant WhatsApp du message envoyé (permet de retrouver plus tard à quel produit cette photo correspond). */
   sendImage(jid: string, imageUrl: string, caption?: string): Promise<string>;
   sendLocation(jid: string, latitude: number, longitude: number, label?: string): Promise<void>;
+  /** Envoie un fichier (reçu PDF…), affiché comme un document joint avec son nom. */
+  sendDocument?(jid: string, data: Buffer, fileName: string, mimeType: string, caption?: string): Promise<void>;
   /** Envoie une note vocale (OGG/Opus mono), affichée comme un vocal enregistré au micro. */
   sendVoiceNote?(jid: string, audio: Buffer, seconds: number): Promise<void>;
+  /**
+   * Publie un statut WhatsApp (photo + légende, ou texte sur fond coloré), montré aux contacts de `audience`
+   * (identifiants WhatsApp). Le numéro de la boutique voit aussi son propre statut.
+   */
+  postStatus?(content: WhatsAppStatusContent, audience: string[]): Promise<string>;
   /** Affiche « en train d'enregistrer… » pendant la préparation d'un vocal ; best-effort, jamais bloquant. */
   sendRecordingIndicator?(jid: string): Promise<void>;
   onMessage(handler: (message: IncomingWhatsAppMessage) => void): void;
@@ -85,4 +92,11 @@ export interface WhatsAppProvider {
   /** Numéro (JID @s.whatsapp.net) derrière un identifiant masqué « @lid », si WhatsApp l'a déjà fait connaître ; null sinon. */
   phoneJidForLid?(jid: string): Promise<string | null>;
   onConnectionUpdate(handler: (update: ConnectionUpdatePayload) => void): void;
+}
+
+/** Contenu d'un statut WhatsApp : une photo avec légende, ou un texte seul sur fond coloré. */
+export interface WhatsAppStatusContent {
+  text: string;
+  imageUrl?: string | null | undefined;
+  backgroundColor?: string | undefined;
 }

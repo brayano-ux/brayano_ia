@@ -257,3 +257,18 @@ export type CreditReminder = Prisma.CreditReminderModel
  * 
  */
 export type CreditSettings = Prisma.CreditSettingsModel
+/**
+ * Model PromoCode
+ * Code promo (« NOEL10 » : -10 %) valable dans la boutique en ligne et en conversation avec l'agent.
+ */
+export type PromoCode = Prisma.PromoCodeModel
+/**
+ * Model StatusSettings
+ * Statut WhatsApp automatique : l'agent publie les nouveautés et les codes promo sur le statut du numéro de la boutique.
+ */
+export type StatusSettings = Prisma.StatusSettingsModel
+/**
+ * Model StatusPost
+ * Publication sur le statut WhatsApp : prévue (nouveau produit, code promo) ou publiée à la demande.
+ */
+export type StatusPost = Prisma.StatusPostModel

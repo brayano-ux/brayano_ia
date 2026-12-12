@@ -26,12 +26,15 @@ const AGENT_RULES: Rule[] = [
   // Répondre aux clients, étiqueter, corriger une réponse, marquer comme lu, essayer l'assistant
   { methods: ["POST"], pattern: new RegExp(`${ORG}/conversations/[^/?]+/(?:reply|read|stage|ai/enable|ai/disable|opt-out|payment-check)(?:\\?.*)?$`) },
   { methods: ["POST"], pattern: new RegExp(`${ORG}/conversations/[^/?]+/messages/[^/?]+/correct(?:\\?.*)?$`) },
+  // Prendre un client (« Je m'en occupe ») ou le rendre : le service refuse de le confier à quelqu'un d'autre.
+  { methods: ["PUT"], pattern: new RegExp(`${ORG}/conversations/[^/?]+/assignee(?:\\?.*)?$`) },
   { methods: ["POST"], pattern: new RegExp(`${ORG}/ai-test/reply(?:\\?.*)?$`) },
   // Commandes et rendez-vous (pas leurs réglages)
   { methods: ["PUT"], pattern: new RegExp(`${ORG}/orders/(?!settings(?:[/?]|$))[^/?]+(?:/payment)?(?:\\?.*)?$`) },
   { methods: ["POST"], pattern: new RegExp(`${ORG}/appointments(?:\\?.*)?$`) },
   { methods: ["GET"], pattern: new RegExp(`${ORG}/couriers(?:\\?.*)?$`) },
   { methods: ["POST"], pattern: new RegExp(`${ORG}/orders/[^/?]+/loyalty-reward(?:\\?.*)?$`) },
+  { methods: ["POST"], pattern: new RegExp(`${ORG}/orders/[^/?]+/receipt(?:\\?.*)?$`) },
   { methods: ["PUT"], pattern: new RegExp(`${ORG}/appointments/(?!settings(?:[/?]|$))[^/?]+(?:\\?.*)?$`) },
   // Cahier de crédit : consulter, ajouter un client, noter une dette ou un paiement (pas annuler, supprimer ni régler les rappels)
   { methods: ["GET"], pattern: new RegExp(`${ORG}/credits(?:/customers/[^/?]+)?(?:\\?.*)?$`) },

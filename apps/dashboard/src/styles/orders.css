@@ -44,6 +44,7 @@
 .payment-form-actions { display: flex; gap: var(--space-2); }
 .order-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: 10px var(--space-4) 10px var(--space-3); border-top: 1px solid var(--border-soft); }
 .order-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-left: auto; }
+.order-links { display: flex; gap: 2px; flex-wrap: wrap; }
 
 /* Livraison et fidélité */
 .ship-form { grid-template-columns: minmax(0, 1fr) auto; }

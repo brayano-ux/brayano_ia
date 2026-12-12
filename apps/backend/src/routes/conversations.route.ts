@@ -18,7 +18,8 @@ import { prisma } from "../database/client.js";
 import { setContactOptOut } from "../contacts/contacts.service.js";
 import { requireAuth } from "./auth.route.js";
 import { withConversationSendLock } from "../conversations/conversation-send-lock.js";
-import { NotFoundError, ValidationError, WhatsAppNotConnectedError } from "../shared/errors.js";
+import { AppError, NotFoundError, ValidationError, WhatsAppNotConnectedError } from "../shared/errors.js";
+import { assignConversation } from "../team/assignment.service.js";
 import { sendWhatsAppMessageForOrg } from "../whatsapp/whatsapp.registry.js";
 
 const stageBodySchema = z.object({
@@ -101,6 +102,17 @@ export async function conversationsRoute(app: FastifyInstance) {
     await getOwnedConversationOrThrow(orgId, id);
     await setPaymentCheckPending(id, parsed.data.pending);
     return { paymentCheckPending: parsed.data.pending };
+  });
+
+  // Confier le client à un membre de l'équipe (null : le reprendre). Un employé peut seulement le prendre ou le rendre.
+  app.put("/organizations/:orgId/conversations/:id/assignee", async (request) => {
+    const { orgId, id } = request.params as { orgId: string; id: string };
+    const parsed = z.object({ userId: z.string().uuid().nullable() }).safeParse(request.body);
+    if (!parsed.success) throw new ValidationError("Membre de l'équipe invalide.");
+    const session = await requireAuth(request.headers.authorization);
+    if (!session) throw new AppError("Session expirée. Reconnectez-vous.", 401, "UNAUTHORIZED");
+    const assignment = await assignConversation(orgId, id, parsed.data.userId, { userId: session.userId, role: session.role });
+    return { assignment };
   });
 
   app.post("/organizations/:orgId/conversations/:id/stage", async (request) => {

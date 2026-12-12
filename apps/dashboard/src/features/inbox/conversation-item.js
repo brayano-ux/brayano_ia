@@ -3,6 +3,7 @@ import { formatListTime, formatPhone } from "../../utils/format.js";
 import { previewOf, STAGE_LABELS, STAGE_TONES } from "../../utils/labels.js";
 import { avatarMarkup } from "../../ui/avatar.js";
 import { icon } from "../../ui/icons.js";
+import { readSession } from "../../services/storage.js";
 
 /**
  * Rendu partagé d'une ligne de conversation, utilisé à la fois par l'accueil (dernières conversations)
@@ -56,6 +57,10 @@ export function conversationMarkup(item, { activeId } = {}) {
   if (item.status === "HUMAN_HANDOFF") tags.push(`<span class="badge warning">${icon("hand")}Attend une personne</span>`);
   else if (item.status === "CLOSED") tags.push('<span class="badge neutral">Fermée</span>');
   else if (!item.aiEnabled) tags.push(`<span class="badge neutral">${icon("pause")}Agent en pause</span>`);
+  if (item.assignedUser) {
+    const mine = item.assignedUser.id === readSession()?.userId;
+    tags.push(`<span class="badge info" title="Client confié à ${mine ? "vous" : escapeHtml(item.assignedUser.name)} : ${mine ? "vous recevez" : "cette personne reçoit"} ses alertes">${icon("user-check")}${mine ? "À moi" : escapeHtml(item.assignedUser.name)}</span>`);
+  }
   if (item.paymentCheckPending) tags.push(`<span class="badge warning" title="Le client a envoyé une preuve de paiement">${icon("receipt")}Paiement à vérifier</span>`);
   if (item.startedFromAd) tags.push(`<span class="badge violet" title="Ce client est arrivé en cliquant sur une publicité Facebook ou Instagram">${icon("megaphone")}Publicité</span>`);
   if (item.contact?.optedOut) tags.push(`<span class="badge neutral" title="Ce client a demandé à ne plus recevoir d'annonces">${icon("bell-off")}STOP</span>`);

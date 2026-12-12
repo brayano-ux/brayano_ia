@@ -48,6 +48,31 @@
     <div class="form-actions"><button type="submit" class="btn btn-primary" id="shop-save">Enregistrer</button></div>
   </form>
 
+  <section class="card card-pad stack" aria-labelledby="promo-title">
+    <div class="promo-head">
+      <div class="pane-head"><h2 id="promo-title">Codes promo</h2><p>Vos clients donnent le code à l’agent en commandant, ou le saisissent dans la boutique : la réduction est calculée toute seule. Partagez-le sur votre statut ou dans un message groupé.</p></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="promo-add"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>Créer un code</button>
+    </div>
+    <form id="promo-form" class="promo-form hidden" novalidate>
+      <div class="field-row">
+        <label class="field"><span class="field-label">Code</span><input id="promo-code" type="text" maxlength="20" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="Ex. NOEL10" required /></label>
+        <div class="field"><span class="field-label" id="promo-value-label">Réduction</span>
+          <span class="promo-value"><input id="promo-value" type="number" inputmode="numeric" min="1" step="1" placeholder="10" aria-labelledby="promo-value-label" required /><select id="promo-kind" aria-label="Type de réduction"><option value="percent">%</option><option value="amount">FCFA</option></select></span>
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="field-label">Jusqu’au <span class="optional">facultatif</span></span><input id="promo-ends" type="date" /></label>
+        <label class="field"><span class="field-label">Commandes au maximum <span class="optional">facultatif</span></span><input id="promo-max" type="number" inputmode="numeric" min="1" step="1" placeholder="Illimité" /></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="field-label">Achat minimum <span class="optional">facultatif</span></span><input id="promo-min" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex. 20000" /></label>
+        <label class="switch promo-once"><input id="promo-once" type="checkbox" /><span class="switch-track" aria-hidden="true"></span><span class="info-switch-text"><b>Une fois par client</b><small>Idéal pour un code de bienvenue.</small></span></label>
+      </div>
+      <div class="form-actions"><button type="button" class="btn btn-secondary" id="promo-cancel">Annuler</button><button type="submit" class="btn btn-primary" id="promo-save">Créer le code</button></div>
+    </form>
+    <div id="promo-list"></div>
+  </section>
+
   <section class="card card-pad stack" aria-labelledby="reviews-title">
     <div class="pane-head"><h2 id="reviews-title">Avis clients</h2><p>Après chaque livraison, l’agent demande une note de 1 à 5. Les avis visibles s’affichent en haut de votre boutique.</p></div>
     <div id="shop-reviews"></div>

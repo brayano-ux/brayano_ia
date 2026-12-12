@@ -1,4 +1,5 @@
 import { publicReviews } from "../reviews/reviews.service.js";
+import { countActivePromoCodes } from "../promos/promos.service.js";
 import { randomBytes } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -58,6 +59,7 @@ export async function shopRoute(app: FastifyInstance) {
     const shop = await loadPublicShop(slug.toLowerCase());
     if (!shop) return notFound(reply, request);
     const reviews = await publicReviews(shop.settings.organizationId).catch(() => null);
+    const promoEnabled = (await countActivePromoCodes(shop.settings.organizationId).catch(() => 0)) > 0;
     return sendHtml(reply, 200, (nonce) => renderShopPage({
       shopName: shop.organizationName,
       slug: shop.settings.slug,
@@ -67,6 +69,7 @@ export async function shopRoute(app: FastifyInstance) {
       products: shop.products,
       phone: shop.number.phone,
       reviews,
+      promoEnabled,
     }, nonce));
   });
 
@@ -110,6 +113,8 @@ export async function shopRoute(app: FastifyInstance) {
       ref: cart.ref,
       items,
       total: cart.total,
+      promoCode: cart.promoCode,
+      discount: cart.discount,
       deliveryAddress: cart.deliveryAddress,
       whatsappLink: shop?.number.phone ? cartWhatsAppLink(shop.number.phone, { ...cart, items }) : null,
       used: Boolean(cart.usedAt),

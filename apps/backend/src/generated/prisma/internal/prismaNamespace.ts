@@ -443,7 +443,10 @@ export const ModelName = {
   CreditCustomer: 'CreditCustomer',
   CreditEntry: 'CreditEntry',
   CreditReminder: 'CreditReminder',
-  CreditSettings: 'CreditSettings'
+  CreditSettings: 'CreditSettings',
+  PromoCode: 'PromoCode',
+  StatusSettings: 'StatusSettings',
+  StatusPost: 'StatusPost'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -459,7 +462,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "shopSettings" | "shopCart" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "loyaltySettings" | "loyaltyRedemption" | "customerWinback" | "review" | "courier" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings"
+    modelProps: "organization" | "aiSettings" | "product" | "productImage" | "sentProductImage" | "chariowPulseDelivery" | "billingPayment" | "billingSubscription" | "user" | "pushSubscription" | "allowedEmail" | "signupVerification" | "passwordResetVerification" | "session" | "whatsAppAccount" | "contact" | "ignoredContact" | "conversation" | "shopSettings" | "shopCart" | "voiceNoteUsage" | "aiRun" | "message" | "location" | "responsible" | "organizationRoutingSettings" | "prospectLead" | "appointmentSettings" | "appointment" | "orderSettings" | "order" | "loyaltySettings" | "loyaltyRedemption" | "customerWinback" | "review" | "courier" | "aiCorrection" | "broadcast" | "broadcastRecipient" | "landingPageView" | "managerNumber" | "agentNotice" | "ownerControlSettings" | "creditCustomer" | "creditEntry" | "creditReminder" | "creditSettings" | "promoCode" | "statusSettings" | "statusPost"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3941,6 +3944,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PromoCode: {
+      payload: Prisma.$PromoCodePayload<ExtArgs>
+      fields: Prisma.PromoCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PromoCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PromoCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        findFirst: {
+          args: Prisma.PromoCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PromoCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        findMany: {
+          args: Prisma.PromoCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        create: {
+          args: Prisma.PromoCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        createMany: {
+          args: Prisma.PromoCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PromoCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        delete: {
+          args: Prisma.PromoCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        update: {
+          args: Prisma.PromoCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.PromoCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PromoCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PromoCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.PromoCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        aggregate: {
+          args: Prisma.PromoCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePromoCode>
+        }
+        groupBy: {
+          args: Prisma.PromoCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PromoCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoCodeCountAggregateOutputType> | number
+        }
+      }
+    }
+    StatusSettings: {
+      payload: Prisma.$StatusSettingsPayload<ExtArgs>
+      fields: Prisma.StatusSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StatusSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StatusSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.StatusSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StatusSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.StatusSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.StatusSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.StatusSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StatusSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.StatusSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        update: {
+          args: Prisma.StatusSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.StatusSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StatusSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StatusSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.StatusSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.StatusSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStatusSettings>
+        }
+        groupBy: {
+          args: Prisma.StatusSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StatusSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StatusSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StatusSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    StatusPost: {
+      payload: Prisma.$StatusPostPayload<ExtArgs>
+      fields: Prisma.StatusPostFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StatusPostFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StatusPostFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        findFirst: {
+          args: Prisma.StatusPostFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StatusPostFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        findMany: {
+          args: Prisma.StatusPostFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>[]
+        }
+        create: {
+          args: Prisma.StatusPostCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        createMany: {
+          args: Prisma.StatusPostCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StatusPostCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>[]
+        }
+        delete: {
+          args: Prisma.StatusPostDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        update: {
+          args: Prisma.StatusPostUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        deleteMany: {
+          args: Prisma.StatusPostDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StatusPostUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StatusPostUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>[]
+        }
+        upsert: {
+          args: Prisma.StatusPostUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StatusPostPayload>
+        }
+        aggregate: {
+          args: Prisma.StatusPostAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStatusPost>
+        }
+        groupBy: {
+          args: Prisma.StatusPostGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StatusPostGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StatusPostCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StatusPostCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4055,6 +4280,8 @@ export const ProductScalarFieldEnum = {
   imageUrl: 'imageUrl',
   active: 'active',
   outOfStock: 'outOfStock',
+  stockQuantity: 'stockQuantity',
+  lowStockAlert: 'lowStockAlert',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4146,7 +4373,8 @@ export const UserScalarFieldEnum = {
   active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  pushPreferences: 'pushPreferences'
+  pushPreferences: 'pushPreferences',
+  whatsappNumber: 'whatsappNumber'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -4284,6 +4512,8 @@ export const ConversationScalarFieldEnum = {
   lastReadAt: 'lastReadAt',
   followUpCount: 'followUpCount',
   lastFollowUpAt: 'lastFollowUpAt',
+  assignedUserId: 'assignedUserId',
+  assignedAt: 'assignedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4319,6 +4549,8 @@ export const ShopCartScalarFieldEnum = {
   usedAt: 'usedAt',
   contactJid: 'contactJid',
   orderId: 'orderId',
+  promoCode: 'promoCode',
+  discount: 'discount',
   createdAt: 'createdAt'
 } as const
 
@@ -4487,6 +4719,7 @@ export const OrderSettingsScalarFieldEnum = {
   enabled: 'enabled',
   customerUpdates: 'customerUpdates',
   reviewRequests: 'reviewRequests',
+  receipts: 'receipts',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4516,6 +4749,10 @@ export const OrderScalarFieldEnum = {
   shippedAt: 'shippedAt',
   deliveredAt: 'deliveredAt',
   reviewRequestedAt: 'reviewRequestedAt',
+  stockTaken: 'stockTaken',
+  promoCode: 'promoCode',
+  discount: 'discount',
+  receiptSentAt: 'receiptSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4749,6 +4986,58 @@ export const CreditSettingsScalarFieldEnum = {
 } as const
 
 export type CreditSettingsScalarFieldEnum = (typeof CreditSettingsScalarFieldEnum)[keyof typeof CreditSettingsScalarFieldEnum]
+
+
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  code: 'code',
+  percentOff: 'percentOff',
+  amountOff: 'amountOff',
+  minTotal: 'minTotal',
+  endsOn: 'endsOn',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  oncePerCustomer: 'oncePerCustomer',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const StatusSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  enabled: 'enabled',
+  newProducts: 'newProducts',
+  promos: 'promos',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StatusSettingsScalarFieldEnum = (typeof StatusSettingsScalarFieldEnum)[keyof typeof StatusSettingsScalarFieldEnum]
+
+
+export const StatusPostScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  productId: 'productId',
+  promoCodeId: 'promoCodeId',
+  text: 'text',
+  imageUrl: 'imageUrl',
+  messageId: 'messageId',
+  state: 'state',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  audience: 'audience',
+  error: 'error',
+  createdAt: 'createdAt'
+} as const
+
+export type StatusPostScalarFieldEnum = (typeof StatusPostScalarFieldEnum)[keyof typeof StatusPostScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5189,6 +5478,20 @@ export type EnumCreditEntrySourceFieldRefInput<$PrismaModel> = FieldRefInputType
 export type ListEnumCreditEntrySourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditEntrySource[]'>
     
 
+
+/**
+ * Reference to a field of type 'StatusPostState'
+ */
+export type EnumStatusPostStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusPostState'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusPostState[]'
+ */
+export type ListEnumStatusPostStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusPostState[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -5387,6 +5690,9 @@ export type GlobalOmitConfig = {
   creditEntry?: Prisma.CreditEntryOmit
   creditReminder?: Prisma.CreditReminderOmit
   creditSettings?: Prisma.CreditSettingsOmit
+  promoCode?: Prisma.PromoCodeOmit
+  statusSettings?: Prisma.StatusSettingsOmit
+  statusPost?: Prisma.StatusPostOmit
 }
 
 /* Types for Logging */

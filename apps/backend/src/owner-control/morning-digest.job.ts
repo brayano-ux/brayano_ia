@@ -1,6 +1,7 @@
 import { addDays, formatLocalDate, formatLocalTime, isValidTimezone, zonedTimeToUtc } from "../appointments/availability.js";
 import { prisma } from "../database/client.js";
 import { formatAmount } from "../orders/order-logic.js";
+import { listLowStock } from "../products/stock.service.js";
 import { formatWhatsAppNumber } from "../shared/phone.js";
 import { ownerRecipients } from "./owner-alerts.js";
 
@@ -31,6 +32,8 @@ export interface MorningDigestData {
   newOrders: number;
   waiting: Array<{ name: string | null; phone: string | null }>;
   paymentsToCheck: number;
+  /** Articles dont le stock compté est à leur seuil ou en dessous. */
+  lowStock?: Array<{ name: string; quantity: number }>;
 }
 
 export function isDigestDue(input: { hour: number; localTime: string; today: string; lastDay: string | null }): boolean {
@@ -51,7 +54,7 @@ function more(total: number) {
 
 /** Vrai s'il y a quelque chose à dire ce matin. */
 export function hasDigestContent(data: MorningDigestData) {
-  return Boolean(data.appointments?.length || data.deliveries.length || data.newOrders || data.waiting.length || data.paymentsToCheck);
+  return Boolean(data.appointments?.length || data.deliveries.length || data.newOrders || data.waiting.length || data.paymentsToCheck || data.lowStock?.length);
 }
 
 export function buildMorningDigestText(data: MorningDigestData): string {
@@ -81,6 +84,10 @@ export function buildMorningDigestText(data: MorningDigestData): string {
     parts.push(`🧾 ${data.paymentsToCheck} preuve${data.paymentsToCheck > 1 ? "s" : ""} de paiement à vérifier.`);
   }
 
+  if (data.lowStock?.length) {
+    parts.push(`📦 *Stock à refaire (${data.lowStock.length})*\n${data.lowStock.slice(0, MAX_LINES).map((item) => `• ${item.name} : ${item.quantity > 0 ? `plus que ${item.quantity}` : "épuisé"}`).join("\n")}${more(data.lowStock.length)}`);
+  }
+
   parts.push("Bonne journée ! Écrivez « mes rendez-vous de demain » ou « aide » pour la suite.");
   return parts.join("\n\n");
 }
@@ -93,7 +100,7 @@ function leadName(leadData: unknown): string | null {
 
 export async function collectMorningDigest(organizationId: string, now: Date, timezone: string): Promise<MorningDigestData> {
   const today = formatLocalDate(now, timezone);
-  const [organization, agenda, deliveries, newOrders, waiting, paymentsToCheck] = await Promise.all([
+  const [organization, agenda, deliveries, newOrders, waiting, paymentsToCheck, lowStock] = await Promise.all([
     prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } }),
     prisma.appointmentSettings.findUnique({ where: { organizationId }, select: { enabled: true, timezone: true } }),
     prisma.order.findMany({
@@ -110,6 +117,7 @@ export async function collectMorningDigest(organizationId: string, now: Date, ti
       select: { leadData: true, contact: { select: { displayName: true, whatsappJid: true } } },
     }),
     prisma.conversation.count({ where: { organizationId, paymentCheckPending: true } }),
+    listLowStock(organizationId),
   ]);
 
   let appointments: MorningDigestData["appointments"] = null;
@@ -149,6 +157,7 @@ export async function collectMorningDigest(organizationId: string, now: Date, ti
       };
     }),
     paymentsToCheck,
+    lowStock,
   };
 }
 

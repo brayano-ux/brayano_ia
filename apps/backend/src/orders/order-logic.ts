@@ -20,6 +20,8 @@ const orderCreateSchema = z.object({
   phone: z.string().trim().max(40).optional(),
   address: z.string().trim().max(400).optional(),
   notes: z.string().trim().max(500).optional(),
+  /** Code promo donné par le client, tel quel : le serveur le vérifie et calcule la réduction. */
+  promoCode: z.string().trim().max(40).optional(),
 });
 
 /** Annulation de la dernière commande du client : le serveur retrouve la commande lui-même. */
@@ -42,6 +44,8 @@ export interface CatalogProduct {
   price: string | null;
   /** En rupture : l'article reste connu mais ne peut pas être commandé. */
   outOfStock?: boolean;
+  /** Quantité en stock quand elle est suivie (null : pas de limite). */
+  stockQuantity?: number | null;
 }
 
 export interface OrderLine {
@@ -65,10 +69,14 @@ export type OrderDecision =
       address: string;
       phone: string | null;
       notes: string | null;
+      /** Code promo appliqué (total déjà réduit). */
+      promo?: { code: string; discount: number | null } | undefined;
     }
   | { kind: "missing"; fields: Array<"address" | "customerName"> }
   | { kind: "unknown_product" }
-  | { kind: "out_of_stock"; names: string[] };
+  | { kind: "out_of_stock"; names: string[] }
+  /** Stock suivi insuffisant : il en reste moins que demandé. */
+  | { kind: "not_enough_stock"; lines: Array<{ name: string; available: number }> };
 
 /** « 25 000 FCFA » → 25000. Plusieurs nombres (fourchette) ou aucun → null. */
 export function parsePrice(value: string | null | undefined): number | null {
@@ -116,8 +124,12 @@ export function decideOrder(input: {
     quantities.set(item.productId, Math.min(999, (quantities.get(item.productId) ?? 0) + item.quantity));
   }
 
-  const unavailable = [...quantities.keys()].map((productId) => byId.get(productId)!).filter((product) => product.outOfStock);
+  const unavailable = [...quantities.keys()].map((productId) => byId.get(productId)!).filter((product) => product.outOfStock || product.stockQuantity === 0);
   if (unavailable.length) return { kind: "out_of_stock", names: unavailable.map((product) => product.name) };
+  const short = [...quantities.entries()]
+    .map(([productId, quantity]) => ({ product: byId.get(productId)!, quantity }))
+    .filter(({ product, quantity }) => product.stockQuantity != null && quantity > product.stockQuantity);
+  if (short.length) return { kind: "not_enough_stock", lines: short.map(({ product }) => ({ name: product.name, available: product.stockQuantity ?? 0 })) };
 
   const items: OrderLine[] = [...quantities.entries()].map(([productId, quantity]) => {
     const product = byId.get(productId)!;
@@ -185,7 +197,7 @@ export function describeOrderOutcome(
       return {
         appendToReply: `✅ Commande enregistrée / Order recorded :\n${decision.items
           .map((line) => `• ${line.quantity} × ${line.name}`)
-          .join("\n")}${decision.total !== null ? `\nTotal : ${formatAmount(decision.total)}` : ""}\n📍 ${decision.address}`,
+          .join("\n")}${decision.promo ? `\n🎁 Code ${decision.promo.code} : ${decision.promo.discount !== null ? `-${formatAmount(decision.promo.discount)}` : "réduction appliquée par la boutique"}` : ""}${decision.total !== null ? `\nTotal : ${formatAmount(decision.total)}` : ""}\n📍 ${decision.address}`,
         replaceReply: null,
       };
     case "already_created":
@@ -203,6 +215,13 @@ export function describeOrderOutcome(
         appendToReply: null,
         replaceReply: "Je n'ai pas pu identifier ce produit dans notre catalogue. Pouvez-vous préciser lequel ? / I couldn't match that product in our catalogue. Which one do you mean?",
       };
+    case "not_enough_stock": {
+      const fr = decision.lines.map((line) => `${line.available} × ${line.name}`).join(", ");
+      return {
+        appendToReply: null,
+        replaceReply: `Désolé, il ne reste que ${fr} en stock : je ne peux pas enregistrer plus. Voulez-vous cette quantité ? / Sorry, only ${fr} left in stock. Would you like that quantity instead?`,
+      };
+    }
     case "out_of_stock": {
       const names = decision.names.join(", ");
       const many = decision.names.length > 1;

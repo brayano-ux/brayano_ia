@@ -40,7 +40,7 @@ export async function loadRole() {
     const role = me.user?.role === "AGENT" ? "AGENT" : "ADMIN";
     const session = readSession();
     const platformAdmin = me.user?.platformAdmin === true;
-    if (session) writeSession({ ...session, role, name: me.user?.name || null, platformAdmin });
+    if (session) writeSession({ ...session, role, name: me.user?.name || null, userId: me.user?.id || null, platformAdmin });
     applyRole(role);
     applyPlatformAdmin(platformAdmin);
     return role;

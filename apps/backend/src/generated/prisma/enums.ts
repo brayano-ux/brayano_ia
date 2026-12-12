@@ -201,3 +201,13 @@ export const CreditEntrySource = {
 } as const
 
 export type CreditEntrySource = (typeof CreditEntrySource)[keyof typeof CreditEntrySource]
+
+
+export const StatusPostState = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type StatusPostState = (typeof StatusPostState)[keyof typeof StatusPostState]

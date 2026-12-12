@@ -705,6 +705,23 @@ export type EnumCreditEntrySourceWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCreditEntrySourceFilter<$PrismaModel>
 }
 
+export type EnumStatusPostStateFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusPostState | Prisma.EnumStatusPostStateFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel> | $Enums.StatusPostState
+}
+
+export type EnumStatusPostStateWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusPostState | Prisma.EnumStatusPostStateFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusPostStateWithAggregatesFilter<$PrismaModel> | $Enums.StatusPostState
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1342,6 +1359,23 @@ export type NestedEnumCreditEntrySourceWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCreditEntrySourceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCreditEntrySourceFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusPostStateFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusPostState | Prisma.EnumStatusPostStateFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel> | $Enums.StatusPostState
+}
+
+export type NestedEnumStatusPostStateWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusPostState | Prisma.EnumStatusPostStateFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusPostState[] | Prisma.ListEnumStatusPostStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusPostStateWithAggregatesFilter<$PrismaModel> | $Enums.StatusPostState
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusPostStateFilter<$PrismaModel>
 }
 
 
