@@ -15,6 +15,8 @@ const envSchema = z.object({
   SHOP_BASE_URL: z.string().url().optional().or(z.literal("")),
   DATABASE_URL: z.string().min(1, "DATABASE_URL est requis"),
   WHATSAPP_AUTH_DIR: z.string().default("./wa-session"),
+  /** Dossier du site et du tableau de bord (apps/dashboard) servis par ce serveur. Vide : API seule, site hébergé ailleurs. */
+  DASHBOARD_DIR: z.string().optional().or(z.literal("")),
   PRODUCT_IMAGE_DIR: z.string().optional(),
   CLIENT_MEDIA_DIR: z.string().optional(),
   /** Espace maximal des photos et documents reçus par entreprise (Mo). */

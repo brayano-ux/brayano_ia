@@ -310,7 +310,8 @@ describe("application installable (tableau de bord)", () => {
     expect(shell.length).toBeGreaterThan(0);
     for (const file of shell) expect(existsSync(fromApp(file)), file).toBe(true);
     expect(worker).toContain('if (request.method !== "GET") return;');
-    expect(worker).toContain("if (url.origin !== self.location.origin) return;");
+    // Seuls les fichiers du site : jamais l'API, même servie à la même adresse que le site.
+    expect(worker).toContain("if (url.origin !== self.location.origin || !/^\\/(?:app|src|assets)\\//.test(url.pathname)) return;");
   });
 
   it("affiche les notifications reçues et ouvre la page concernée au toucher, sans sortir de l'application", () => {

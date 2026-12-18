@@ -35,6 +35,7 @@ import { whatsappRoute } from "./routes/whatsapp.route.js";
 import { AppError } from "./shared/errors.js";
 import { isAllowedForRole } from "./shared/permissions.js";
 import { isPublicRoute } from "./shared/public-route.js";
+import { isSitePath, registerSite, resolveSiteDirectory } from "./routes/dashboard.route.js";
 import { restoreWhatsAppConnections } from "./whatsapp/whatsapp.registry.js";
 
 /** Retire la partie « ?t=… » (jeton de lien de média) d'une adresse avant de l'écrire dans les journaux. */
@@ -42,7 +43,8 @@ export function redactUrl(url: string | undefined) {
   return url?.replace(/([?&](?:t|token|key|secret)=)[^&]*/gi, "$1[masqué]");
 }
 
-export async function buildServer(options: { restoreConnections?: boolean } = {}) {
+export async function buildServer(options: { restoreConnections?: boolean; dashboardDir?: string } = {}) {
+  const siteRoot = resolveSiteDirectory(options.dashboardDir ?? env.DASHBOARD_DIR);
   const app = Fastify({
     bodyLimit: 5 * 1024 * 1024,
     // L'adresse du client est lue dans X-Forwarded-For en ne faisant confiance qu'aux proxys de l'hébergeur (TRUST_PROXY_HOPS), jamais à ce que le client écrit.
@@ -126,15 +128,18 @@ export async function buildServer(options: { restoreConnections?: boolean } = {}
 
     reply.header("X-Frame-Options", "DENY");
     reply.header("X-Content-Type-Options", "nosniff");
-    reply.header("Referrer-Policy", "no-referrer");
-    reply.header("Permissions-Policy", "geolocation=(), microphone=(), camera=()" );
+    // Pages du site : « Continuer avec Google » a besoin de l'origine de la page, et la position de la boutique se
+    // règle depuis le tableau de bord. L'API garde les règles les plus strictes.
+    const sitePage = siteRoot !== null && isSitePath(request.method, request.url);
+    reply.header("Referrer-Policy", sitePage ? "strict-origin-when-cross-origin" : "no-referrer");
+    reply.header("Permissions-Policy", sitePage ? "geolocation=(self), microphone=(), camera=()" : "geolocation=(), microphone=(), camera=()");
 
     if (request.method === "OPTIONS") {
       reply.code(204).send();
       return;
     }
 
-    if (isPublicRoute(request.url)) {
+    if (isPublicRoute(request.url) || sitePage) {
       return;
     }
 
@@ -172,7 +177,7 @@ export async function buildServer(options: { restoreConnections?: boolean } = {}
     });
   });
 
-  await app.register(healthRoute);
+  await app.register(healthRoute, { landingPage: siteRoot !== null });
   await app.register(adminRoute);
   await app.register(landingViewsRoute);
   await app.register(authRoute);
@@ -204,6 +209,10 @@ export async function buildServer(options: { restoreConnections?: boolean } = {}
   await app.register(routingRoute);
   await app.register(whatsappRoute);
   await app.register(conversationsRoute);
+  if (siteRoot) {
+    await registerSite(app, siteRoot);
+    app.log.info(`🖥️  Site et tableau de bord servis depuis ${siteRoot}`);
+  }
 
   if (options.restoreConnections !== false) {
     try {

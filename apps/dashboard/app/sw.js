@@ -3,7 +3,8 @@
  * Règle simple : le réseau d'abord, toujours. La copie gardée sur le téléphone ne sert que si la connexion
  * tombe, pour afficher le tableau de bord au lieu d'une page d'erreur du navigateur. Ainsi, après chaque mise
  * en ligne, les commerçants ont la nouvelle version sans rien faire.
- * Les appels au serveur de l'agent (autre domaine) et tout ce qui n'est pas une lecture (GET) ne passent pas ici.
+ * Seuls les fichiers du site passent ici (/app/, /src/, /assets/) : jamais les appels à l'API, même quand elle est
+ * à la même adresse que le site (ils contiennent les conversations des clients), ni ce qui n'est pas une lecture (GET).
  */
 const CACHE = "brayano-app-v2";
 const SHELL = ["./", "../src/app.js", "../src/bootstrap.js", "../assets/logo-mark.png", "../assets/fonts/inter-latin-wght-normal.woff2"];
@@ -24,7 +25,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !/^\/(?:app|src|assets)\//.test(url.pathname)) return;
   event.respondWith(
     fetch(request)
       .then((response) => {

@@ -1,0 +1,14 @@
+# Contexte de l'image construite depuis la racine (Dockerfile) : seulement le serveur et le site.
+.git
+.claude
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+apps/backend/dist
+apps/backend/wa-session
+apps/dashboard/e2e
+apps/android
+tutoriel
+docker

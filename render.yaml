@@ -5,8 +5,10 @@ services:
     plan: pro
     autoDeploy: true
     healthCheckPath: /health
-    dockerfilePath: ./apps/backend/Dockerfile
-    dockerContext: ./apps/backend
+    # Une seule image pour le serveur ET le site : page d'accueil sur « / », tableau de bord sur « /app/ »,
+    # API à la même adresse (voir le Dockerfile à la racine). Plus besoin d'un site statique séparé.
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     disk:
       name: wa-session
       mountPath: /data
@@ -18,10 +20,12 @@ services:
         value: "3000"
       - key: DATABASE_URL
         sync: false
+      # Adresse de ce service (ex. https://brayanoia.onrender.com) : site, tableau de bord (/app/) et API.
+      # CLIENT_DASHBOARD_URL = APP_URL + /app/ ; CORS_ALLOWED_ORIGINS = APP_URL (sans / final).
       - key: APP_URL
         sync: false
       # Adresse publique des boutiques en ligne, sans le nom de la boutique (ex. https://brayanoia.com/boutique).
-      # Vide : APP_URL/boutique. Sur le site du tableau de bord, une règle de réécriture /boutique/* → ce serveur.
+      # Vide (conseillé) : APP_URL/boutique, servi par ce même service.
       - key: SHOP_BASE_URL
         sync: false
       # Voix des réponses en note vocale (Gemini) ; GEMINI_API_KEY est aussi requise.

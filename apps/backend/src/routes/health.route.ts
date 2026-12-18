@@ -1,11 +1,14 @@
 import type { FastifyInstance } from "fastify";
 import { pingDatabase } from "../database/client.js";
 
-export async function healthRoute(app: FastifyInstance) {
-  app.get("/", async () => ({
-    status: "ok",
-    timestamp: new Date().toISOString(),
-  }));
+/** landingPage : le site est servi par ce serveur, « / » affiche alors la page d'accueil (voir dashboard.route.ts). */
+export async function healthRoute(app: FastifyInstance, options: { landingPage?: boolean } = {}) {
+  if (!options.landingPage) {
+    app.get("/", async () => ({
+      status: "ok",
+      timestamp: new Date().toISOString(),
+    }));
+  }
 
   app.get("/health", async () => {
     return {
