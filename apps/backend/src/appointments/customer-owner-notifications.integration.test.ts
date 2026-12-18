@@ -141,7 +141,10 @@ describe.skipIf(!integrationEnabled)("prévenir le client et le propriétaire (b
 
   it("tableau de bord : rendez-vous créé avec numéro → client prévenu ; annulé → client prévenu", async () => {
     const organization = await setup();
-    const created = await createManualAppointment(organization.id, { date: "2026-12-14", time: "10:00", contactName: "Awa", contactPhone: "690112233" });
+    // Un jour de semaine à venir : le tableau de bord refuse un créneau passé (une date fixe finit toujours par l'être).
+    const day = new Date(Date.now() + 3 * 24 * HOUR);
+    while (day.getUTCDay() === 0 || day.getUTCDay() === 6) day.setUTCDate(day.getUTCDate() + 1);
+    const created = await createManualAppointment(organization.id, { date: day.toISOString().slice(0, 10), time: "10:00", contactName: "Awa", contactPhone: "690112233" });
     expect(created.customerNotified).toBe(true);
     expect(toClient()[0]).toContain("est noté");
     const cancelled = await updateAppointment(organization.id, created.id, { status: "CANCELLED" });
