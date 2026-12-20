@@ -29,6 +29,8 @@ import type {
 /** Au-delà, un fichier reçu n'est pas enregistré (photos WhatsApp : moins de 1 Mo ; documents : quelques Mo). */
 const MAX_MEDIA_BYTES = 10 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
+/** Temps pendant lequel le numéro reste « en ligne » après sa dernière lecture ou frappe (voir appearOnlineBriefly). */
+const PRESENCE_ONLINE_MS = 20_000;
 
 /**
  * Télécharge un fichier reçu en s'arrêtant dès que la limite est dépassée : la taille annoncée par l'expéditeur
@@ -72,6 +74,8 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
   private qrDataUrl: string | null = null;
   private pairingCode: string | null = null;
   private pairingCodeRequested = false;
+  private presenceOnline = false;
+  private presenceTimer: ReturnType<typeof setTimeout> | null = null;
   private pairingSocketReady = false;
   private pairingReadyResolve: (() => void) | null = null;
   private pairingReadyReject: ((error: Error) => void) | null = null;
@@ -95,6 +99,8 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
     const { state, saveCreds } = await useMultiFileAuthState(this.authDir);
     const { version } = await fetchLatestBaileysVersion();
 
+    this.presenceOnline = false;
+    this.clearPresenceTimer();
     this.socket = makeWASocket({
       auth: state,
       version,
@@ -304,6 +310,8 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
   async disconnect(): Promise<void> {
     const socket = this.socket;
     this.socket = null;
+    this.clearPresenceTimer();
+    this.presenceOnline = false;
     try {
       await socket?.logout();
     } catch (error) {
@@ -373,6 +381,7 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
    */
   async sendTypingIndicator(jid: string): Promise<void> {
     if (!this.socket) return;
+    await this.appearOnlineBriefly();
     await this.socket.sendPresenceUpdate("composing", jid).catch(() => undefined);
   }
 
@@ -382,11 +391,38 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
   }
 
   /**
+   * « En ligne » seulement le temps de lire et d'écrire, comme une personne qui ouvre WhatsApp pour répondre :
+   * WhatsApp n'affiche pas « en train d'écrire… » au client quand le numéro qui écrit est hors ligne (le socket se
+   * connecte sans se déclarer en ligne, voir markOnlineOnConnect). Le numéro repasse hors ligne après un moment
+   * sans activité, pour ne jamais rester « en ligne » en permanence (signe d'automate).
+   */
+  private async appearOnlineBriefly(): Promise<void> {
+    if (!this.socket) return;
+    if (!this.presenceOnline) {
+      this.presenceOnline = true;
+      await this.socket.sendPresenceUpdate("available").catch(() => undefined);
+    }
+    this.clearPresenceTimer();
+    this.presenceTimer = setTimeout(() => {
+      this.presenceTimer = null;
+      this.presenceOnline = false;
+      void this.socket?.sendPresenceUpdate("unavailable").catch(() => undefined);
+    }, PRESENCE_ONLINE_MS);
+    this.presenceTimer.unref?.();
+  }
+
+  private clearPresenceTimer(): void {
+    if (this.presenceTimer) clearTimeout(this.presenceTimer);
+    this.presenceTimer = null;
+  }
+
+  /**
    * Coches bleues sur les messages du client avant de lui répondre. Une réponse à un message resté « non lu » est
    * un des signes les plus simples d'un automate. Best-effort : une erreur ici n'empêche jamais la réponse.
    */
   async markAsRead(jid: string, messageIds: string[]): Promise<void> {
     if (!this.socket || !messageIds.length) return;
+    await this.appearOnlineBriefly();
     await this.socket.readMessages(messageIds.map((id) => ({ remoteJid: jid, id, fromMe: false }))).catch(() => undefined);
   }
 
@@ -480,6 +516,7 @@ export class BaileysWhatsAppProvider implements WhatsAppProvider {
 
   async sendRecordingIndicator(jid: string): Promise<void> {
     if (!this.socket) return;
+    await this.appearOnlineBriefly();
     await this.socket.sendPresenceUpdate("recording", jid).catch(() => undefined);
   }
 

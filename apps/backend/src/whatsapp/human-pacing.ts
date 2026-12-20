@@ -34,6 +34,15 @@ export function typingDurationMs(text: string, random: () => number): number {
 
 /** Jamais d'envoi « sec » : le client voit toujours l'agent écrire au moins ce temps-là avant de recevoir la réponse. */
 export const MIN_VISIBLE_TYPING_MS = 1_500;
+
+/**
+ * Frappe la plus longue acceptée pour le délai choisi par le propriétaire : 1,5 fois ce délai, entre 3 et 14 s.
+ * Un agent réglé sur « 3 secondes » ne fait jamais attendre 14 s pour une longue réponse (3 s → 4,5 s au plus) ;
+ * un réglage plus lent garde une frappe plus longue, donc plus naturelle.
+ */
+export function maxTypingMsFor(delaySeconds: number): number {
+  return Math.min(TYPING.maxMs, Math.max(3_000, delaySeconds * 1_500));
+}
 /**
  * Jusqu'à ce délai configuré, l'agent « écrit » dès qu'il a lu le message, pendant que l'IA prépare la réponse.
  * Au-delà (1 ou 2 minutes), il lit, laisse passer le délai en silence, puis écrit juste avant d'envoyer : personne
@@ -59,7 +68,7 @@ export function planReplyPacing(
   input: { configuredDelaySeconds: number; replyText: string; elapsedMs: number; typingVisibleMs: number },
   random: () => number,
 ): ReplyPacingPlan {
-  const typingTarget = Math.max(typingDurationMs(input.replyText, random), MIN_VISIBLE_TYPING_MS);
+  const typingTarget = Math.max(Math.min(typingDurationMs(input.replyText, random), maxTypingMsFor(input.configuredDelaySeconds)), MIN_VISIBLE_TYPING_MS);
   const typingLeft = Math.max(0, typingTarget - input.typingVisibleMs);
   const delayLeft = Math.max(0, jitteredDelayMs(input.configuredDelaySeconds, random) - input.elapsedMs);
   // Indicateur déjà affiché : l'agent continue d'écrire jusqu'à l'envoi, sans trou.
@@ -214,9 +223,14 @@ export function splitIntoBubbles(text: string): string[] {
   return mergeShortBubbles(groupBalanced(sentences, parts, " "), " ");
 }
 
+/** Pause la plus longue entre deux bulles pour le délai choisi : la moitié de ce délai, entre 1 et 3,5 s. */
+export function maxBubblePauseMsFor(delaySeconds: number): number {
+  return Math.min(BUBBLES.pauseMaxMs, Math.max(1_000, delaySeconds * 500));
+}
+
 /** Pause avant d'envoyer la bulle `next` (après la précédente), avec ±20 % d'aléatoire. */
-export function bubblePauseMs(next: string, random: () => number): number {
-  const raw = Math.min(BUBBLES.pauseMaxMs, BUBBLES.pauseBaseMs + next.length * BUBBLES.pausePerCharMs);
+export function bubblePauseMs(next: string, random: () => number, maxMs: number = BUBBLES.pauseMaxMs): number {
+  const raw = Math.min(maxMs, BUBBLES.pauseBaseMs + next.length * BUBBLES.pausePerCharMs);
   return raw * (0.8 + random() * 0.4);
 }
 
@@ -229,12 +243,13 @@ export async function sendInBubbles(
   instance: Pick<WhatsAppProvider, "sendMessage" | "sendTypingIndicator">,
   jid: string,
   text: string,
-  options: { wait?: ((ms: number) => Promise<void>) | undefined; random?: () => number } = {},
+  options: { wait?: ((ms: number) => Promise<void>) | undefined; random?: () => number; delaySeconds?: number } = {},
 ): Promise<number> {
   const random = options.random ?? Math.random;
+  const maxPauseMs = options.delaySeconds === undefined ? BUBBLES.pauseMaxMs : maxBubblePauseMsFor(options.delaySeconds);
   const bubbles = splitIntoBubbles(text);
   for (const [index, bubble] of bubbles.entries()) {
-    if (index > 0) await waitWhileTyping(bubblePauseMs(bubble, random), instance, jid, options.wait);
+    if (index > 0) await waitWhileTyping(bubblePauseMs(bubble, random, maxPauseMs), instance, jid, options.wait);
     await instance.sendMessage(jid, bubble);
   }
   return bubbles.length;

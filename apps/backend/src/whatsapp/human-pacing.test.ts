@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { BUBBLES, MIN_VISIBLE_TYPING_MS, TYPING, bubblePauseMs, createTypingSession, jitteredDelayMs, planReplyPacing, sendInBubbles, splitIntoBubbles, typingDurationMs, waitWhileTyping } from "./human-pacing.js";
+import { BUBBLES, MIN_VISIBLE_TYPING_MS, TYPING, bubblePauseMs, createTypingSession, jitteredDelayMs, maxBubblePauseMsFor, maxTypingMsFor, planReplyPacing, sendInBubbles, splitIntoBubbles, typingDurationMs, waitWhileTyping } from "./human-pacing.js";
 
 const mid = () => 0.5;
 
@@ -196,3 +196,29 @@ describe("sendInBubbles", () => {
     expect(sent).toEqual(["Oui, c'est disponible !"]);
   });
 });
+
+describe("délai réglé par le propriétaire : la frappe et les pauses restent proportionnées", () => {
+  const mid = () => 0.5;
+
+  it("un agent réglé sur 3 s n'écrit jamais plus de 4,5 s, même pour une longue réponse", () => {
+    expect(maxTypingMsFor(3)).toBe(4_500);
+    expect(maxTypingMsFor(1)).toBe(3_000);
+    expect(maxTypingMsFor(60)).toBe(TYPING.maxMs);
+    const plan = planReplyPacing({ configuredDelaySeconds: 3, replyText: "x".repeat(1_000), elapsedMs: 0, typingVisibleMs: 0 }, mid);
+    expect(plan.typingMs).toBeLessThanOrEqual(4_500);
+    expect(plan.typingMs).toBeGreaterThanOrEqual(MIN_VISIBLE_TYPING_MS);
+  });
+
+  it("l'IA a déjà pris plus que la frappe prévue : la réponse part sans attente de plus", () => {
+    const plan = planReplyPacing({ configuredDelaySeconds: 3, replyText: "x".repeat(1_000), elapsedMs: 8_000, typingVisibleMs: 6_000 }, mid);
+    expect(plan).toEqual({ silentMs: 0, typingMs: 0 });
+  });
+
+  it("pauses entre les bulles : 1,5 s au plus pour 3 s, inchangées sans délai fourni", () => {
+    expect(maxBubblePauseMsFor(3)).toBe(1_500);
+    expect(maxBubblePauseMsFor(60)).toBe(BUBBLES.pauseMaxMs);
+    expect(bubblePauseMs("x".repeat(1_000), mid, maxBubblePauseMsFor(3))).toBeCloseTo(1_500);
+    expect(bubblePauseMs("x".repeat(1_000), mid)).toBeCloseTo(BUBBLES.pauseMaxMs);
+  });
+});
+

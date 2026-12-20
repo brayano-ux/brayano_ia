@@ -20,7 +20,7 @@ const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 function createSocket() {
   const ev = new EventEmitter();
-  return { ev: { on: ev.on.bind(ev), emit: ev.emit.bind(ev) }, sendMessage: vi.fn(async () => ({})), requestPairingCode: vi.fn(), logout: vi.fn() };
+  return { ev: { on: ev.on.bind(ev), emit: ev.emit.bind(ev) }, sendMessage: vi.fn(async () => ({})), sendPresenceUpdate: vi.fn(async () => undefined), readMessages: vi.fn(async () => undefined), requestPairingCode: vi.fn(), logout: vi.fn() };
 }
 
 describe("BaileysWhatsAppProvider : réponse humaine depuis le téléphone", () => {
@@ -147,3 +147,37 @@ describe("BaileysWhatsAppProvider : réponse humaine depuis le téléphone", () 
     expect(human).not.toHaveBeenCalled();
   });
 });
+
+describe("BaileysWhatsAppProvider : « en train d'écrire… » visible", () => {
+  let provider: BaileysWhatsAppProvider;
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    mocks.socket = createSocket();
+    provider = new BaileysWhatsAppProvider("/tmp/wa-test-auth");
+    await provider.connect();
+  });
+
+  it("passe en ligne avant d'écrire (sinon WhatsApp n'affiche rien), une seule fois, puis repasse hors ligne", async () => {
+    vi.useFakeTimers();
+    try {
+      await provider.markAsRead(JID, ["MSG-1"]);
+      await provider.sendTypingIndicator(JID);
+      await provider.sendTypingIndicator(JID);
+      const states = () => mocks.socket.sendPresenceUpdate.mock.calls.map((call: unknown[]) => call[0]);
+      expect(states()).toEqual(["available", "composing", "composing"]);
+      expect(mocks.socket.sendPresenceUpdate).toHaveBeenNthCalledWith(2, "composing", JID);
+
+      await vi.advanceTimersByTimeAsync(19_000);
+      expect(states()).not.toContain("unavailable");
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(states()[states().length - 1]).toBe("unavailable");
+
+      await provider.sendTypingIndicator(JID);
+      expect(states().slice(-2)).toEqual(["available", "composing"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+

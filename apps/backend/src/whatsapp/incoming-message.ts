@@ -93,6 +93,10 @@ const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(reso
  * temps de frappe, en tenant compte de ce que le client a déjà vu. « En train d'écrire… » est toujours visible
  * juste avant l'envoi : s'il n'était pas encore affiché (délai long, message d'accueil), il l'est ici.
  */
+function seconds(ms: number): string {
+  return `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+}
+
 async function waitBeforeSending(input: {
   startedAt: number;
   delaySeconds: unknown;
@@ -745,7 +749,10 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
       });
     }
 
+    const preparedAt = Date.now();
     await waitBeforeSending({ startedAt: replyStartedAt, delaySeconds: settings.responseDelaySeconds, replyText: aiReply.reply, typing, wait: context.wait });
+    // Où passe le temps : regroupement des messages, base de données et IA (« prête »), puis frappe simulée.
+    console.log(`⏱️ [org:${organizationId}] Réponse prête ${seconds(preparedAt - replyStartedAt)} après le message, envoyée ${seconds(Date.now() - preparedAt)} plus tard (frappe simulée).`);
 
     // Photos demandées par le client : produits du catalogue uniquement (jamais une URL inventée par le modèle).
     // Une photo REÇUE du client ([Photo reçue]) n'est pas une demande de photo.
@@ -835,7 +842,7 @@ async function replyToPendingMessages(context: IncomingMessageContext, message: 
           }
           if (voiceSent && !voiceAlongText) return 1;
         }
-        return sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait });
+        return sendInBubbles(instance, message.fromJid, textToSend, { wait: context.wait, delaySeconds: resolveResponseDelaySeconds(settings.responseDelaySeconds) });
       };
       if (photoProducts.length) {
         bubbles = await sendReplyText();

@@ -141,6 +141,8 @@ export class AiOrchestrator {
       console.error(`❌ Aucun fournisseur IA n'a répondu correctement :\n  - ${failures.join("\n  - ")}`);
     } else if (failures.length) {
       console.warn(`⚠️ Réponse obtenue avec ${label(used)} après : ${failures.join(" ; ")}`);
+    } else {
+      console.log(`🤖 Réponse IA : ${label(used)} en ${(latencyMs / 1000).toFixed(1).replace(".", ",")} s.`);
     }
 
     if (options.logRun !== false) {
